@@ -114,10 +114,179 @@
       background-attachment: fixed;
       color: #f8fafc;
       display: flex;
-      flex-direction: column;
+      flex-direction: row;
       height: 100vh;
+      overflow: hidden;
       transition: background 0.35s ease;
     }
+
+    /* Sol Kenar Çubuğu (7 Sohbet Yuvası) */
+    #sidebar {
+      width: 272px;
+      flex-shrink: 0;
+      background: rgba(9, 14, 28, 0.88);
+      backdrop-filter: blur(14px);
+      border-right: 1px solid rgba(148, 163, 184, 0.16);
+      display: flex;
+      flex-direction: column;
+      padding: 14px 12px;
+      gap: 12px;
+      transition: margin-left 0.24s ease, transform 0.24s ease;
+      z-index: 30;
+    }
+    body.sidebar-collapsed #sidebar {
+      margin-left: -272px;
+    }
+    .sidebar-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .sidebar-new-btn {
+      flex: 1;
+      border: 1px solid rgba(148, 163, 184, 0.26);
+      background: rgba(30, 41, 59, 0.82);
+      color: #f8fafc;
+      font-size: 0.84rem;
+      font-weight: 700;
+      padding: 9px 12px;
+      border-radius: 12px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      transition: all 0.18s ease;
+    }
+    .sidebar-new-btn:hover {
+      border-color: var(--accent-1);
+      background: var(--active-grad);
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.45);
+    }
+    .sidebar-heading {
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: #94a3b8;
+      padding: 0 4px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .slot-counter {
+      font-size: 0.72rem;
+      color: var(--accent-1);
+    }
+    #slotList {
+      flex: 1;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      padding-right: 2px;
+    }
+    .slot-item {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(30, 41, 59, 0.52);
+      border: 1px solid rgba(148, 163, 184, 0.15);
+      border-radius: 12px;
+      padding: 4px 6px 4px 10px;
+      transition: all 0.16s ease;
+    }
+    .slot-item:hover {
+      background: rgba(30, 41, 59, 0.88);
+      border-color: rgba(148, 163, 184, 0.34);
+    }
+    .slot-item.active {
+      background: rgba(30, 41, 59, 0.96);
+      border-color: var(--accent-1);
+      box-shadow: 0 0 0 1px rgba(56, 189, 248, 0.22);
+    }
+    .slot-open-btn {
+      flex: 1;
+      min-width: 0;
+      border: none;
+      background: transparent;
+      color: #e2e8f0;
+      text-align: left;
+      cursor: pointer;
+      padding: 6px 2px;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .slot-title {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: #f8fafc;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .slot-item.empty .slot-title {
+      color: #94a3b8;
+      font-weight: 500;
+    }
+    .slot-sub {
+      font-size: 0.7rem;
+      color: #64748b;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .slot-del-btn {
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: #94a3b8;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: all 0.16s ease;
+    }
+    .slot-del-btn:hover {
+      color: #fda4af;
+      background: rgba(244, 63, 94, 0.16);
+      border-color: rgba(244, 63, 94, 0.38);
+    }
+    .slot-del-btn:disabled {
+      opacity: 0.25;
+      cursor: default;
+      pointer-events: none;
+    }
+    .sidebar-foot {
+      font-size: 0.72rem;
+      color: #64748b;
+      text-align: center;
+      padding-top: 6px;
+      border-top: 1px solid rgba(148, 163, 184, 0.12);
+    }
+
+    #sidebarBackdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(5, 8, 17, 0.62);
+      z-index: 25;
+    }
+
+    /* Sağ Ana Alan */
+    .main-shell {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      height: 100vh;
+    }
+
     header {
       background: rgba(15, 23, 42, 0.78);
       backdrop-filter: blur(10px);
@@ -140,6 +309,23 @@
       align-items: center;
       gap: 10px;
       flex-wrap: wrap;
+    }
+    .sidebar-toggle-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      border: 1px solid rgba(148, 163, 184, 0.26);
+      background: rgba(30, 41, 59, 0.78);
+      color: #e2e8f0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+    .sidebar-toggle-btn:hover {
+      border-color: var(--accent-1);
+      color: #ffffff;
     }
     .brand-wrap {
       display: flex;
@@ -631,6 +817,24 @@
       height: 44px;
     }
 
+    @media (max-width: 820px) {
+      #sidebar {
+        position: fixed;
+        top: 0;
+        left: 0;
+        bottom: 0;
+        margin-left: 0;
+        transform: translateX(0);
+      }
+      body.sidebar-collapsed #sidebar {
+        margin-left: 0;
+        transform: translateX(-100%);
+      }
+      body:not(.sidebar-collapsed) #sidebarBackdrop {
+        display: block;
+      }
+    }
+
     @media (max-width: 680px) {
       #starter-cards {
         grid-template-columns: 1fr;
@@ -650,138 +854,176 @@
   </style>
 </head>
 <body class="mode-pc" data-theme="cosmic">
-  <header>
-    <div class="header-left">
-      <div class="brand-wrap">
-        <svg class="brand-logo" width="28" height="28" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-          <rect width="64" height="64" rx="16" fill="#091021" stroke="rgba(56,189,248,0.35)" stroke-width="2"/>
-          <path d="M12 20 L24 46 L36 22 L46 38 L54 18" fill="none" stroke="#a855f7" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
-          <path d="M12 20 L24 46 L36 22" fill="none" stroke="#38bdf8" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
-          <path d="M18 18 L26 36 L34 20" fill="none" stroke="#7dd3fc" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity="0.85"/>
+  <div id="sidebarBackdrop" onclick="toggleSidebar(false)"></div>
+
+  <aside id="sidebar" aria-label="Sohbet Yuvaları">
+    <div class="sidebar-top">
+      <button type="button" id="sidebarNewBtn" class="sidebar-new-btn" onclick="startNewSlotChat()">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
         </svg>
-        <span>VYN AI</span>
-      </div>
-
-      <div class="pill-group" role="group" aria-label="Device Mode">
-        <button type="button" id="pcModeBtn" class="device-btn active" data-device="pc" onclick="setDeviceMode('pc')">
-          <svg class="device-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-            <rect x="3" y="4" width="18" height="12" rx="2" stroke="currentColor" stroke-width="1.9"/>
-            <path d="M8 20h8M12 16v4" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/>
-          </svg>
-          <span id="pcModeLabel">PC Mod</span>
-        </button>
-        <button type="button" id="mobileModeBtn" class="device-btn" data-device="mobile" onclick="setDeviceMode('mobile')">
-          <svg class="device-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-            <rect x="7" y="2.5" width="10" height="19" rx="2.2" stroke="currentColor" stroke-width="1.9"/>
-            <circle cx="12" cy="18.2" r="1" fill="currentColor"/>
-          </svg>
-          <span id="mobileModeLabel">Mobil Mod</span>
-        </button>
-      </div>
-
-      <div class="pill-group lang-box" role="group" aria-label="Language">
-        <span class="lang-label">Language:</span>
-        <button type="button" class="lang-btn active" data-lang="tr" onclick="setLang('tr')">Türkçe</button>
-        <button type="button" class="lang-btn" data-lang="en" onclick="setLang('en')">English</button>
-        <button type="button" class="lang-btn" data-lang="fr" onclick="setLang('fr')">Français</button>
-        <button type="button" class="lang-btn" data-lang="es" onclick="setLang('es')">Español</button>
-        <button type="button" class="lang-btn" data-lang="all" onclick="setLang('all')">All</button>
-      </div>
+        <span id="sidebarNewLabel">Yeni Sohbet</span>
+      </button>
     </div>
 
-    <div class="header-right">
-      <div class="pill-group" role="group" aria-label="Themes">
-        <span id="themesLabel" class="group-label">Temalar:</span>
-        <div class="theme-swatches">
-          <button type="button" class="theme-swatch active" data-theme="cosmic" title="Kozmik" aria-label="Kozmik" onclick="setTheme('cosmic')"></button>
-          <button type="button" class="theme-swatch" data-theme="cyber" title="Siber Mavi" aria-label="Siber Mavi" onclick="setTheme('cyber')"></button>
-          <button type="button" class="theme-swatch" data-theme="nova" title="Süpernova Mor" aria-label="Süpernova Mor" onclick="setTheme('nova')"></button>
-          <button type="button" class="theme-swatch" data-theme="emerald" title="Zümrüt" aria-label="Zümrüt" onclick="setTheme('emerald')"></button>
+    <div class="sidebar-heading">
+      <span id="sidebarTitle">Kayıtlı Sohbetler</span>
+      <span id="slotCounter" class="slot-counter">0 / 7</span>
+    </div>
+
+    <div id="slotList"></div>
+
+    <div id="sidebarFoot" class="sidebar-foot">Tarayıcı hafızasında otomatik saklanır</div>
+  </aside>
+
+  <div class="main-shell">
+    <header>
+      <div class="header-left">
+        <button type="button" class="sidebar-toggle-btn" onclick="toggleSidebar()" title="Sohbet Geçmişi" aria-label="Sohbet Geçmişi">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </button>
+
+        <div class="brand-wrap">
+          <svg class="brand-logo" width="28" height="28" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <rect width="64" height="64" rx="16" fill="#091021" stroke="rgba(56,189,248,0.35)" stroke-width="2"/>
+            <path d="M12 20 L24 46 L36 22 L46 38 L54 18" fill="none" stroke="#a855f7" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M12 20 L24 46 L36 22" fill="none" stroke="#38bdf8" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M18 18 L26 36 L34 20" fill="none" stroke="#7dd3fc" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity="0.85"/>
+          </svg>
+          <span>VYN AI</span>
+        </div>
+
+        <div class="pill-group" role="group" aria-label="Device Mode">
+          <button type="button" id="pcModeBtn" class="device-btn active" data-device="pc" onclick="setDeviceMode('pc')">
+            <svg class="device-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <rect x="3" y="4" width="18" height="12" rx="2" stroke="currentColor" stroke-width="1.9"/>
+              <path d="M8 20h8M12 16v4" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/>
+            </svg>
+            <span id="pcModeLabel">PC Mod</span>
+          </button>
+          <button type="button" id="mobileModeBtn" class="device-btn" data-device="mobile" onclick="setDeviceMode('mobile')">
+            <svg class="device-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <rect x="7" y="2.5" width="10" height="19" rx="2.2" stroke="currentColor" stroke-width="1.9"/>
+              <circle cx="12" cy="18.2" r="1" fill="currentColor"/>
+            </svg>
+            <span id="mobileModeLabel">Mobil Mod</span>
+          </button>
+        </div>
+
+        <div class="pill-group lang-box" role="group" aria-label="Language">
+          <span class="lang-label">Language:</span>
+          <button type="button" class="lang-btn active" data-lang="tr" onclick="setLang('tr')">Türkçe</button>
+          <button type="button" class="lang-btn" data-lang="en" onclick="setLang('en')">English</button>
+          <button type="button" class="lang-btn" data-lang="fr" onclick="setLang('fr')">Français</button>
+          <button type="button" class="lang-btn" data-lang="es" onclick="setLang('es')">Español</button>
+          <button type="button" class="lang-btn" data-lang="all" onclick="setLang('all')">All</button>
         </div>
       </div>
 
-      <button id="downloadChatBtn" type="button" class="action-pill-btn" onclick="downloadChatTxt()">İndir</button>
-      <button id="newChatBtn" type="button" class="action-pill-btn" onclick="resetChat()">Yeni Sohbet</button>
-      <div id="headerSub" class="header-sub">Sohbet, İşlem & Bilgi Asistanı</div>
-    </div>
-  </header>
+      <div class="header-right">
+        <div class="pill-group" role="group" aria-label="Themes">
+          <span id="themesLabel" class="group-label">Temalar:</span>
+          <div class="theme-swatches">
+            <button type="button" class="theme-swatch active" data-theme="cosmic" title="Kozmik" aria-label="Kozmik" onclick="setTheme('cosmic')"></button>
+            <button type="button" class="theme-swatch" data-theme="cyber" title="Siber Mavi" aria-label="Siber Mavi" onclick="setTheme('cyber')"></button>
+            <button type="button" class="theme-swatch" data-theme="nova" title="Süpernova Mor" aria-label="Süpernova Mor" onclick="setTheme('nova')"></button>
+            <button type="button" class="theme-swatch" data-theme="emerald" title="Zümrüt" aria-label="Zümrüt" onclick="setTheme('emerald')"></button>
+          </div>
+        </div>
 
-  <div id="chat">
-    <div id="welcomeMsg" class="msg ai">
-      <div class="msg-text">Selam! Ben VYN AI. Sohbet edebilir, işlem yaptırabilir veya merak ettiğin konuları sorabilirsin.</div>
-      <button type="button" class="copy-btn" onclick="copyBubbleText(this)">Kopyala</button>
-    </div>
-  </div>
+        <button id="downloadChatBtn" type="button" class="action-pill-btn" onclick="downloadChatTxt()">İndir</button>
+        <button id="newChatBtn" type="button" class="action-pill-btn" onclick="startNewSlotChat()">Yeni Sohbet</button>
+        <div id="headerSub" class="header-sub">Sohbet, İşlem & Bilgi Asistanı</div>
+      </div>
+    </header>
 
-  <div id="bar-wrap">
-    <div id="starter-cards" aria-label="Starter Prompts">
-      <button type="button" class="starter-card" onclick="useStarter(0)">
-        <span class="starter-icon" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none">
-            <path d="M5 12a7 7 0 0 1 14 0c0 3.2-2.2 5.8-5.2 6.6L10 21v-2.7C7 17.5 5 15 5 12Z" stroke="#38bdf8" stroke-width="2" stroke-linejoin="round"/>
-            <circle cx="9.5" cy="11.5" r="1" fill="#a855f7"/>
-            <circle cx="14.5" cy="11.5" r="1" fill="#38bdf8"/>
-          </svg>
-        </span>
-        <span class="starter-meta">
-          <span id="cardTitle0" class="starter-title">Serbest Sohbet</span>
-          <span id="cardDesc0" class="starter-desc">Günün nasıl geçiyor? Bana bir fikir anlat.</span>
-        </span>
-      </button>
-
-      <button type="button" class="starter-card" onclick="useStarter(1)">
-        <span class="starter-icon" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none">
-            <path d="M12 3l1.9 4.4L18.5 9l-4.6 1.6L12 15l-1.9-4.4L5.5 9l4.6-1.6L12 3Z" stroke="#a855f7" stroke-width="2" stroke-linejoin="round"/>
-            <path d="M18.5 15.5l.9 2.1 2.1.9-2.1.9-.9 2.1-.9-2.1-2.1-.9 2.1-.9.9-2.1Z" stroke="#38bdf8" stroke-width="1.8" stroke-linejoin="round"/>
-          </svg>
-        </span>
-        <span class="starter-meta">
-          <span id="cardTitle1" class="starter-title">Hızlı Bilgi</span>
-          <span id="cardDesc1" class="starter-desc">Karmaşık bir konuyu sade şekilde açıkla.</span>
-        </span>
-      </button>
-
-      <button type="button" class="starter-card" onclick="useStarter(2)">
-        <span class="starter-icon" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none">
-            <circle cx="6" cy="18" r="2.2" stroke="#38bdf8" stroke-width="2"/>
-            <circle cx="18" cy="6" r="2.2" stroke="#a855f7" stroke-width="2"/>
-            <path d="M8.2 18H12a4 4 0 0 0 4-4v-1.5a4 4 0 0 1 2-3.5" stroke="#7dd3fc" stroke-width="2" stroke-linecap="round"/>
-          </svg>
-        </span>
-        <span class="starter-meta">
-          <span id="cardTitle2" class="starter-title">Strateji & Plan</span>
-          <span id="cardDesc2" class="starter-desc">Hedefin için net bir strateji ve yol haritası çıkar.</span>
-        </span>
-      </button>
+    <div id="chat">
+      <div id="welcomeMsg" class="msg ai">
+        <div class="msg-text">Selam! Ben VYN AI. Sohbet edebilir, işlem yaptırabilir veya merak ettiğin konuları sorabilirsin.</div>
+        <button type="button" class="copy-btn" onclick="copyBubbleText(this)">Kopyala</button>
+      </div>
     </div>
 
-    <div class="composer-row">
-      <div id="bar">
-        <textarea id="inp" rows="1" placeholder="VYN AI'a bir şey sor..." oninput="autoResize(this)" onkeydown="handleKey(event)"></textarea>
-        <button id="sendBtn" type="button" onclick="onPrimaryAction()" title="Gönder" aria-label="Gönder">
-          <svg id="sendBtnIcon" viewBox="0 0 24 24">
-            <path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/>
-          </svg>
+    <div id="bar-wrap">
+      <div id="starter-cards" aria-label="Starter Prompts">
+        <button type="button" class="starter-card" onclick="useStarter(0)">
+          <span class="starter-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none">
+              <path d="M5 12a7 7 0 0 1 14 0c0 3.2-2.2 5.8-5.2 6.6L10 21v-2.7C7 17.5 5 15 5 12Z" stroke="#38bdf8" stroke-width="2" stroke-linejoin="round"/>
+              <circle cx="9.5" cy="11.5" r="1" fill="#a855f7"/>
+              <circle cx="14.5" cy="11.5" r="1" fill="#38bdf8"/>
+            </svg>
+          </span>
+          <span class="starter-meta">
+            <span id="cardTitle0" class="starter-title">Serbest Sohbet</span>
+            <span id="cardDesc0" class="starter-desc">Günün nasıl geçiyor? Bana bir fikir anlat.</span>
+          </span>
+        </button>
+
+        <button type="button" class="starter-card" onclick="useStarter(1)">
+          <span class="starter-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none">
+              <path d="M12 3l1.9 4.4L18.5 9l-4.6 1.6L12 15l-1.9-4.4L5.5 9l4.6-1.6L12 3Z" stroke="#a855f7" stroke-width="2" stroke-linejoin="round"/>
+              <path d="M18.5 15.5l.9 2.1 2.1.9-2.1.9-.9 2.1-.9-2.1-2.1-.9 2.1-.9.9-2.1Z" stroke="#38bdf8" stroke-width="1.8" stroke-linejoin="round"/>
+            </svg>
+          </span>
+          <span class="starter-meta">
+            <span id="cardTitle1" class="starter-title">Hızlı Bilgi</span>
+            <span id="cardDesc1" class="starter-desc">Karmaşık bir konuyu sade şekilde açıkla.</span>
+          </span>
+        </button>
+
+        <button type="button" class="starter-card" onclick="useStarter(2)">
+          <span class="starter-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none">
+              <circle cx="6" cy="18" r="2.2" stroke="#38bdf8" stroke-width="2"/>
+              <circle cx="18" cy="6" r="2.2" stroke="#a855f7" stroke-width="2"/>
+              <path d="M8.2 18H12a4 4 0 0 0 4-4v-1.5a4 4 0 0 1 2-3.5" stroke="#7dd3fc" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+          </span>
+          <span class="starter-meta">
+            <span id="cardTitle2" class="starter-title">Strateji & Plan</span>
+            <span id="cardDesc2" class="starter-desc">Hedefin için net bir strateji ve yol haritası çıkar.</span>
+          </span>
         </button>
       </div>
 
-      <div class="think-modes" role="group" aria-label="Thinking Mode">
-        <button type="button" class="think-btn" data-think="fast" onclick="setThinkingMode('fast')">Hızlı</button>
-        <button type="button" class="think-btn active" data-think="logical" onclick="setThinkingMode('logical')">Mantıklı</button>
-        <button type="button" class="think-btn" data-think="planned" onclick="setThinkingMode('planned')">Planlı</button>
+      <div class="composer-row">
+        <div id="bar">
+          <textarea id="inp" rows="1" placeholder="VYN AI'a bir şey sor..." oninput="autoResize(this)" onkeydown="handleKey(event)"></textarea>
+          <button id="sendBtn" type="button" onclick="onPrimaryAction()" title="Gönder" aria-label="Gönder">
+            <svg id="sendBtnIcon" viewBox="0 0 24 24">
+              <path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/>
+            </svg>
+          </button>
+        </div>
+
+        <div class="think-modes" role="group" aria-label="Thinking Mode">
+          <button type="button" class="think-btn" data-think="fast" onclick="setThinkingMode('fast')">Hızlı</button>
+          <button type="button" class="think-btn active" data-think="logical" onclick="setThinkingMode('logical')">Mantıklı</button>
+          <button type="button" class="think-btn" data-think="planned" onclick="setThinkingMode('planned')">Planlı</button>
+        </div>
       </div>
     </div>
   </div>
 
   <script>
+    const STORAGE_KEY = 'vyn_ai_persistent_state_v1';
+    const MAX_SLOTS = 7;
+
     const chat = document.getElementById('chat');
     const inp = document.getElementById('inp');
     const headerSub = document.getElementById('headerSub');
     const themesLabel = document.getElementById('themesLabel');
     const downloadChatBtn = document.getElementById('downloadChatBtn');
     const newChatBtn = document.getElementById('newChatBtn');
+    const sidebarNewLabel = document.getElementById('sidebarNewLabel');
+    const sidebarTitle = document.getElementById('sidebarTitle');
+    const sidebarFoot = document.getElementById('sidebarFoot');
+    const slotCounter = document.getElementById('slotCounter');
+    const slotList = document.getElementById('slotList');
     const pcModeBtn = document.getElementById('pcModeBtn');
     const mobileModeBtn = document.getElementById('mobileModeBtn');
     const pcModeLabel = document.getElementById('pcModeLabel');
@@ -791,7 +1033,14 @@
     const langButtons = document.querySelectorAll('.lang-btn');
     const themeSwatches = document.querySelectorAll('.theme-swatch');
     const thinkButtons = document.querySelectorAll('.think-btn');
-    const chatHistory = [];
+
+    let slots = Array.from({ length: MAX_SLOTS }, (_, i) => ({
+      id: i,
+      title: '',
+      messages: [],
+      updatedAt: null
+    }));
+    let activeSlotIndex = 0;
     let currentLang = 'tr';
     let currentDevice = 'pc';
     let currentTheme = 'cosmic';
@@ -807,6 +1056,12 @@
         mobileMode: "Mobil Mod",
         downloadChat: "İndir",
         newChat: "Yeni Sohbet",
+        savedChats: "Kayıtlı Sohbetler",
+        emptySlot: "Boş Yuva",
+        emptySlotSub: "Yeni konuşma için hazır",
+        msgCountSuffix: "mesaj",
+        deleteTitle: "Bu sohbeti sil",
+        sidebarFoot: "Tarayıcı hafızasında otomatik saklanır",
         sendTitle: "Gönder",
         stopTitle: "Durdur",
         stoppedMsg: "Yanıt durduruldu.",
@@ -850,6 +1105,12 @@
         mobileMode: "Mobile Mode",
         downloadChat: "Save",
         newChat: "New Chat",
+        savedChats: "Saved Chats",
+        emptySlot: "Empty Slot",
+        emptySlotSub: "Ready for a new chat",
+        msgCountSuffix: "msgs",
+        deleteTitle: "Delete this chat",
+        sidebarFoot: "Saved automatically in browser storage",
         sendTitle: "Send",
         stopTitle: "Stop",
         stoppedMsg: "Response stopped.",
@@ -893,6 +1154,12 @@
         mobileMode: "Mode Mobile",
         downloadChat: "Enregistrer",
         newChat: "Nouveau Chat",
+        savedChats: "Chats Enregistrés",
+        emptySlot: "Emplacement Vide",
+        emptySlotSub: "Prêt pour un nouveau chat",
+        msgCountSuffix: "msgs",
+        deleteTitle: "Supprimer ce chat",
+        sidebarFoot: "Sauvegardé automatiquement dans le navigateur",
         sendTitle: "Envoyer",
         stopTitle: "Arrêter",
         stoppedMsg: "Réponse arrêtée.",
@@ -936,6 +1203,12 @@
         mobileMode: "Modo Móvil",
         downloadChat: "Guardar",
         newChat: "Nuevo Chat",
+        savedChats: "Chats Guardados",
+        emptySlot: "Espacio Vacío",
+        emptySlotSub: "Listo para un nuevo chat",
+        msgCountSuffix: "msgs",
+        deleteTitle: "Eliminar este chat",
+        sidebarFoot: "Guardado automáticamente en el navegador",
         sendTitle: "Enviar",
         stopTitle: "Detener",
         stoppedMsg: "Respuesta detenida.",
@@ -979,6 +1252,12 @@
         mobileMode: "Mobile Mode",
         downloadChat: "Save",
         newChat: "New Chat",
+        savedChats: "Saved Chats",
+        emptySlot: "Empty Slot",
+        emptySlotSub: "Ready for a new chat",
+        msgCountSuffix: "msgs",
+        deleteTitle: "Delete this chat",
+        sidebarFoot: "Saved automatically in browser storage",
         sendTitle: "Send",
         stopTitle: "Stop",
         stoppedMsg: "Response stopped.",
@@ -1017,16 +1296,196 @@
       }
     };
 
+    function saveState() {
+      try {
+        const payload = {
+          slots,
+          activeSlotIndex,
+          currentLang,
+          currentDevice,
+          currentTheme,
+          currentThinkingMode
+        };
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
+      } catch (e) {
+        console.warn('Kayıt yapılamadı:', e);
+      }
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return;
+        const parsed = JSON.parse(raw);
+        if (Array.isArray(parsed.slots) && parsed.slots.length === MAX_SLOTS) {
+          slots = parsed.slots.map((s, idx) => ({
+            id: idx,
+            title: typeof s.title === 'string' ? s.title : '',
+            messages: Array.isArray(s.messages) ? s.messages : [],
+            updatedAt: s.updatedAt || null
+          }));
+        }
+        if (typeof parsed.activeSlotIndex === 'number' && parsed.activeSlotIndex >= 0 && parsed.activeSlotIndex < MAX_SLOTS) {
+          activeSlotIndex = parsed.activeSlotIndex;
+        }
+        if (parsed.currentLang && langUI[parsed.currentLang]) currentLang = parsed.currentLang;
+        if (parsed.currentDevice === 'mobile' || parsed.currentDevice === 'pc') currentDevice = parsed.currentDevice;
+        if (parsed.currentTheme) currentTheme = parsed.currentTheme;
+        if (parsed.currentThinkingMode) currentThinkingMode = parsed.currentThinkingMode;
+      } catch (e) {
+        console.warn('Kayıt yüklenemedi:', e);
+      }
+    }
+
+    function toggleSidebar(forceState) {
+      if (typeof forceState === 'boolean') {
+        document.body.classList.toggle('sidebar-collapsed', !forceState);
+      } else {
+        document.body.classList.toggle('sidebar-collapsed');
+      }
+    }
+
+    function formatSlotTitle(text) {
+      const clean = (text || '').replace(/\s+/g, ' ').trim();
+      if (!clean) return '';
+      return clean.length > 28 ? clean.slice(0, 28) + '...' : clean;
+    }
+
+    function renderSlotList() {
+      const ui = langUI[currentLang] || langUI.tr;
+      const usedCount = slots.filter(s => s.messages.length > 0).length;
+      slotCounter.textContent = `${usedCount} / ${MAX_SLOTS}`;
+      slotList.innerHTML = '';
+
+      slots.forEach((slot, idx) => {
+        const isEmpty = slot.messages.length === 0;
+        const item = document.createElement('div');
+        item.className = 'slot-item' + (idx === activeSlotIndex ? ' active' : '') + (isEmpty ? ' empty' : '');
+
+        const openBtn = document.createElement('button');
+        openBtn.type = 'button';
+        openBtn.className = 'slot-open-btn';
+        openBtn.onclick = () => selectSlot(idx);
+
+        const titleEl = document.createElement('div');
+        titleEl.className = 'slot-title';
+        titleEl.textContent = isEmpty
+          ? `${idx + 1}. ${ui.emptySlot}`
+          : `${idx + 1}. ${slot.title || formatSlotTitle(slot.messages[0]?.text) || ui.emptySlot}`;
+
+        const subEl = document.createElement('div');
+        subEl.className = 'slot-sub';
+        subEl.textContent = isEmpty
+          ? ui.emptySlotSub
+          : `${slot.messages.length} ${ui.msgCountSuffix}`;
+
+        openBtn.appendChild(titleEl);
+        openBtn.appendChild(subEl);
+
+        const delBtn = document.createElement('button');
+        delBtn.type = 'button';
+        delBtn.className = 'slot-del-btn';
+        delBtn.title = ui.deleteTitle;
+        delBtn.setAttribute('aria-label', ui.deleteTitle);
+        delBtn.disabled = isEmpty;
+        delBtn.onclick = (e) => {
+          e.stopPropagation();
+          deleteSlot(idx);
+        };
+        delBtn.innerHTML = `
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M4 7h16M9 7V4.5A1.5 1.5 0 0 1 10.5 3h3A1.5 1.5 0 0 1 15 4.5V7m-8 0 1 12.5A1.5 1.5 0 0 0 9.5 21h5a1.5 1.5 0 0 0 1.5-1.5L17 7" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        `;
+
+        item.appendChild(openBtn);
+        item.appendChild(delBtn);
+        slotList.appendChild(item);
+      });
+    }
+
+    function renderActiveSlotMessages() {
+      const slot = slots[activeSlotIndex];
+      renderWelcomeBubble();
+      if (!slot || slot.messages.length === 0) return;
+
+      for (const msg of slot.messages) {
+        addBubble(msg.text, msg.role === 'user' ? 'user' : 'ai', msg.role !== 'user');
+      }
+    }
+
+    function selectSlot(idx) {
+      if (isGeneratingReply && activeAbortController) {
+        activeAbortController.abort();
+      }
+      activeSlotIndex = idx;
+      saveState();
+      renderSlotList();
+      renderActiveSlotMessages();
+      if (window.innerWidth <= 820) {
+        toggleSidebar(false);
+      }
+    }
+
+    function startNewSlotChat() {
+      if (isGeneratingReply && activeAbortController) {
+        activeAbortController.abort();
+      }
+      // Önce boş bir yuva ara; varsa ona geç
+      const emptyIdx = slots.findIndex(s => s.messages.length === 0);
+      if (emptyIdx !== -1) {
+        activeSlotIndex = emptyIdx;
+      } else {
+        // 7 yuvanın tamamı doluysa en eski güncellenen yuvayı temizleyip aç
+        let oldestIdx = 0;
+        let oldestTime = Infinity;
+        slots.forEach((s, i) => {
+          const t = s.updatedAt || 0;
+          if (t < oldestTime) {
+            oldestTime = t;
+            oldestIdx = i;
+          }
+        });
+        slots[oldestIdx] = { id: oldestIdx, title: '', messages: [], updatedAt: null };
+        activeSlotIndex = oldestIdx;
+      }
+
+      inp.value = '';
+      inp.style.height = 'auto';
+      saveState();
+      renderSlotList();
+      renderActiveSlotMessages();
+      inp.focus();
+    }
+
+    function deleteSlot(idx) {
+      if (idx === activeSlotIndex && isGeneratingReply && activeAbortController) {
+        activeAbortController.abort();
+      }
+      slots[idx] = {
+        id: idx,
+        title: '',
+        messages: [],
+        updatedAt: null
+      };
+      saveState();
+      renderSlotList();
+      if (idx === activeSlotIndex) {
+        renderActiveSlotMessages();
+      }
+    }
+
     function buildLockedHistory(lang) {
       const ui = langUI[lang] || langUI.tr;
+      const currentMessages = slots[activeSlotIndex]?.messages || [];
       if (lang === 'all') {
-        return chatHistory.map(item => ({
+        return currentMessages.map(item => ({
           role: item.role,
           text: item.text
         }));
       }
       const lockPrefix = `[Reply ONLY in ${ui.langName}] `;
-      return chatHistory.map(item => ({
+      return currentMessages.map(item => ({
         role: item.role,
         text: item.role === 'user' ? `${lockPrefix}${item.text}` : item.text
       }));
@@ -1047,6 +1506,7 @@
       const allowed = ['fast', 'logical', 'planned'];
       currentThinkingMode = allowed.includes(mode) ? mode : 'logical';
       updateThinkingButtonsUI();
+      saveState();
     }
 
     function syncSendButtonState() {
@@ -1071,6 +1531,7 @@
       themeSwatches.forEach(btn => {
         btn.classList.toggle('active', btn.dataset.theme === currentTheme);
       });
+      saveState();
     }
 
     function setDeviceMode(mode) {
@@ -1079,6 +1540,7 @@
       document.body.classList.toggle('mode-mobile', currentDevice === 'mobile');
       pcModeBtn.classList.toggle('active', currentDevice === 'pc');
       mobileModeBtn.classList.toggle('active', currentDevice === 'mobile');
+      saveState();
     }
 
     function updateStarterCardsUI() {
@@ -1132,12 +1594,13 @@
     }
 
     function downloadChatTxt() {
-      const lines = ['VYN AI - Sohbet Kaydı', '========================', ''];
+      const activeMessages = slots[activeSlotIndex]?.messages || [];
+      const lines = [`VYN AI - Yuva ${activeSlotIndex + 1} Sohbet Kaydı`, '====================================', ''];
       const welcomeEl = document.querySelector('#welcomeMsg .msg-text');
       if (welcomeEl && welcomeEl.textContent) {
         lines.push(`VYN AI: ${welcomeEl.textContent}`, '');
       }
-      for (const item of chatHistory) {
+      for (const item of activeMessages) {
         const who = item.role === 'user' ? 'Sen' : 'VYN AI';
         lines.push(`${who}: ${item.text}`, '');
       }
@@ -1145,24 +1608,11 @@
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
-      a.download = `vyn-ai-sohbet-${new Date().toISOString().slice(0, 10)}.txt`;
+      a.download = `vyn-ai-yuva-${activeSlotIndex + 1}-${new Date().toISOString().slice(0, 10)}.txt`;
       document.body.appendChild(a);
       a.click();
       document.body.removeChild(a);
       URL.revokeObjectURL(url);
-    }
-
-    function resetChat() {
-      if (activeAbortController) {
-        activeAbortController.abort();
-        activeAbortController = null;
-      }
-      isGeneratingReply = false;
-      syncSendButtonState();
-      chatHistory.length = 0;
-      inp.value = '';
-      inp.style.height = 'auto';
-      renderWelcomeBubble();
     }
 
     function setLang(lang) {
@@ -1180,6 +1630,9 @@
       mobileModeLabel.textContent = ui.mobileMode;
       downloadChatBtn.textContent = ui.downloadChat;
       newChatBtn.textContent = ui.newChat;
+      sidebarNewLabel.textContent = ui.newChat;
+      sidebarTitle.textContent = ui.savedChats;
+      sidebarFoot.textContent = ui.sidebarFoot;
       inp.placeholder = ui.placeholder;
 
       const welcomeText = document.querySelector('#welcomeMsg .msg-text');
@@ -1190,6 +1643,8 @@
       updateThinkingButtonsUI();
       refreshCopyButtons();
       syncSendButtonState();
+      renderSlotList();
+      saveState();
     }
 
     function autoResize(el) {
@@ -1321,8 +1776,16 @@
         .filter(Boolean)
         .join('\n\n');
 
+      const activeSlot = slots[activeSlotIndex];
+      if (!activeSlot.title) {
+        activeSlot.title = formatSlotTitle(q);
+      }
+      activeSlot.messages.push({ role: 'user', text: q });
+      activeSlot.updatedAt = Date.now();
+      saveState();
+      renderSlotList();
+
       addBubble(q, 'user', false);
-      chatHistory.push({ role: 'user', text: q });
       inp.value = '';
       inp.style.height = 'auto';
 
@@ -1350,19 +1813,27 @@
 
         if (r.ok && data.reply) {
           waitText.textContent = data.reply;
-          chatHistory.push({ role: 'assistant', text: data.reply });
+          activeSlot.messages.push({ role: 'assistant', text: data.reply });
+          activeSlot.updatedAt = Date.now();
+          saveState();
+          renderSlotList();
         } else {
           waitText.textContent = data.error || ui.error;
-          chatHistory.pop();
+          activeSlot.messages.pop();
+          if (activeSlot.messages.length === 0) activeSlot.title = '';
+          saveState();
+          renderSlotList();
         }
       } catch (err) {
         if (err && err.name === 'AbortError') {
           waitText.textContent = ui.stoppedMsg;
-          chatHistory.pop();
         } else {
           waitText.textContent = ui.netErr;
-          chatHistory.pop();
         }
+        activeSlot.messages.pop();
+        if (activeSlot.messages.length === 0) activeSlot.title = '';
+        saveState();
+        renderSlotList();
       } finally {
         activeAbortController = null;
         isGeneratingReply = false;
@@ -1370,6 +1841,20 @@
         chat.scrollTop = chat.scrollHeight;
       }
     }
+
+    // Sayfa açılışında kayıtlı verileri ve 7 yuvayı geri yükle
+    (function initApp() {
+      loadState();
+      setTheme(currentTheme);
+      setDeviceMode(currentDevice);
+      setThinkingMode(currentThinkingMode);
+      setLang(currentLang);
+      renderActiveSlotMessages();
+      renderSlotList();
+      if (window.innerWidth <= 820) {
+        toggleSidebar(false);
+      }
+    })();
   </script>
 </body>
 </html>
