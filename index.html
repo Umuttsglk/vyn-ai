@@ -913,7 +913,7 @@
         </div>
 
         <div class="pill-group lang-box" role="group" aria-label="Language">
-          <span class="lang-label">Language:</span>
+          <span class="group-label">Language:</span>
           <button type="button" class="lang-btn active" data-lang="tr" onclick="setLang('tr')">Türkçe</button>
           <button type="button" class="lang-btn" data-lang="en" onclick="setLang('en')">English</button>
           <button type="button" class="lang-btn" data-lang="fr" onclick="setLang('fr')">Français</button>
@@ -934,7 +934,6 @@
         </div>
 
         <button id="downloadChatBtn" type="button" class="action-pill-btn" onclick="downloadChatTxt()">İndir</button>
-        <button id="newChatBtn" type="button" class="action-pill-btn" onclick="startNewSlotChat()">Yeni Sohbet</button>
         <div id="headerSub" class="header-sub">Sohbet, İşlem & Bilgi Asistanı</div>
       </div>
     </header>
@@ -1018,7 +1017,6 @@
     const headerSub = document.getElementById('headerSub');
     const themesLabel = document.getElementById('themesLabel');
     const downloadChatBtn = document.getElementById('downloadChatBtn');
-    const newChatBtn = document.getElementById('newChatBtn');
     const sidebarNewLabel = document.getElementById('sidebarNewLabel');
     const sidebarTitle = document.getElementById('sidebarTitle');
     const sidebarFoot = document.getElementById('sidebarFoot');
@@ -1431,12 +1429,10 @@
       if (isGeneratingReply && activeAbortController) {
         activeAbortController.abort();
       }
-      // Önce boş bir yuva ara; varsa ona geç
       const emptyIdx = slots.findIndex(s => s.messages.length === 0);
       if (emptyIdx !== -1) {
         activeSlotIndex = emptyIdx;
       } else {
-        // 7 yuvanın tamamı doluysa en eski güncellenen yuvayı temizleyip aç
         let oldestIdx = 0;
         let oldestTime = Infinity;
         slots.forEach((s, i) => {
@@ -1629,7 +1625,6 @@
       pcModeLabel.textContent = ui.pcMode;
       mobileModeLabel.textContent = ui.mobileMode;
       downloadChatBtn.textContent = ui.downloadChat;
-      newChatBtn.textContent = ui.newChat;
       sidebarNewLabel.textContent = ui.newChat;
       sidebarTitle.textContent = ui.savedChats;
       sidebarFoot.textContent = ui.sidebarFoot;
@@ -1842,7 +1837,6 @@
       }
     }
 
-    // Sayfa açılışında kayıtlı verileri ve 7 yuvayı geri yükle
     (function initApp() {
       loadState();
       setTheme(currentTheme);
