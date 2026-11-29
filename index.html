@@ -120,9 +120,9 @@
       transition: background 0.35s ease;
     }
 
-    /* Sol Kenar Çubuğu (7 Sohbet Yuvası) */
+    /* Sol Kenar Çubuğu (12 Sohbet Yuvası) */
     #sidebar {
-      width: 272px;
+      width: 286px;
       flex-shrink: 0;
       background: rgba(9, 14, 28, 0.88);
       backdrop-filter: blur(14px);
@@ -135,7 +135,7 @@
       z-index: 30;
     }
     body.sidebar-collapsed #sidebar {
-      margin-left: -272px;
+      margin-left: -286px;
     }
     .sidebar-top {
       display: flex;
@@ -184,17 +184,17 @@
       overflow-y: auto;
       display: flex;
       flex-direction: column;
-      gap: 7px;
+      gap: 6px;
       padding-right: 2px;
     }
     .slot-item {
       display: flex;
       align-items: center;
-      gap: 6px;
+      gap: 4px;
       background: rgba(30, 41, 59, 0.52);
       border: 1px solid rgba(148, 163, 184, 0.15);
       border-radius: 12px;
-      padding: 4px 6px 4px 10px;
+      padding: 4px 5px 4px 9px;
       transition: all 0.16s ease;
     }
     .slot-item:hover {
@@ -214,13 +214,13 @@
       color: #e2e8f0;
       text-align: left;
       cursor: pointer;
-      padding: 6px 2px;
+      padding: 5px 2px;
       display: flex;
       flex-direction: column;
       gap: 2px;
     }
     .slot-title {
-      font-size: 0.82rem;
+      font-size: 0.81rem;
       font-weight: 600;
       color: #f8fafc;
       white-space: nowrap;
@@ -232,15 +232,33 @@
       font-weight: 500;
     }
     .slot-sub {
-      font-size: 0.7rem;
+      font-size: 0.69rem;
       color: #64748b;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
     }
-    .slot-del-btn {
-      width: 30px;
-      height: 30px;
+    .slot-rename-input {
+      flex: 1;
+      min-width: 0;
+      background: rgba(15, 23, 42, 0.95);
+      border: 1px solid var(--accent-1);
+      border-radius: 8px;
+      color: #f8fafc;
+      font-size: 0.81rem;
+      font-weight: 600;
+      padding: 5px 8px;
+      outline: none;
+    }
+    .slot-actions {
+      display: inline-flex;
+      align-items: center;
+      gap: 2px;
+      flex-shrink: 0;
+    }
+    .slot-icon-btn {
+      width: 28px;
+      height: 28px;
       border-radius: 8px;
       border: 1px solid transparent;
       background: transparent;
@@ -251,6 +269,11 @@
       cursor: pointer;
       flex-shrink: 0;
       transition: all 0.16s ease;
+    }
+    .slot-edit-btn:hover {
+      color: var(--accent-1);
+      background: rgba(56, 189, 248, 0.15);
+      border-color: rgba(56, 189, 248, 0.35);
     }
     .slot-del-btn:hover {
       color: #fda4af;
@@ -868,7 +891,7 @@
 
     <div class="sidebar-heading">
       <span id="sidebarTitle">Kayıtlı Sohbetler</span>
-      <span id="slotCounter" class="slot-counter">0 / 7</span>
+      <span id="slotCounter" class="slot-counter">0 / 12</span>
     </div>
 
     <div id="slotList"></div>
@@ -913,7 +936,7 @@
         </div>
 
         <div class="pill-group lang-box" role="group" aria-label="Language">
-          <span class="group-label">Language:</span>
+          <span class="lang-label">Language:</span>
           <button type="button" class="lang-btn active" data-lang="tr" onclick="setLang('tr')">Türkçe</button>
           <button type="button" class="lang-btn" data-lang="en" onclick="setLang('en')">English</button>
           <button type="button" class="lang-btn" data-lang="fr" onclick="setLang('fr')">Français</button>
@@ -1009,8 +1032,9 @@
   </div>
 
   <script>
-    const STORAGE_KEY = 'vyn_ai_persistent_state_v1';
-    const MAX_SLOTS = 7;
+    const STORAGE_KEY = 'vyn_ai_persistent_state_v2';
+    const LEGACY_STORAGE_KEY = 'vyn_ai_persistent_state_v1';
+    const MAX_SLOTS = 12;
 
     const chat = document.getElementById('chat');
     const inp = document.getElementById('inp');
@@ -1035,10 +1059,12 @@
     let slots = Array.from({ length: MAX_SLOTS }, (_, i) => ({
       id: i,
       title: '',
+      customTitle: false,
       messages: [],
       updatedAt: null
     }));
     let activeSlotIndex = 0;
+    let editingSlotIndex = null;
     let currentLang = 'tr';
     let currentDevice = 'pc';
     let currentTheme = 'cosmic';
@@ -1058,6 +1084,8 @@
         emptySlot: "Boş Yuva",
         emptySlotSub: "Yeni konuşma için hazır",
         msgCountSuffix: "mesaj",
+        renameTitle: "Yuva adını değiştir",
+        renamePlaceholder: "Yeni yuva adı...",
         deleteTitle: "Bu sohbeti sil",
         sidebarFoot: "Tarayıcı hafızasında otomatik saklanır",
         sendTitle: "Gönder",
@@ -1107,6 +1135,8 @@
         emptySlot: "Empty Slot",
         emptySlotSub: "Ready for a new chat",
         msgCountSuffix: "msgs",
+        renameTitle: "Rename slot",
+        renamePlaceholder: "New slot title...",
         deleteTitle: "Delete this chat",
         sidebarFoot: "Saved automatically in browser storage",
         sendTitle: "Send",
@@ -1156,6 +1186,8 @@
         emptySlot: "Emplacement Vide",
         emptySlotSub: "Prêt pour un nouveau chat",
         msgCountSuffix: "msgs",
+        renameTitle: "Renommer l'emplacement",
+        renamePlaceholder: "Nouveau titre...",
         deleteTitle: "Supprimer ce chat",
         sidebarFoot: "Sauvegardé automatiquement dans le navigateur",
         sendTitle: "Envoyer",
@@ -1205,6 +1237,8 @@
         emptySlot: "Espacio Vacío",
         emptySlotSub: "Listo para un nuevo chat",
         msgCountSuffix: "msgs",
+        renameTitle: "Renombrar espacio",
+        renamePlaceholder: "Nuevo nombre...",
         deleteTitle: "Eliminar este chat",
         sidebarFoot: "Guardado automáticamente en el navegador",
         sendTitle: "Enviar",
@@ -1254,6 +1288,8 @@
         emptySlot: "Empty Slot",
         emptySlotSub: "Ready for a new chat",
         msgCountSuffix: "msgs",
+        renameTitle: "Rename slot",
+        renamePlaceholder: "New slot title...",
         deleteTitle: "Delete this chat",
         sidebarFoot: "Saved automatically in browser storage",
         sendTitle: "Send",
@@ -1312,16 +1348,23 @@
 
     function loadState() {
       try {
-        const raw = localStorage.getItem(STORAGE_KEY);
+        const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem(LEGACY_STORAGE_KEY);
         if (!raw) return;
         const parsed = JSON.parse(raw);
-        if (Array.isArray(parsed.slots) && parsed.slots.length === MAX_SLOTS) {
-          slots = parsed.slots.map((s, idx) => ({
-            id: idx,
-            title: typeof s.title === 'string' ? s.title : '',
-            messages: Array.isArray(s.messages) ? s.messages : [],
-            updatedAt: s.updatedAt || null
-          }));
+        if (Array.isArray(parsed.slots)) {
+          slots = Array.from({ length: MAX_SLOTS }, (_, i) => {
+            const s = parsed.slots[i];
+            if (!s) {
+              return { id: i, title: '', customTitle: false, messages: [], updatedAt: null };
+            }
+            return {
+              id: i,
+              title: typeof s.title === 'string' ? s.title : '',
+              customTitle: Boolean(s.customTitle),
+              messages: Array.isArray(s.messages) ? s.messages : [],
+              updatedAt: s.updatedAt || null
+            };
+          });
         }
         if (typeof parsed.activeSlotIndex === 'number' && parsed.activeSlotIndex >= 0 && parsed.activeSlotIndex < MAX_SLOTS) {
           activeSlotIndex = parsed.activeSlotIndex;
@@ -1346,43 +1389,116 @@
     function formatSlotTitle(text) {
       const clean = (text || '').replace(/\s+/g, ' ').trim();
       if (!clean) return '';
-      return clean.length > 28 ? clean.slice(0, 28) + '...' : clean;
+      return clean.length > 26 ? clean.slice(0, 26) + '...' : clean;
+    }
+
+    function startRenameSlot(idx, event) {
+      if (event) event.stopPropagation();
+      editingSlotIndex = idx;
+      renderSlotList();
+      const input = slotList.querySelector(`input[data-rename-idx="${idx}"]`);
+      if (input) {
+        input.focus();
+        input.select();
+      }
+    }
+
+    function commitRenameSlot(idx, newTitleRaw) {
+      if (editingSlotIndex !== idx) return;
+      editingSlotIndex = null;
+      const clean = (newTitleRaw || '').replace(/\s+/g, ' ').trim();
+      const slot = slots[idx];
+      if (slot) {
+        if (clean) {
+          slot.title = clean.length > 32 ? clean.slice(0, 32) : clean;
+          slot.customTitle = true;
+          slot.updatedAt = Date.now();
+        } else {
+          slot.customTitle = false;
+          slot.title = slot.messages.length > 0 ? formatSlotTitle(slot.messages[0]?.text) : '';
+        }
+        saveState();
+      }
+      renderSlotList();
     }
 
     function renderSlotList() {
       const ui = langUI[currentLang] || langUI.tr;
-      const usedCount = slots.filter(s => s.messages.length > 0).length;
+      const usedCount = slots.filter(s => s.messages.length > 0 || (s.customTitle && s.title)).length;
       slotCounter.textContent = `${usedCount} / ${MAX_SLOTS}`;
       slotList.innerHTML = '';
 
       slots.forEach((slot, idx) => {
-        const isEmpty = slot.messages.length === 0;
+        const hasTitle = Boolean(slot.title && slot.title.trim());
+        const isEmpty = slot.messages.length === 0 && !hasTitle;
         const item = document.createElement('div');
         item.className = 'slot-item' + (idx === activeSlotIndex ? ' active' : '') + (isEmpty ? ' empty' : '');
 
-        const openBtn = document.createElement('button');
-        openBtn.type = 'button';
-        openBtn.className = 'slot-open-btn';
-        openBtn.onclick = () => selectSlot(idx);
+        if (editingSlotIndex === idx) {
+          const renameInput = document.createElement('input');
+          renameInput.type = 'text';
+          renameInput.className = 'slot-rename-input';
+          renameInput.dataset.renameIdx = String(idx);
+          renameInput.value = slot.title || '';
+          renameInput.placeholder = ui.renamePlaceholder;
+          renameInput.maxLength = 32;
+          renameInput.onclick = (e) => e.stopPropagation();
+          renameInput.onkeydown = (e) => {
+            if (e.key === 'Enter') {
+              e.preventDefault();
+              commitRenameSlot(idx, renameInput.value);
+            } else if (e.key === 'Escape') {
+              e.preventDefault();
+              editingSlotIndex = null;
+              renderSlotList();
+            }
+          };
+          renameInput.onblur = () => {
+            commitRenameSlot(idx, renameInput.value);
+          };
+          item.appendChild(renameInput);
+        } else {
+          const openBtn = document.createElement('button');
+          openBtn.type = 'button';
+          openBtn.className = 'slot-open-btn';
+          openBtn.onclick = () => selectSlot(idx);
 
-        const titleEl = document.createElement('div');
-        titleEl.className = 'slot-title';
-        titleEl.textContent = isEmpty
-          ? `${idx + 1}. ${ui.emptySlot}`
-          : `${idx + 1}. ${slot.title || formatSlotTitle(slot.messages[0]?.text) || ui.emptySlot}`;
+          const titleEl = document.createElement('div');
+          titleEl.className = 'slot-title';
+          const displayTitle = hasTitle
+            ? slot.title
+            : (slot.messages.length > 0 ? formatSlotTitle(slot.messages[0]?.text) : ui.emptySlot);
+          titleEl.textContent = `${idx + 1}. ${displayTitle}`;
 
-        const subEl = document.createElement('div');
-        subEl.className = 'slot-sub';
-        subEl.textContent = isEmpty
-          ? ui.emptySlotSub
-          : `${slot.messages.length} ${ui.msgCountSuffix}`;
+          const subEl = document.createElement('div');
+          subEl.className = 'slot-sub';
+          subEl.textContent = slot.messages.length > 0
+            ? `${slot.messages.length} ${ui.msgCountSuffix}`
+            : ui.emptySlotSub;
 
-        openBtn.appendChild(titleEl);
-        openBtn.appendChild(subEl);
+          openBtn.appendChild(titleEl);
+          openBtn.appendChild(subEl);
+          item.appendChild(openBtn);
+        }
+
+        const actions = document.createElement('div');
+        actions.className = 'slot-actions';
+
+        const editBtn = document.createElement('button');
+        editBtn.type = 'button';
+        editBtn.className = 'slot-icon-btn slot-edit-btn';
+        editBtn.title = ui.renameTitle;
+        editBtn.setAttribute('aria-label', ui.renameTitle);
+        editBtn.onclick = (e) => startRenameSlot(idx, e);
+        editBtn.innerHTML = `
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M16.862 4.487l1.687-1.688a1.875 1.875 0 1 1 2.652 2.652L6.832 19.82a4.5 4.5 0 0 1-1.897 1.13l-2.685.8.8-2.685a4.5 4.5 0 0 1 1.13-1.897L16.863 4.487Zm0 0L19.5 7.125" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        `;
 
         const delBtn = document.createElement('button');
         delBtn.type = 'button';
-        delBtn.className = 'slot-del-btn';
+        delBtn.className = 'slot-icon-btn slot-del-btn';
         delBtn.title = ui.deleteTitle;
         delBtn.setAttribute('aria-label', ui.deleteTitle);
         delBtn.disabled = isEmpty;
@@ -1391,13 +1507,14 @@
           deleteSlot(idx);
         };
         delBtn.innerHTML = `
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-            <path d="M4 7h16M9 7V4.5A1.5 1.5 0 0 1 10.5 3h3A1.5 1.5 0 0 1 15 4.5V7m-8 0 1 12.5A1.5 1.5 0 0 0 9.5 21h5a1.5 1.5 0 0 0 1.5-1.5L17 7" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M4 7h16M9 7V4.5A1.5 1.5 0 0 1 10.5 3h3A1.5 1.5 0 0 1 15 4.5V7m-8 0 1 12.5A1.5 1.5 0 0 0 9.5 21h5a1.5 1.5 0 0 0 1.5-1.5L17 7" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"/>
           </svg>
         `;
 
-        item.appendChild(openBtn);
-        item.appendChild(delBtn);
+        actions.appendChild(editBtn);
+        actions.appendChild(delBtn);
+        item.appendChild(actions);
         slotList.appendChild(item);
       });
     }
@@ -1413,6 +1530,7 @@
     }
 
     function selectSlot(idx) {
+      if (editingSlotIndex !== null) editingSlotIndex = null;
       if (isGeneratingReply && activeAbortController) {
         activeAbortController.abort();
       }
@@ -1426,10 +1544,11 @@
     }
 
     function startNewSlotChat() {
+      if (editingSlotIndex !== null) editingSlotIndex = null;
       if (isGeneratingReply && activeAbortController) {
         activeAbortController.abort();
       }
-      const emptyIdx = slots.findIndex(s => s.messages.length === 0);
+      const emptyIdx = slots.findIndex(s => s.messages.length === 0 && !s.customTitle);
       if (emptyIdx !== -1) {
         activeSlotIndex = emptyIdx;
       } else {
@@ -1442,7 +1561,7 @@
             oldestIdx = i;
           }
         });
-        slots[oldestIdx] = { id: oldestIdx, title: '', messages: [], updatedAt: null };
+        slots[oldestIdx] = { id: oldestIdx, title: '', customTitle: false, messages: [], updatedAt: null };
         activeSlotIndex = oldestIdx;
       }
 
@@ -1455,12 +1574,14 @@
     }
 
     function deleteSlot(idx) {
+      if (editingSlotIndex === idx) editingSlotIndex = null;
       if (idx === activeSlotIndex && isGeneratingReply && activeAbortController) {
         activeAbortController.abort();
       }
       slots[idx] = {
         id: idx,
         title: '',
+        customTitle: false,
         messages: [],
         updatedAt: null
       };
@@ -1590,8 +1711,10 @@
     }
 
     function downloadChatTxt() {
-      const activeMessages = slots[activeSlotIndex]?.messages || [];
-      const lines = [`VYN AI - Yuva ${activeSlotIndex + 1} Sohbet Kaydı`, '====================================', ''];
+      const activeSlot = slots[activeSlotIndex];
+      const activeMessages = activeSlot?.messages || [];
+      const slotLabel = activeSlot?.title ? `${activeSlotIndex + 1} (${activeSlot.title})` : `${activeSlotIndex + 1}`;
+      const lines = [`VYN AI - Yuva ${slotLabel} Sohbet Kaydı`, '====================================', ''];
       const welcomeEl = document.querySelector('#welcomeMsg .msg-text');
       if (welcomeEl && welcomeEl.textContent) {
         lines.push(`VYN AI: ${welcomeEl.textContent}`, '');
@@ -1772,7 +1895,7 @@
         .join('\n\n');
 
       const activeSlot = slots[activeSlotIndex];
-      if (!activeSlot.title) {
+      if (!activeSlot.title && !activeSlot.customTitle) {
         activeSlot.title = formatSlotTitle(q);
       }
       activeSlot.messages.push({ role: 'user', text: q });
@@ -1815,7 +1938,7 @@
         } else {
           waitText.textContent = data.error || ui.error;
           activeSlot.messages.pop();
-          if (activeSlot.messages.length === 0) activeSlot.title = '';
+          if (activeSlot.messages.length === 0 && !activeSlot.customTitle) activeSlot.title = '';
           saveState();
           renderSlotList();
         }
@@ -1826,7 +1949,7 @@
           waitText.textContent = ui.netErr;
         }
         activeSlot.messages.pop();
-        if (activeSlot.messages.length === 0) activeSlot.title = '';
+        if (activeSlot.messages.length === 0 && !activeSlot.customTitle) activeSlot.title = '';
         saveState();
         renderSlotList();
       } finally {
