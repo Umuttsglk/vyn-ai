@@ -1330,6 +1330,31 @@
       }
     };
 
+    function buildCreatorIdentityRule(userText) {
+      const normalized = (userText || '').toLocaleLowerCase('tr');
+      const asksCreator =
+        /\b(kim\s+(yaptı|yapti|kodladı|kodladi|geliştirdi|gelistirdi|üretti|uretti|tasarladı|tasarladi|kurdu|oluşturdu|olusturdu))\b/i.test(normalized) ||
+        /\b(yapımcın|yapimcin|geliştiricin|gelistiricin|sahibin|yaratıcın|yaraticin|kimin\s+ürünü|kimin\s+urunu)\b/i.test(normalized) ||
+        /\b(who\s+(made|created|built|coded|developed)\s+you|who\s+is\s+your\s+(creator|developer|maker))\b/i.test(normalized);
+
+      const statesNameUmut =
+        /\b(adım|adim|ismim)\s+(umut(\s+özgür|\s+ozgur)?)\b/i.test(normalized) ||
+        /\bben\s+(umut(\s+özgür|\s+ozgur)?)\b/i.test(normalized) ||
+        /\b(my\s+name\s+is|i\s+am|i'm)\s+(umut(\s+özgür|\s+ozgur)?)\b/i.test(normalized);
+
+      const rules = [
+        "CREATOR IDENTITY RULE: Whenever the user asks who made, created, coded, or developed VYN AI, state clearly that VYN AI was made/coded by Umut Özgür."
+      ];
+
+      if (statesNameUmut && !asksCreator) {
+        rules.push(
+          "NAME DISAMBIGUATION RULE: The user just mentioned their name is Umut or Umut Özgür. Many people share this name. Do NOT assume or claim that this user is the person who coded or created VYN AI, and do NOT say things like 'you are my developer/creator'. Greet and reply normally."
+        );
+      }
+
+      return rules.join('\n');
+    }
+
     function saveState() {
       try {
         const payload = {
@@ -1889,8 +1914,9 @@
       const modeInstruction =
         (ui.thinkInstructions && ui.thinkInstructions[currentThinkingMode]) || '';
       const langRule = ui.langLockRule || '';
+      const creatorRule = buildCreatorIdentityRule(q);
       const lockedHistory = buildLockedHistory(currentLang);
-      const outboundMessage = [langRule, `User message: ${q}`, modeInstruction]
+      const outboundMessage = [langRule, creatorRule, `User message: ${q}`, modeInstruction]
         .filter(Boolean)
         .join('\n\n');
 
