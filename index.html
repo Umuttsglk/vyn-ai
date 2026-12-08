@@ -573,8 +573,14 @@
       animation-delay: 0.36s;
     }
 
-    .copy-btn {
+    .msg-actions {
       margin-top: 8px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .copy-btn, .regen-btn {
       padding: 4px 10px;
       font-size: 0.74rem;
       font-weight: 600;
@@ -583,9 +589,12 @@
       border: 1px solid rgba(148, 163, 184, 0.22);
       border-radius: 999px;
       cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
       transition: all 0.16s ease;
     }
-    .copy-btn:hover {
+    .copy-btn:hover, .regen-btn:hover:not(:disabled) {
       color: #ffffff;
       border-color: var(--accent-1);
       background: rgba(148, 163, 184, 0.16);
@@ -593,6 +602,11 @@
     .copy-btn.copied {
       color: var(--accent-1);
       border-color: var(--accent-1);
+    }
+    .regen-btn:disabled {
+      opacity: 0.4;
+      cursor: default;
+      pointer-events: none;
     }
 
     #bar-wrap {
@@ -936,7 +950,7 @@
         </div>
 
         <div class="pill-group lang-box" role="group" aria-label="Language">
-          <span class="lang-label">Language:</span>
+          <span class="group-label">Language:</span>
           <button type="button" class="lang-btn active" data-lang="tr" onclick="setLang('tr')">Türkçe</button>
           <button type="button" class="lang-btn" data-lang="en" onclick="setLang('en')">English</button>
           <button type="button" class="lang-btn" data-lang="fr" onclick="setLang('fr')">Français</button>
@@ -964,7 +978,9 @@
     <div id="chat">
       <div id="welcomeMsg" class="msg ai">
         <div class="msg-text">Selam! Ben VYN AI. Sohbet edebilir, işlem yaptırabilir veya merak ettiğin konuları sorabilirsin.</div>
-        <button type="button" class="copy-btn" onclick="copyBubbleText(this)">Kopyala</button>
+        <div class="msg-actions">
+          <button type="button" class="copy-btn" onclick="copyBubbleText(this)">Kopyala</button>
+        </div>
       </div>
     </div>
 
@@ -1109,6 +1125,7 @@
         netErr: "Bağlantı hatası oldu.",
         copy: "Kopyala",
         copied: "Kopyalandı!",
+        regenerate: "Yeniden Oluştur",
         cards: [
           {
             title: "Serbest Sohbet",
@@ -1160,6 +1177,7 @@
         netErr: "Network error occurred.",
         copy: "Copy",
         copied: "Copied!",
+        regenerate: "Regenerate",
         cards: [
           {
             title: "Open Chat",
@@ -1211,6 +1229,7 @@
         netErr: "Erreur de connexion.",
         copy: "Copier",
         copied: "Copié !",
+        regenerate: "Régénérer",
         cards: [
           {
             title: "Discussion Libre",
@@ -1262,6 +1281,7 @@
         netErr: "Ocurrió un error de conexión.",
         copy: "Copiar",
         copied: "¡Copiado!",
+        regenerate: "Regenerar",
         cards: [
           {
             title: "Charla Libre",
@@ -1313,6 +1333,7 @@
         netErr: "Network error occurred.",
         copy: "Copy",
         copied: "Copied!",
+        regenerate: "Regenerate",
         cards: [
           {
             title: "Open Chat",
@@ -1585,14 +1606,46 @@
       });
     }
 
+    function syncRegenerateButtonsState() {
+      const ui = langUI[currentLang] || langUI.tr;
+      const aiBubbles = chat.querySelectorAll('.msg.ai');
+      const lastAiBubble = aiBubbles.length > 0 ? aiBubbles[aiBubbles.length - 1] : null;
+      const messages = slots[activeSlotIndex]?.messages || [];
+      const hasAssistantHistory = messages.some(m => m.role === 'assistant');
+
+      aiBubbles.forEach(bubble => {
+        const actions = bubble.querySelector('.msg-actions');
+        if (!actions) return;
+        const existingRegen = actions.querySelector('.regen-btn');
+        if (bubble === lastAiBubble && hasAssistantHistory) {
+          if (!existingRegen) {
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'regen-btn';
+            btn.onclick = () => regenerateLastReply();
+            actions.appendChild(btn);
+          }
+          const activeRegen = actions.querySelector('.regen-btn');
+          activeRegen.textContent = ui.regenerate;
+          activeRegen.disabled = isGeneratingReply;
+        } else if (existingRegen) {
+          existingRegen.remove();
+        }
+      });
+    }
+
     function renderActiveSlotMessages() {
       const slot = slots[activeSlotIndex];
       renderWelcomeBubble();
-      if (!slot || slot.messages.length === 0) return;
+      if (!slot || slot.messages.length === 0) {
+        syncRegenerateButtonsState();
+        return;
+      }
 
       for (const msg of slot.messages) {
         addBubble(msg.text, msg.role === 'user' ? 'user' : 'ai', msg.role !== 'user');
       }
+      syncRegenerateButtonsState();
     }
 
     function selectSlot(idx) {
@@ -1658,9 +1711,11 @@
       }
     }
 
-    function buildLockedHistory(lang) {
+    function buildLockedHistory(lang, customMessages = null) {
       const ui = langUI[lang] || langUI.tr;
-      const currentMessages = slots[activeSlotIndex]?.messages || [];
+      const currentMessages = Array.isArray(customMessages)
+        ? customMessages
+        : (slots[activeSlotIndex]?.messages || []);
       if (lang === 'all') {
         return currentMessages.map(item => ({
           role: item.role,
@@ -1705,6 +1760,7 @@
         sendBtn.setAttribute('aria-label', ui.sendTitle);
         sendBtnIcon.innerHTML = '<path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/>';
       }
+      syncRegenerateButtonsState();
     }
 
     function setTheme(themeName) {
@@ -1736,15 +1792,6 @@
       });
     }
 
-    function useStarter(index) {
-      const ui = langUI[currentLang] || langUI.tr;
-      const card = ui.cards[index];
-      if (!card) return;
-      inp.value = card.prompt;
-      autoResize(inp);
-      inp.focus();
-    }
-
     function refreshCopyButtons() {
       const ui = langUI[currentLang] || langUI.tr;
       document.querySelectorAll('.copy-btn').forEach(btn => {
@@ -1766,13 +1813,17 @@
       textDiv.textContent = ui.welcome;
       d.appendChild(textDiv);
 
+      const actionsDiv = document.createElement('div');
+      actionsDiv.className = 'msg-actions';
+
       const copyBtn = document.createElement('button');
       copyBtn.type = 'button';
       copyBtn.className = 'copy-btn';
       copyBtn.textContent = ui.copy;
       copyBtn.onclick = function () { copyBubbleText(this); };
-      d.appendChild(copyBtn);
+      actionsDiv.appendChild(copyBtn);
 
+      d.appendChild(actionsDiv);
       chat.appendChild(d);
     }
 
@@ -1882,38 +1933,7 @@
       }
     }
 
-    function addBubble(text, cls, withCopy = false) {
-      const ui = langUI[currentLang] || langUI.tr;
-      const d = document.createElement('div');
-      d.className = 'msg ' + cls;
-
-      const textDiv = document.createElement('div');
-      textDiv.className = 'msg-text';
-      textDiv.textContent = text;
-      d.appendChild(textDiv);
-
-      if (withCopy) {
-        const copyBtn = document.createElement('button');
-        copyBtn.type = 'button';
-        copyBtn.className = 'copy-btn';
-        copyBtn.textContent = ui.copy;
-        copyBtn.onclick = function () { copyBubbleText(this); };
-        d.appendChild(copyBtn);
-      }
-
-      chat.appendChild(d);
-      chat.scrollTop = chat.scrollHeight;
-      return textDiv;
-    }
-
-    function addTypingBubble(labelText) {
-      const ui = langUI[currentLang] || langUI.tr;
-      const d = document.createElement('div');
-      d.className = 'msg ai';
-
-      const textDiv = document.createElement('div');
-      textDiv.className = 'msg-text';
-
+    function createTypingContent(labelText) {
       const wrap = document.createElement('span');
       wrap.className = 'typing-wrap';
 
@@ -1932,19 +1952,165 @@
 
       wrap.appendChild(dots);
       wrap.appendChild(lbl);
-      textDiv.appendChild(wrap);
+      return wrap;
+    }
+
+    function addBubble(text, cls, withCopy = false) {
+      const ui = langUI[currentLang] || langUI.tr;
+      const d = document.createElement('div');
+      d.className = 'msg ' + cls;
+
+      const textDiv = document.createElement('div');
+      textDiv.className = 'msg-text';
+      textDiv.textContent = text;
       d.appendChild(textDiv);
+
+      if (withCopy) {
+        const actionsDiv = document.createElement('div');
+        actionsDiv.className = 'msg-actions';
+
+        const copyBtn = document.createElement('button');
+        copyBtn.type = 'button';
+        copyBtn.className = 'copy-btn';
+        copyBtn.textContent = ui.copy;
+        copyBtn.onclick = function () { copyBubbleText(this); };
+        actionsDiv.appendChild(copyBtn);
+
+        d.appendChild(actionsDiv);
+      }
+
+      chat.appendChild(d);
+      chat.scrollTop = chat.scrollHeight;
+      return textDiv;
+    }
+
+    function addTypingBubble(labelText) {
+      const ui = langUI[currentLang] || langUI.tr;
+      const d = document.createElement('div');
+      d.className = 'msg ai';
+
+      const textDiv = document.createElement('div');
+      textDiv.className = 'msg-text';
+      textDiv.appendChild(createTypingContent(labelText));
+      d.appendChild(textDiv);
+
+      const actionsDiv = document.createElement('div');
+      actionsDiv.className = 'msg-actions';
 
       const copyBtn = document.createElement('button');
       copyBtn.type = 'button';
       copyBtn.className = 'copy-btn';
       copyBtn.textContent = ui.copy;
       copyBtn.onclick = function () { copyBubbleText(this); };
-      d.appendChild(copyBtn);
+      actionsDiv.appendChild(copyBtn);
 
+      d.appendChild(actionsDiv);
       chat.appendChild(d);
       chat.scrollTop = chat.scrollHeight;
       return textDiv;
+    }
+
+    async function regenerateLastReply() {
+      if (isGeneratingReply) return;
+      const slot = slots[activeSlotIndex];
+      if (!slot || slot.messages.length === 0) return;
+
+      const lastMsg = slot.messages[slot.messages.length - 1];
+      if (!lastMsg || lastMsg.role !== 'assistant') return;
+
+      let lastUserIdx = -1;
+      for (let i = slot.messages.length - 2; i >= 0; i--) {
+        if (slot.messages[i].role === 'user') {
+          lastUserIdx = i;
+          break;
+        }
+      }
+      if (lastUserIdx === -1) return;
+
+      const previousReply = lastMsg.text;
+      const promptText = slot.messages[lastUserIdx].text;
+      const priorMessages = slot.messages.slice(0, lastUserIdx);
+
+      const ui = langUI[currentLang] || langUI.tr;
+      const modeInstruction =
+        (ui.thinkInstructions && ui.thinkInstructions[currentThinkingMode]) || '';
+      const langRule = ui.langLockRule || '';
+      const creatorRule = buildCreatorIdentityRule(promptText);
+      const crossSlotContext = buildCrossSlotContext();
+      const lockedHistory = buildLockedHistory(currentLang, priorMessages);
+      const outboundMessage = [
+        langRule,
+        creatorRule,
+        RESPONSE_STYLE_RULE,
+        crossSlotContext,
+        `User message: ${promptText}`,
+        modeInstruction
+      ]
+        .filter(Boolean)
+        .join('\n\n');
+
+      const aiBubbles = chat.querySelectorAll('.msg.ai');
+      const lastBubble = aiBubbles.length > 0 ? aiBubbles[aiBubbles.length - 1] : null;
+      const targetTextEl = lastBubble ? lastBubble.querySelector('.msg-text') : null;
+      if (!targetTextEl) return;
+
+      targetTextEl.innerHTML = '';
+      targetTextEl.appendChild(createTypingContent(ui.thinking));
+      chat.scrollTop = chat.scrollHeight;
+
+      activeAbortController = new AbortController();
+      isGeneratingReply = true;
+      syncSendButtonState();
+
+      try {
+        const r = await fetch('/api/chat', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          signal: activeAbortController.signal,
+          body: JSON.stringify({
+            message: outboundMessage,
+            rawMessage: promptText,
+            history: lockedHistory,
+            lang: currentLang,
+            forceLang: currentLang === 'all' ? 'auto' : currentLang,
+            targetLanguage: ui.langName,
+            thinkingMode: currentThinkingMode,
+            activeSlotIndex: activeSlotIndex + 1,
+            allSlotsContext: slots.map((s, idx) => ({
+              slot: idx + 1,
+              title: s.title || '',
+              messages: idx === activeSlotIndex ? priorMessages : s.messages
+            }))
+          })
+        });
+        const data = await r.json();
+
+        if (r.ok && data.reply) {
+          targetTextEl.textContent = data.reply;
+          slot.messages[slot.messages.length - 1] = { role: 'assistant', text: data.reply };
+          slot.updatedAt = Date.now();
+          saveState();
+          renderSlotList();
+        } else {
+          targetTextEl.textContent = previousReply;
+        }
+      } catch (err) {
+        targetTextEl.textContent = previousReply;
+      } finally {
+        activeAbortController = null;
+        isGeneratingReply = false;
+        syncSendButtonState();
+        chat.scrollTop = chat.scrollHeight;
+      }
+    }
+
+    function useStarter(index) {
+      const ui = langUI[currentLang] || langUI.tr;
+      const card = ui.cards[index];
+      if (!card) return;
+      inp.value = card.prompt;
+      autoResize(inp);
+      inp.focus();
     }
 
     async function sendMsg() {
