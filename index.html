@@ -135,12 +135,11 @@
       transition: background 0.35s ease;
     }
 
-    /* Şık Kilit Modal Ekranı */
-    #pinModalOverlay {
+    /* Şık Kilit & Uyarı/Onay Modal Ekranları */
+    .themed-modal-overlay {
       display: none;
       position: fixed;
       inset: 0;
-      z-index: 80;
       padding: 18px;
       align-items: center;
       justify-content: center;
@@ -151,7 +150,13 @@
       backdrop-filter: blur(16px);
       transition: background 0.35s ease;
     }
-    #pinModalOverlay.open {
+    #pinModalOverlay {
+      z-index: 80;
+    }
+    #dialogModalOverlay {
+      z-index: 90;
+    }
+    .themed-modal-overlay.open {
       display: flex;
     }
     @keyframes modalPop {
@@ -199,6 +204,11 @@
       color: var(--accent-1);
       box-shadow: 0 6px 18px rgba(0, 0, 0, 0.28);
     }
+    .pin-badge-icon.danger {
+      color: #fda4af;
+      border-color: rgba(251, 113, 133, 0.35);
+      background: linear-gradient(135deg, rgba(244, 63, 94, 0.2), rgba(255, 255, 255, 0.03));
+    }
     .pin-modal-titles {
       min-width: 0;
       flex: 1;
@@ -211,9 +221,9 @@
     }
     .pin-modal-desc {
       margin-top: 3px;
-      font-size: 0.8rem;
+      font-size: 0.82rem;
       color: #cbd5e1;
-      line-height: 1.35;
+      line-height: 1.4;
     }
     .pin-input-wrap {
       position: relative;
@@ -293,6 +303,9 @@
     .pin-btn-confirm:hover {
       transform: translateY(-1px);
       box-shadow: 0 8px 22px var(--lock-bg-2);
+    }
+    .pin-btn-confirm.danger {
+      background: linear-gradient(135deg, #f43f5e, #be123c);
     }
 
     /* Sol Kenar Çubuğu (12 Sohbet Yuvası) */
@@ -1084,7 +1097,8 @@
   </style>
 </head>
 <body class="mode-pc" data-theme="cosmic">
-  <div id="pinModalOverlay" role="dialog" aria-modal="true" aria-labelledby="pinModalTitle">
+  <!-- Temaya Duyarlı Özel Kilit Ekranı -->
+  <div id="pinModalOverlay" class="themed-modal-overlay" role="dialog" aria-modal="true" aria-labelledby="pinModalTitle">
     <div class="pin-modal-card">
       <div class="pin-modal-top">
         <div class="pin-badge-icon" aria-hidden="true">
@@ -1116,6 +1130,28 @@
       <div class="pin-modal-actions">
         <button type="button" id="pinCancelBtn" class="pin-btn-cancel" onclick="closePinModal()">İptal</button>
         <button type="button" id="pinConfirmBtn" class="pin-btn-confirm" onclick="submitPinModal()">Onayla</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Temaya Duyarlı Özel Uyarı & Onay Ekranı -->
+  <div id="dialogModalOverlay" class="themed-modal-overlay" role="dialog" aria-modal="true" aria-labelledby="dialogModalTitle">
+    <div class="pin-modal-card">
+      <div class="pin-modal-top">
+        <div id="dialogBadgeIcon" class="pin-badge-icon danger" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+            <path d="M12 9v4m0 4h.01M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <div class="pin-modal-titles">
+          <div id="dialogModalTitle" class="pin-modal-title">Uyarı</div>
+          <div id="dialogModalDesc" class="pin-modal-desc"></div>
+        </div>
+      </div>
+
+      <div class="pin-modal-actions">
+        <button type="button" id="dialogCancelBtn" class="pin-btn-cancel" onclick="resolveDialogModal(false)">İptal</button>
+        <button type="button" id="dialogConfirmBtn" class="pin-btn-confirm danger" onclick="resolveDialogModal(true)">Tamam</button>
       </div>
     </div>
   </div>
@@ -1307,6 +1343,12 @@
     const pinModalError = document.getElementById('pinModalError');
     const pinCancelBtn = document.getElementById('pinCancelBtn');
     const pinConfirmBtn = document.getElementById('pinConfirmBtn');
+    const dialogModalOverlay = document.getElementById('dialogModalOverlay');
+    const dialogBadgeIcon = document.getElementById('dialogBadgeIcon');
+    const dialogModalTitle = document.getElementById('dialogModalTitle');
+    const dialogModalDesc = document.getElementById('dialogModalDesc');
+    const dialogCancelBtn = document.getElementById('dialogCancelBtn');
+    const dialogConfirmBtn = document.getElementById('dialogConfirmBtn');
     const langButtons = document.querySelectorAll('.lang-btn');
     const themeSwatches = document.querySelectorAll('.theme-swatch');
     const thinkButtons = document.querySelectorAll('.think-btn');
@@ -1329,6 +1371,7 @@
     let activeAbortController = null;
     let isGeneratingReply = false;
     let pendingPinAction = null;
+    let pendingDialogAction = null;
 
     const RESPONSE_STYLE_RULE =
       "RESPONSE STYLE & COMPLETENESS RULE: Reply fast, concisely, and directly without unnecessary fluff or overly long paragraphs. However, NEVER cut off or end a response prematurely mid-sentence or mid-thought unless the user explicitly stops it; always finish your point cleanly. Stay aligned with the active conversation topic and do not jump to random unrelated subjects unless relevant or asked.";
@@ -1354,6 +1397,10 @@
         modalEnterDesc: "Kilitli konuşma için şifrenizi girin (en fazla 6 hane).",
         modalCancel: "İptal",
         modalConfirm: "Onayla",
+        warningTitle: "Uyarı",
+        confirmTitle: "Onay Gerekiyor",
+        okBtn: "Tamam",
+        deleteBtn: "Sil",
         pinLimitExceeded: "Hane sınırı aşıldı! Şifre en fazla 6 haneli olabilir.",
         pinEmptyWarning: "Şifre boş bırakılamaz.",
         wrongPinWarning: "Şifre hatalı!",
@@ -1420,6 +1467,10 @@
         modalEnterDesc: "Enter the password for this locked chat (max 6 characters).",
         modalCancel: "Cancel",
         modalConfirm: "Confirm",
+        warningTitle: "Warning",
+        confirmTitle: "Confirmation Required",
+        okBtn: "OK",
+        deleteBtn: "Delete",
         pinLimitExceeded: "Character limit exceeded! Password can be at most 6 characters.",
         pinEmptyWarning: "Password cannot be empty.",
         wrongPinWarning: "Incorrect password!",
@@ -1486,6 +1537,10 @@
         modalEnterDesc: "Entrez le mot de passe de ce chat verrouillé (6 caractères max).",
         modalCancel: "Annuler",
         modalConfirm: "Valider",
+        warningTitle: "Avertissement",
+        confirmTitle: "Confirmation Requise",
+        okBtn: "OK",
+        deleteBtn: "Supprimer",
         pinLimitExceeded: "Limite de caractères dépassée ! Maximum 6 caractères.",
         pinEmptyWarning: "Le mot de passe ne peut pas être vide.",
         wrongPinWarning: "Mot de passe incorrect !",
@@ -1552,6 +1607,10 @@
         modalEnterDesc: "Ingresa la contraseña de este chat bloqueado (máx. 6 caracteres).",
         modalCancel: "Cancelar",
         modalConfirm: "Confirmar",
+        warningTitle: "Aviso",
+        confirmTitle: "Confirmación Requerida",
+        okBtn: "Aceptar",
+        deleteBtn: "Eliminar",
         pinLimitExceeded: "¡Límite de caracteres excedido! Máximo 6 caracteres.",
         pinEmptyWarning: "La contraseña no puede estar vacía.",
         wrongPinWarning: "¡Contraseña incorrecta!",
@@ -1618,6 +1677,10 @@
         modalEnterDesc: "Enter the password for this locked chat (max 6 characters).",
         modalCancel: "Cancel",
         modalConfirm: "Confirm",
+        warningTitle: "Warning",
+        confirmTitle: "Confirmation Required",
+        okBtn: "OK",
+        deleteBtn: "Delete",
         pinLimitExceeded: "Character limit exceeded! Password can be at most 6 characters.",
         pinEmptyWarning: "Password cannot be empty.",
         wrongPinWarning: "Incorrect password!",
@@ -1666,6 +1729,72 @@
       }
     };
 
+    function showThemedAlert(message, titleOverride = null) {
+      const ui = langUI[currentLang] || langUI.tr;
+      return new Promise((resolve) => {
+        pendingDialogAction = { type: 'alert', resolve };
+        dialogModalTitle.textContent = titleOverride || ui.warningTitle;
+        dialogModalDesc.textContent = message;
+        dialogBadgeIcon.className = 'pin-badge-icon danger';
+        dialogBadgeIcon.innerHTML = `
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+            <path d="M12 9v4m0 4h.01M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        `;
+        dialogCancelBtn.style.display = 'none';
+        dialogConfirmBtn.textContent = ui.okBtn;
+        dialogConfirmBtn.className = 'pin-btn-confirm';
+        dialogModalOverlay.classList.add('open');
+        setTimeout(() => dialogConfirmBtn.focus(), 20);
+      });
+    }
+
+    function showThemedConfirm(message, titleOverride = null, confirmLabelOverride = null) {
+      const ui = langUI[currentLang] || langUI.tr;
+      return new Promise((resolve) => {
+        pendingDialogAction = { type: 'confirm', resolve };
+        dialogModalTitle.textContent = titleOverride || ui.confirmTitle;
+        dialogModalDesc.textContent = message;
+        dialogBadgeIcon.className = 'pin-badge-icon danger';
+        dialogBadgeIcon.innerHTML = `
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+            <path d="M4 7h16M9 7V4.5A1.5 1.5 0 0 1 10.5 3h3A1.5 1.5 0 0 1 15 4.5V7m-8 0 1 12.5A1.5 1.5 0 0 0 9.5 21h5a1.5 1.5 0 0 0 1.5-1.5L17 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        `;
+        dialogCancelBtn.style.display = 'inline-flex';
+        dialogCancelBtn.textContent = ui.modalCancel;
+        dialogConfirmBtn.textContent = confirmLabelOverride || ui.deleteBtn;
+        dialogConfirmBtn.className = 'pin-btn-confirm danger';
+        dialogModalOverlay.classList.add('open');
+        setTimeout(() => dialogConfirmBtn.focus(), 20);
+      });
+    }
+
+    function resolveDialogModal(result) {
+      if (!pendingDialogAction) return;
+      const { type, resolve } = pendingDialogAction;
+      pendingDialogAction = null;
+      dialogModalOverlay.classList.remove('open');
+      resolve(type === 'alert' ? true : Boolean(result));
+    }
+
+    dialogModalOverlay.addEventListener('click', (e) => {
+      if (e.target === dialogModalOverlay) {
+        resolveDialogModal(false);
+      }
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (!pendingDialogAction) return;
+      if (e.key === 'Escape') {
+        e.preventDefault();
+        resolveDialogModal(false);
+      } else if (e.key === 'Enter' && pendingDialogAction.type === 'alert') {
+        e.preventDefault();
+        resolveDialogModal(true);
+      }
+    });
+
     function openPinModal({ isSettingPin, slot, onSuccess }) {
       const ui = langUI[currentLang] || langUI.tr;
       pendingPinAction = { isSettingPin, slot, onSuccess };
@@ -1708,7 +1837,7 @@
       }
     }
 
-    function submitPinModal() {
+    async function submitPinModal() {
       if (!pendingPinAction) return;
       const ui = langUI[currentLang] || langUI.tr;
       const { isSettingPin, slot, onSuccess } = pendingPinAction;
@@ -1718,6 +1847,7 @@
         pinModalInput.classList.add('error');
         pinModalError.textContent = ui.pinEmptyWarning;
         pinModalInput.focus();
+        await showThemedAlert(ui.pinEmptyWarning);
         return;
       }
 
@@ -1725,6 +1855,7 @@
         pinModalInput.classList.add('error');
         pinModalError.textContent = ui.pinLimitExceeded;
         pinModalInput.focus();
+        await showThemedAlert(ui.pinLimitExceeded);
         return;
       }
 
@@ -1732,6 +1863,7 @@
         pinModalInput.classList.add('error');
         pinModalError.textContent = ui.wrongPinWarning;
         pinModalInput.focus();
+        await showThemedAlert(ui.wrongPinWarning);
         return;
       }
 
@@ -2233,12 +2365,12 @@
       }
     }
 
-    function deleteSlot(idx) {
+    async function deleteSlot(idx) {
       const ui = langUI[currentLang] || langUI.tr;
       const slot = slots[idx];
       if (!slot) return;
 
-      const confirmed = window.confirm(ui.deleteConfirm);
+      const confirmed = await showThemedConfirm(ui.deleteConfirm, ui.confirmTitle, ui.deleteBtn);
       if (!confirmed) return;
 
       if (slot.locked) {
