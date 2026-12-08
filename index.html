@@ -122,7 +122,7 @@
 
     /* Sol Kenar Çubuğu (12 Sohbet Yuvası) */
     #sidebar {
-      width: 286px;
+      width: 296px;
       flex-shrink: 0;
       background: rgba(9, 14, 28, 0.88);
       backdrop-filter: blur(14px);
@@ -135,7 +135,7 @@
       z-index: 30;
     }
     body.sidebar-collapsed #sidebar {
-      margin-left: -286px;
+      margin-left: -296px;
     }
     .sidebar-top {
       display: flex;
@@ -206,6 +206,10 @@
       border-color: var(--accent-1);
       box-shadow: 0 0 0 1px rgba(56, 189, 248, 0.22);
     }
+    .slot-item.locked {
+      border-color: rgba(251, 191, 36, 0.34);
+      background: rgba(30, 41, 59, 0.72);
+    }
     .slot-open-btn {
       flex: 1;
       min-width: 0;
@@ -226,6 +230,10 @@
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
+    }
+    .slot-item.locked .slot-title {
+      color: #fde68a;
+      letter-spacing: 0.08em;
     }
     .slot-item.empty .slot-title {
       color: #94a3b8;
@@ -257,8 +265,8 @@
       flex-shrink: 0;
     }
     .slot-icon-btn {
-      width: 28px;
-      height: 28px;
+      width: 27px;
+      height: 27px;
       border-radius: 8px;
       border: 1px solid transparent;
       background: transparent;
@@ -269,6 +277,16 @@
       cursor: pointer;
       flex-shrink: 0;
       transition: all 0.16s ease;
+    }
+    .slot-lock-btn.is-locked {
+      color: #fbbf24;
+      background: rgba(251, 191, 36, 0.14);
+      border-color: rgba(251, 191, 36, 0.34);
+    }
+    .slot-lock-btn:hover {
+      color: #fde68a;
+      background: rgba(251, 191, 36, 0.16);
+      border-color: rgba(251, 191, 36, 0.38);
     }
     .slot-edit-btn:hover {
       color: var(--accent-1);
@@ -1051,6 +1069,8 @@
     const STORAGE_KEY = 'vyn_ai_persistent_state_v2';
     const LEGACY_STORAGE_KEY = 'vyn_ai_persistent_state_v1';
     const MAX_SLOTS = 12;
+    const MAX_PIN_LENGTH = 6;
+    const REQUEST_TIMEOUT_MS = 4000;
 
     const chat = document.getElementById('chat');
     const inp = document.getElementById('inp');
@@ -1076,6 +1096,8 @@
       id: i,
       title: '',
       customTitle: false,
+      pin: '',
+      locked: false,
       messages: [],
       updatedAt: null
     }));
@@ -1089,7 +1111,7 @@
     let isGeneratingReply = false;
 
     const RESPONSE_STYLE_RULE =
-      "RESPONSE STYLE & COMPLETENESS RULE: Keep responses relatively short, clear, and concise without unnecessary fluff or overly long essays. However, NEVER cut off or end a response prematurely mid-sentence or mid-thought unless the user explicitly stops it; always finish your point cleanly. Stay aligned with the active conversation topic and do not jump to random unrelated subjects unless relevant or asked.";
+      "RESPONSE STYLE & COMPLETENESS RULE: Reply fast, concisely, and directly without unnecessary fluff or overly long paragraphs. However, NEVER cut off or end a response prematurely mid-sentence or mid-thought unless the user explicitly stops it; always finish your point cleanly. Stay aligned with the active conversation topic and do not jump to random unrelated subjects unless relevant or asked.";
 
     const langUI = {
       tr: {
@@ -1102,7 +1124,16 @@
         savedChats: "Kayıtlı Sohbetler",
         emptySlot: "Boş Yuva",
         emptySlotSub: "Yeni konuşma için hazır",
+        lockedSlotSub: "Kilitli konuşma • Şifre gerekli",
         msgCountSuffix: "mesaj",
+        lockSetTitle: "Şifre belirle ve kilitle",
+        unlockTitle: "Kilidi aç",
+        setPinPrompt: "Bu konuşma için şifre belirleyin (en fazla 6 haneli):",
+        enterPinPrompt: "Kilitli konuşma için şifreyi girin (en fazla 6 haneli):",
+        pinLimitExceeded: "Hane sınırı aşıldı! Şifre en fazla 6 haneli olabilir.",
+        pinEmptyWarning: "Şifre boş bırakılamaz.",
+        wrongPinWarning: "Şifre hatalı!",
+        deleteConfirm: "Konuşmanız siliniyor, emin misiniz?",
         renameTitle: "Yuva adını değiştir",
         renamePlaceholder: "Yeni yuva adı...",
         deleteTitle: "Bu sohbeti sil",
@@ -1110,13 +1141,14 @@
         sendTitle: "Gönder",
         stopTitle: "Durdur",
         stoppedMsg: "Yanıt durduruldu.",
+        timeoutMsg: "4 saniye içinde hızlı yanıt alınamadı, tekrar deneyebilirsin.",
         langName: "Turkish",
         langLockRule: "MANDATORY LANGUAGE LOCK: Understand the user's message even if it is written in another language, but write 100% of your reply strictly in Turkish (Türkçe). Do NOT use any other language.",
         thinkLabels: { fast: "Hızlı", logical: "Mantıklı", planned: "Planlı" },
         thinkInstructions: {
-          fast: "Kısa, net ve doğrudan sonuca odaklanan, eksiksiz ve tamamlanmış bir yanıt ver.",
-          logical: "Kısa ve öz kalacak şekilde mantıklı, gerekçeli ve tutarlı bir açıklama yap.",
-          planned: "Kısa ve öz maddelerle net, uygulanabilir ve eksiksiz bir plan sun."
+          fast: "Çok hızlı, kısa, net ve doğrudan sonuca odaklanan, eksiksiz bir yanıt ver.",
+          logical: "Hızlı ve öz kalacak şekilde mantıklı, gerekçeli ve tutarlı bir açıklama yap.",
+          planned: "Hızlı ve öz maddelerle net, uygulanabilir ve eksiksiz bir plan sun."
         },
         welcome: "Selam! Ben VYN AI. Sohbet edebilir, işlem yaptırabilir veya merak ettiğin konuları sorabilirsin.",
         placeholder: "VYN AI'a bir şey sor...",
@@ -1154,7 +1186,16 @@
         savedChats: "Saved Chats",
         emptySlot: "Empty Slot",
         emptySlotSub: "Ready for a new chat",
+        lockedSlotSub: "Locked chat • Password required",
         msgCountSuffix: "msgs",
+        lockSetTitle: "Set password and lock",
+        unlockTitle: "Unlock chat",
+        setPinPrompt: "Set a password for this chat (max 6 characters):",
+        enterPinPrompt: "Enter password for this locked chat (max 6 characters):",
+        pinLimitExceeded: "Character limit exceeded! Password can be at most 6 characters.",
+        pinEmptyWarning: "Password cannot be empty.",
+        wrongPinWarning: "Incorrect password!",
+        deleteConfirm: "Your chat is being deleted, are you sure?",
         renameTitle: "Rename slot",
         renamePlaceholder: "New slot title...",
         deleteTitle: "Delete this chat",
@@ -1162,13 +1203,14 @@
         sendTitle: "Send",
         stopTitle: "Stop",
         stoppedMsg: "Response stopped.",
+        timeoutMsg: "No response within 4 seconds, please try again.",
         langName: "English",
         langLockRule: "MANDATORY LANGUAGE LOCK: Understand the user's message even if written in Turkish or any other language, but write 100% of your reply strictly in English. Never reply in Turkish or any other language.",
         thinkLabels: { fast: "Fast", logical: "Logical", planned: "Planned" },
         thinkInstructions: {
-          fast: "Give a short, clear, direct, and complete answer.",
-          logical: "Keep it concise while explaining logically with clear reasoning.",
-          planned: "Provide a concise, complete step-by-step action plan."
+          fast: "Give a fast, short, clear, direct, and complete answer.",
+          logical: "Keep it fast and concise while explaining logically with clear reasoning.",
+          planned: "Provide a fast, concise, complete step-by-step action plan."
         },
         welcome: "Hi! I'm VYN AI. You can chat with me, get things done, or ask about anything you're curious about.",
         placeholder: "Ask VYN AI anything...",
@@ -1206,7 +1248,16 @@
         savedChats: "Chats Enregistrés",
         emptySlot: "Emplacement Vide",
         emptySlotSub: "Prêt pour un nouveau chat",
+        lockedSlotSub: "Chat verrouillé • Mot de passe requis",
         msgCountSuffix: "msgs",
+        lockSetTitle: "Définir un mot de passe et verrouiller",
+        unlockTitle: "Déverrouiller le chat",
+        setPinPrompt: "Définissez un mot de passe pour ce chat (6 caractères max) :",
+        enterPinPrompt: "Entrez le mot de passe de ce chat verrouillé (6 caractères max) :",
+        pinLimitExceeded: "Limite de caractères dépassée ! Maximum 6 caractères.",
+        pinEmptyWarning: "Le mot de passe ne peut pas être vide.",
+        wrongPinWarning: "Mot de passe incorrect !",
+        deleteConfirm: "Votre conversation va être supprimée, êtes-vous sûr ?",
         renameTitle: "Renommer l'emplacement",
         renamePlaceholder: "Nouveau titre...",
         deleteTitle: "Supprimer ce chat",
@@ -1214,13 +1265,14 @@
         sendTitle: "Envoyer",
         stopTitle: "Arrêter",
         stoppedMsg: "Réponse arrêtée.",
+        timeoutMsg: "Aucune réponse en 4 secondes, veuillez réessayer.",
         langName: "French",
         langLockRule: "MANDATORY LANGUAGE LOCK: Understand the user's message even if written in Turkish, English, or another language, but write 100% of your reply strictly in French (Français). Never reply in Turkish, English, or any other language.",
         thinkLabels: { fast: "Rapide", logical: "Logique", planned: "Planifié" },
         thinkInstructions: {
-          fast: "Donne une réponse courte, claire, directe et complète.",
-          logical: "Reste concis tout en expliquant de manière logique et claire.",
-          planned: "Propose un plan d'action concis et complet étape par étape."
+          fast: "Donne une réponse rapide, courte, claire, directe et complète.",
+          logical: "Reste rapide et concis tout en expliquant de manière logique et claire.",
+          planned: "Propose un plan d'action rapide, concis et complet étape par étape."
         },
         welcome: "Salut ! Je suis VYN AI. Tu peux discuter avec moi, effectuer des tâches ou me poser toutes tes questions.",
         placeholder: "Demande n'importe quoi à VYN AI...",
@@ -1258,7 +1310,16 @@
         savedChats: "Chats Guardados",
         emptySlot: "Espacio Vacío",
         emptySlotSub: "Listo para un nuevo chat",
+        lockedSlotSub: "Chat bloqueado • Contraseña requerida",
         msgCountSuffix: "msgs",
+        lockSetTitle: "Establecer contraseña y bloquear",
+        unlockTitle: "Desbloquear chat",
+        setPinPrompt: "Establece una contraseña para este chat (máx. 6 caracteres):",
+        enterPinPrompt: "Ingresa la contraseña de este chat bloqueado (máx. 6 caracteres):",
+        pinLimitExceeded: "¡Límite de caracteres excedido! Máximo 6 caracteres.",
+        pinEmptyWarning: "La contraseña no puede estar vacía.",
+        wrongPinWarning: "¡Contraseña incorrecta!",
+        deleteConfirm: "Tu conversación se va a eliminar, ¿estás seguro?",
         renameTitle: "Renombrar espacio",
         renamePlaceholder: "Nuevo nombre...",
         deleteTitle: "Eliminar este chat",
@@ -1266,13 +1327,14 @@
         sendTitle: "Enviar",
         stopTitle: "Detener",
         stoppedMsg: "Respuesta detenida.",
+        timeoutMsg: "Sin respuesta en 4 segundos, inténtalo de nuevo.",
         langName: "Spanish",
         langLockRule: "MANDATORY LANGUAGE LOCK: Understand the user's message even if written in Turkish, English, French, or another language, but write 100% of your reply strictly in Spanish (Español). Never reply in Turkish, English, or any other language.",
         thinkLabels: { fast: "Rápido", logical: "Lógico", planned: "Planificado" },
         thinkInstructions: {
-          fast: "Da una respuesta corta, clara, directa y completa.",
-          logical: "Sé conciso mientras explicas de forma lógica y razonada.",
-          planned: "Presenta un plan paso a paso conciso y completo."
+          fast: "Da una respuesta rápida, corta, clara, directa y completa.",
+          logical: "Sé rápido y conciso mientras explicas de forma lógica y razonada.",
+          planned: "Presenta un plan paso a paso rápido, conciso y completo."
         },
         welcome: "¡Hola! Soy VYN AI. Puedes chatear conmigo, realizar acciones o preguntarme lo que quieras.",
         placeholder: "Pregúntale lo que sea a VYN AI...",
@@ -1310,7 +1372,16 @@
         savedChats: "Saved Chats",
         emptySlot: "Empty Slot",
         emptySlotSub: "Ready for a new chat",
+        lockedSlotSub: "Locked chat • Password required",
         msgCountSuffix: "msgs",
+        lockSetTitle: "Set password and lock",
+        unlockTitle: "Unlock chat",
+        setPinPrompt: "Set a password for this chat (max 6 characters):",
+        enterPinPrompt: "Enter password for this locked chat (max 6 characters):",
+        pinLimitExceeded: "Character limit exceeded! Password can be at most 6 characters.",
+        pinEmptyWarning: "Password cannot be empty.",
+        wrongPinWarning: "Incorrect password!",
+        deleteConfirm: "Your chat is being deleted, are you sure?",
         renameTitle: "Rename slot",
         renamePlaceholder: "New slot title...",
         deleteTitle: "Delete this chat",
@@ -1318,13 +1389,14 @@
         sendTitle: "Send",
         stopTitle: "Stop",
         stoppedMsg: "Response stopped.",
+        timeoutMsg: "No response within 4 seconds, please try again.",
         langName: "Auto-Detect (User Language)",
         langLockRule: "AUTO-DETECT LANGUAGE MODE: Detect the exact language of the user's message and reply 100% in that same language. Always respond in the language the user spoke or wrote, even when switching languages.",
         thinkLabels: { fast: "Fast", logical: "Logical", planned: "Planned" },
         thinkInstructions: {
-          fast: "Give a short, clear, direct, and complete answer in the user's language.",
-          logical: "Keep it concise while explaining logically in the user's language.",
-          planned: "Provide a concise, complete step-by-step plan in the user's language."
+          fast: "Give a fast, short, clear, direct, and complete answer in the user's language.",
+          logical: "Keep it fast and concise while explaining logically in the user's language.",
+          planned: "Provide a fast, concise, complete step-by-step plan in the user's language."
         },
         welcome: "Hi! I'm VYN AI. Speak or write in any language you want and I will reply in your exact language.",
         placeholder: "Ask VYN AI in any language...",
@@ -1353,6 +1425,59 @@
         ]
       }
     };
+
+    function promptAndVerifySlotPin(slot, isSettingPin) {
+      const ui = langUI[currentLang] || langUI.tr;
+      const entered = window.prompt(isSettingPin ? ui.setPinPrompt : ui.enterPinPrompt);
+      if (entered === null) {
+        return { ok: false, cancelled: true };
+      }
+      const trimmed = entered.trim();
+      if (!trimmed) {
+        window.alert(ui.pinEmptyWarning);
+        return { ok: false, cancelled: false };
+      }
+      if (trimmed.length > MAX_PIN_LENGTH) {
+        window.alert(ui.pinLimitExceeded);
+        return { ok: false, cancelled: false };
+      }
+      if (!isSettingPin && trimmed !== (slot.pin || '')) {
+        window.alert(ui.wrongPinWarning);
+        return { ok: false, cancelled: false };
+      }
+      return { ok: true, pin: trimmed };
+    }
+
+    function toggleSlotLock(idx, event) {
+      if (event) event.stopPropagation();
+      const slot = slots[idx];
+      if (!slot) return;
+
+      if (!slot.locked) {
+        const res = promptAndVerifySlotPin(slot, true);
+        if (!res.ok) return;
+        slot.pin = res.pin;
+        slot.locked = true;
+        slot.updatedAt = Date.now();
+        if (editingSlotIndex === idx) editingSlotIndex = null;
+        saveState();
+        renderSlotList();
+        if (idx === activeSlotIndex) {
+          renderActiveSlotMessages();
+        }
+      } else {
+        const res = promptAndVerifySlotPin(slot, false);
+        if (!res.ok) return;
+        slot.locked = false;
+        slot.pin = '';
+        slot.updatedAt = Date.now();
+        saveState();
+        renderSlotList();
+        if (idx === activeSlotIndex) {
+          renderActiveSlotMessages();
+        }
+      }
+    }
 
     function buildCreatorIdentityRule(userText) {
       const normalized = (userText || '').toLocaleLowerCase('tr');
@@ -1387,19 +1512,21 @@
         const hasTitle = Boolean(slot.title && slot.title.trim());
         if (!hasTitle && slot.messages.length === 0) return;
 
-        const slotTitle = hasTitle
-          ? slot.title.trim()
-          : formatSlotTitle(slot.messages[0]?.text || '');
+        const slotTitle = slot.locked
+          ? '******'
+          : (hasTitle ? slot.title.trim() : formatSlotTitle(slot.messages[0]?.text || ''));
 
-        const recentSnippets = slot.messages
-          .slice(-4)
-          .map(m => {
-            const speaker = m.role === 'user' ? 'User' : 'VYN AI';
-            const clean = (m.text || '').replace(/\s+/g, ' ').trim();
-            const shortText = clean.length > 120 ? clean.slice(0, 120) + '...' : clean;
-            return `${speaker}: ${shortText}`;
-          })
-          .join(' | ');
+        const recentSnippets = slot.locked
+          ? ''
+          : slot.messages
+              .slice(-4)
+              .map(m => {
+                const speaker = m.role === 'user' ? 'User' : 'VYN AI';
+                const clean = (m.text || '').replace(/\s+/g, ' ').trim();
+                const shortText = clean.length > 120 ? clean.slice(0, 120) + '...' : clean;
+                return `${speaker}: ${shortText}`;
+              })
+              .join(' | ');
 
         otherSlotsSummary.push(
           `- Slot ${idx + 1} ("${slotTitle}")${recentSnippets ? `: ${recentSnippets}` : ''}`
@@ -1442,12 +1569,16 @@
           slots = Array.from({ length: MAX_SLOTS }, (_, i) => {
             const s = parsed.slots[i];
             if (!s) {
-              return { id: i, title: '', customTitle: false, messages: [], updatedAt: null };
+              return { id: i, title: '', customTitle: false, pin: '', locked: false, messages: [], updatedAt: null };
             }
+            const pin = typeof s.pin === 'string' ? s.pin.slice(0, MAX_PIN_LENGTH) : '';
+            const locked = Boolean(s.locked && pin);
             return {
               id: i,
               title: typeof s.title === 'string' ? s.title : '',
               customTitle: Boolean(s.customTitle),
+              pin,
+              locked,
               messages: Array.isArray(s.messages) ? s.messages : [],
               updatedAt: s.updatedAt || null
             };
@@ -1481,6 +1612,14 @@
 
     function startRenameSlot(idx, event) {
       if (event) event.stopPropagation();
+      const slot = slots[idx];
+      if (!slot) return;
+
+      if (slot.locked) {
+        const res = promptAndVerifySlotPin(slot, false);
+        if (!res.ok) return;
+      }
+
       editingSlotIndex = idx;
       renderSlotList();
       const input = slotList.querySelector(`input[data-rename-idx="${idx}"]`);
@@ -1511,15 +1650,19 @@
 
     function renderSlotList() {
       const ui = langUI[currentLang] || langUI.tr;
-      const usedCount = slots.filter(s => s.messages.length > 0 || (s.customTitle && s.title)).length;
+      const usedCount = slots.filter(s => s.messages.length > 0 || (s.customTitle && s.title) || s.locked).length;
       slotCounter.textContent = `${usedCount} / ${MAX_SLOTS}`;
       slotList.innerHTML = '';
 
       slots.forEach((slot, idx) => {
         const hasTitle = Boolean(slot.title && slot.title.trim());
-        const isEmpty = slot.messages.length === 0 && !hasTitle;
+        const isEmpty = slot.messages.length === 0 && !hasTitle && !slot.locked;
         const item = document.createElement('div');
-        item.className = 'slot-item' + (idx === activeSlotIndex ? ' active' : '') + (isEmpty ? ' empty' : '');
+        item.className =
+          'slot-item' +
+          (idx === activeSlotIndex ? ' active' : '') +
+          (slot.locked ? ' locked' : '') +
+          (isEmpty ? ' empty' : '');
 
         if (editingSlotIndex === idx) {
           const renameInput = document.createElement('input');
@@ -1552,16 +1695,20 @@
 
           const titleEl = document.createElement('div');
           titleEl.className = 'slot-title';
-          const displayTitle = hasTitle
-            ? slot.title
-            : (slot.messages.length > 0 ? formatSlotTitle(slot.messages[0]?.text) : ui.emptySlot);
+          const displayTitle = slot.locked
+            ? '******'
+            : (hasTitle
+                ? slot.title
+                : (slot.messages.length > 0 ? formatSlotTitle(slot.messages[0]?.text) : ui.emptySlot));
           titleEl.textContent = `${idx + 1}. ${displayTitle}`;
 
           const subEl = document.createElement('div');
           subEl.className = 'slot-sub';
-          subEl.textContent = slot.messages.length > 0
-            ? `${slot.messages.length} ${ui.msgCountSuffix}`
-            : ui.emptySlotSub;
+          subEl.textContent = slot.locked
+            ? ui.lockedSlotSub
+            : (slot.messages.length > 0
+                ? `${slot.messages.length} ${ui.msgCountSuffix}`
+                : ui.emptySlotSub);
 
           openBtn.appendChild(titleEl);
           openBtn.appendChild(subEl);
@@ -1571,6 +1718,27 @@
         const actions = document.createElement('div');
         actions.className = 'slot-actions';
 
+        const lockBtn = document.createElement('button');
+        lockBtn.type = 'button';
+        lockBtn.className = 'slot-icon-btn slot-lock-btn' + (slot.locked ? ' is-locked' : '');
+        const lockLabel = slot.locked ? ui.unlockTitle : ui.lockSetTitle;
+        lockBtn.title = lockLabel;
+        lockBtn.setAttribute('aria-label', lockLabel);
+        lockBtn.onclick = (e) => toggleSlotLock(idx, e);
+        lockBtn.innerHTML = slot.locked
+          ? `
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <rect x="5" y="11" width="14" height="10" rx="2.2" stroke="currentColor" stroke-width="1.9"/>
+              <path d="M8 11V7.5a4 4 0 0 1 8 0V11" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/>
+            </svg>
+          `
+          : `
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <rect x="5" y="11" width="14" height="10" rx="2.2" stroke="currentColor" stroke-width="1.9"/>
+              <path d="M8 11V7.5a4 4 0 0 1 7.4-2.1" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/>
+            </svg>
+          `;
+
         const editBtn = document.createElement('button');
         editBtn.type = 'button';
         editBtn.className = 'slot-icon-btn slot-edit-btn';
@@ -1578,7 +1746,7 @@
         editBtn.setAttribute('aria-label', ui.renameTitle);
         editBtn.onclick = (e) => startRenameSlot(idx, e);
         editBtn.innerHTML = `
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" aria-hidden="true">
             <path d="M16.862 4.487l1.687-1.688a1.875 1.875 0 1 1 2.652 2.652L6.832 19.82a4.5 4.5 0 0 1-1.897 1.13l-2.685.8.8-2.685a4.5 4.5 0 0 1 1.13-1.897L16.863 4.487Zm0 0L19.5 7.125" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"/>
           </svg>
         `;
@@ -1594,11 +1762,12 @@
           deleteSlot(idx);
         };
         delBtn.innerHTML = `
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" aria-hidden="true">
             <path d="M4 7h16M9 7V4.5A1.5 1.5 0 0 1 10.5 3h3A1.5 1.5 0 0 1 15 4.5V7m-8 0 1 12.5A1.5 1.5 0 0 0 9.5 21h5a1.5 1.5 0 0 0 1.5-1.5L17 7" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"/>
           </svg>
         `;
 
+        actions.appendChild(lockBtn);
         actions.appendChild(editBtn);
         actions.appendChild(delBtn);
         item.appendChild(actions);
@@ -1637,7 +1806,7 @@
     function renderActiveSlotMessages() {
       const slot = slots[activeSlotIndex];
       renderWelcomeBubble();
-      if (!slot || slot.messages.length === 0) {
+      if (!slot || slot.locked || slot.messages.length === 0) {
         syncRegenerateButtonsState();
         return;
       }
@@ -1649,6 +1818,14 @@
     }
 
     function selectSlot(idx) {
+      const targetSlot = slots[idx];
+      if (!targetSlot) return;
+
+      if (targetSlot.locked) {
+        const res = promptAndVerifySlotPin(targetSlot, false);
+        if (!res.ok) return;
+      }
+
       if (editingSlotIndex !== null) editingSlotIndex = null;
       if (isGeneratingReply && activeAbortController) {
         activeAbortController.abort();
@@ -1667,20 +1844,29 @@
       if (isGeneratingReply && activeAbortController) {
         activeAbortController.abort();
       }
-      const emptyIdx = slots.findIndex(s => s.messages.length === 0 && !s.customTitle);
+      const emptyIdx = slots.findIndex(s => s.messages.length === 0 && !s.customTitle && !s.locked);
       if (emptyIdx !== -1) {
         activeSlotIndex = emptyIdx;
       } else {
         let oldestIdx = 0;
         let oldestTime = Infinity;
         slots.forEach((s, i) => {
+          if (s.locked) return;
           const t = s.updatedAt || 0;
           if (t < oldestTime) {
             oldestTime = t;
             oldestIdx = i;
           }
         });
-        slots[oldestIdx] = { id: oldestIdx, title: '', customTitle: false, messages: [], updatedAt: null };
+        slots[oldestIdx] = {
+          id: oldestIdx,
+          title: '',
+          customTitle: false,
+          pin: '',
+          locked: false,
+          messages: [],
+          updatedAt: null
+        };
         activeSlotIndex = oldestIdx;
       }
 
@@ -1693,6 +1879,18 @@
     }
 
     function deleteSlot(idx) {
+      const ui = langUI[currentLang] || langUI.tr;
+      const slot = slots[idx];
+      if (!slot) return;
+
+      const confirmed = window.confirm(ui.deleteConfirm);
+      if (!confirmed) return;
+
+      if (slot.locked) {
+        const res = promptAndVerifySlotPin(slot, false);
+        if (!res.ok) return;
+      }
+
       if (editingSlotIndex === idx) editingSlotIndex = null;
       if (idx === activeSlotIndex && isGeneratingReply && activeAbortController) {
         activeAbortController.abort();
@@ -1701,6 +1899,8 @@
         id: idx,
         title: '',
         customTitle: false,
+        pin: '',
+        locked: false,
         messages: [],
         updatedAt: null
       };
@@ -1830,7 +2030,9 @@
     function downloadChatTxt() {
       const activeSlot = slots[activeSlotIndex];
       const activeMessages = activeSlot?.messages || [];
-      const slotLabel = activeSlot?.title ? `${activeSlotIndex + 1} (${activeSlot.title})` : `${activeSlotIndex + 1}`;
+      const slotLabel = activeSlot?.locked
+        ? `${activeSlotIndex + 1} (******)`
+        : (activeSlot?.title ? `${activeSlotIndex + 1} (${activeSlot.title})` : `${activeSlotIndex + 1}`);
       const lines = [`VYN AI - Yuva ${slotLabel} Sohbet Kaydı`, '====================================', ''];
       const welcomeEl = document.querySelector('#welcomeMsg .msg-text');
       if (welcomeEl && welcomeEl.textContent) {
@@ -2010,6 +2212,27 @@
       return textDiv;
     }
 
+    async function fetchChatWithTimeout(payload, controller) {
+      let timedOut = false;
+      const timerId = setTimeout(() => {
+        timedOut = true;
+        controller.abort();
+      }, REQUEST_TIMEOUT_MS);
+
+      try {
+        const response = await fetch('/api/chat', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          signal: controller.signal,
+          body: JSON.stringify(payload)
+        });
+        const data = await response.json();
+        return { response, data, timedOut };
+      } finally {
+        clearTimeout(timerId);
+      }
+    }
+
     async function regenerateLastReply() {
       if (isGeneratingReply) return;
       const slot = slots[activeSlotIndex];
@@ -2063,11 +2286,8 @@
       syncSendButtonState();
 
       try {
-        const r = await fetch('/api/chat', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          signal: activeAbortController.signal,
-          body: JSON.stringify({
+        const { response: r, data } = await fetchChatWithTimeout(
+          {
             message: outboundMessage,
             rawMessage: promptText,
             history: lockedHistory,
@@ -2075,15 +2295,17 @@
             forceLang: currentLang === 'all' ? 'auto' : currentLang,
             targetLanguage: ui.langName,
             thinkingMode: currentThinkingMode,
+            maxThinkSeconds: 4,
             activeSlotIndex: activeSlotIndex + 1,
             allSlotsContext: slots.map((s, idx) => ({
               slot: idx + 1,
-              title: s.title || '',
-              messages: idx === activeSlotIndex ? priorMessages : s.messages
+              title: s.locked ? '******' : (s.title || ''),
+              locked: s.locked,
+              messages: s.locked ? [] : (idx === activeSlotIndex ? priorMessages : s.messages)
             }))
-          })
-        });
-        const data = await r.json();
+          },
+          activeAbortController
+        );
 
         if (r.ok && data.reply) {
           targetTextEl.textContent = data.reply;
@@ -2154,11 +2376,8 @@
       syncSendButtonState();
 
       try {
-        const r = await fetch('/api/chat', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          signal: activeAbortController.signal,
-          body: JSON.stringify({
+        const { response: r, data } = await fetchChatWithTimeout(
+          {
             message: outboundMessage,
             rawMessage: q,
             history: lockedHistory,
@@ -2166,15 +2385,17 @@
             forceLang: currentLang === 'all' ? 'auto' : currentLang,
             targetLanguage: ui.langName,
             thinkingMode: currentThinkingMode,
+            maxThinkSeconds: 4,
             activeSlotIndex: activeSlotIndex + 1,
             allSlotsContext: slots.map((s, idx) => ({
               slot: idx + 1,
-              title: s.title || '',
-              messages: s.messages
+              title: s.locked ? '******' : (s.title || ''),
+              locked: s.locked,
+              messages: s.locked ? [] : s.messages
             }))
-          })
-        });
-        const data = await r.json();
+          },
+          activeAbortController
+        );
 
         if (r.ok && data.reply) {
           waitText.textContent = data.reply;
@@ -2191,7 +2412,7 @@
         }
       } catch (err) {
         if (err && err.name === 'AbortError') {
-          waitText.textContent = ui.stoppedMsg;
+          waitText.textContent = ui.timeoutMsg;
         } else {
           waitText.textContent = ui.netErr;
         }
