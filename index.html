@@ -1425,7 +1425,7 @@
     const LEGACY_STORAGE_KEY = 'vyn_ai_persistent_state_v1';
     const MAX_SLOTS = 12;
     const MAX_PIN_LENGTH = 6;
-    const REQUEST_TIMEOUT_MS = 4000;
+    const REQUEST_TIMEOUT_MS = 45000;
 
     const chat = document.getElementById('chat');
     const inp = document.getElementById('inp');
@@ -1549,7 +1549,7 @@
         sendTitle: "Gönder",
         stopTitle: "Durdur",
         stoppedMsg: "Yanıt durduruldu.",
-        timeoutMsg: "4 saniye içinde hızlı yanıt alınamadı, tekrar deneyebilirsin.",
+        timeoutMsg: "Yanıt süresi uzadı, tekrar deneyebilirsin.",
         langName: "Turkish",
         langLockRule: "MANDATORY LANGUAGE LOCK: Understand the user's message even if it is written in another language, but write 100% of your reply strictly in Turkish (Türkçe). Do NOT use any other language.",
         thinkLabels: { fast: "Hızlı", logical: "Mantıklı", planned: "Planlı" },
@@ -1562,7 +1562,7 @@
         placeholder: "VYN AI'a bir şey sor...",
         thinking: "Düşünüyorum...",
         error: "Cevap alınamadı.",
-        netErr: "Bağlantı hatası oldu.",
+        netErr: "Bağlantı hatası oldu, tekrar deneyebilirsin.",
         copy: "Kopyala",
         copied: "Kopyalandı!",
         regenerate: "Yeniden Oluştur",
@@ -1619,7 +1619,7 @@
         sendTitle: "Send",
         stopTitle: "Stop",
         stoppedMsg: "Response stopped.",
-        timeoutMsg: "No response within 4 seconds, please try again.",
+        timeoutMsg: "The response took too long, please try again.",
         langName: "English",
         langLockRule: "MANDATORY LANGUAGE LOCK: Understand the user's message even if written in Turkish or any other language, but write 100% of your reply strictly in English. Never reply in Turkish or any other language.",
         thinkLabels: { fast: "Fast", logical: "Logical", planned: "Planned" },
@@ -1632,7 +1632,7 @@
         placeholder: "Ask VYN AI anything...",
         thinking: "Thinking...",
         error: "Could not get a response.",
-        netErr: "Network error occurred.",
+        netErr: "Network error occurred, please try again.",
         copy: "Copy",
         copied: "Copied!",
         regenerate: "Regenerate",
@@ -1689,7 +1689,7 @@
         sendTitle: "Envoyer",
         stopTitle: "Arrêter",
         stoppedMsg: "Réponse arrêtée.",
-        timeoutMsg: "Aucune réponse en 4 secondes, veuillez réessayer.",
+        timeoutMsg: "La réponse a pris trop de temps, veuillez réessayer.",
         langName: "French",
         langLockRule: "MANDATORY LANGUAGE LOCK: Understand the user's message even if written in Turkish, English, or another language, but write 100% of your reply strictly in French (Français). Never reply in Turkish, English, or any other language.",
         thinkLabels: { fast: "Rapide", logical: "Logique", planned: "Planifié" },
@@ -1702,7 +1702,7 @@
         placeholder: "Demande n'importe quoi à VYN AI...",
         thinking: "Réflexion en cours...",
         error: "Impossible d'obtenir une réponse.",
-        netErr: "Erreur de connexion.",
+        netErr: "Erreur de connexion, veuillez réessayer.",
         copy: "Copier",
         copied: "Copié !",
         regenerate: "Régénérer",
@@ -1759,7 +1759,7 @@
         sendTitle: "Enviar",
         stopTitle: "Detener",
         stoppedMsg: "Respuesta detenida.",
-        timeoutMsg: "Sin respuesta en 4 segundos, inténtalo de nuevo.",
+        timeoutMsg: "La respuesta tardó demasiado, inténtalo de nuevo.",
         langName: "Spanish",
         langLockRule: "MANDATORY LANGUAGE LOCK: Understand the user's message even if written in Turkish, English, French, or another language, but write 100% of your reply strictly in Spanish (Español). Never reply in Turkish, English, or any other language.",
         thinkLabels: { fast: "Rápido", logical: "Lógico", planned: "Planificado" },
@@ -1772,7 +1772,7 @@
         placeholder: "Pregúntale lo que sea a VYN AI...",
         thinking: "Pensando...",
         error: "No se pudo obtener respuesta.",
-        netErr: "Ocurrió un error de conexión.",
+        netErr: "Ocurrió un error de conexión, inténtalo de nuevo.",
         copy: "Copiar",
         copied: "¡Copiado!",
         regenerate: "Regenerar",
@@ -1829,7 +1829,7 @@
         sendTitle: "Send",
         stopTitle: "Stop",
         stoppedMsg: "Response stopped.",
-        timeoutMsg: "No response within 4 seconds, please try again.",
+        timeoutMsg: "The response took too long, please try again.",
         langName: "Auto-Detect (User Language)",
         langLockRule: "AUTO-DETECT LANGUAGE MODE: Detect the exact language of the user's message and reply 100% in that same language. Always respond in the language the user spoke or wrote, even when switching languages.",
         thinkLabels: { fast: "Fast", logical: "Logical", planned: "Planned" },
@@ -1842,7 +1842,7 @@
         placeholder: "Ask VYN AI in any language...",
         thinking: "Thinking...",
         error: "Could not get a response.",
-        netErr: "Network error occurred.",
+        netErr: "Network error occurred, please try again.",
         copy: "Copy",
         copied: "Copied!",
         regenerate: "Regenerate",
@@ -2907,7 +2907,6 @@
             forceLang: currentLang === 'all' ? 'auto' : currentLang,
             targetLanguage: ui.langName,
             thinkingMode: currentThinkingMode,
-            maxThinkSeconds: 4,
             activeSlotIndex: activeSlotIndex + 1,
             allSlotsContext: slots.map((s, idx) => ({
               slot: idx + 1,
@@ -2988,7 +2987,7 @@
       syncSendButtonState();
 
       try {
-        const { response: r, data } = await fetchChatWithTimeout(
+        const { response: r, data, timedOut } = await fetchChatWithTimeout(
           {
             message: outboundMessage,
             rawMessage: q,
@@ -2997,7 +2996,6 @@
             forceLang: currentLang === 'all' ? 'auto' : currentLang,
             targetLanguage: ui.langName,
             thinkingMode: currentThinkingMode,
-            maxThinkSeconds: 4,
             activeSlotIndex: activeSlotIndex + 1,
             allSlotsContext: slots.map((s, idx) => ({
               slot: idx + 1,
@@ -3024,7 +3022,7 @@
         }
       } catch (err) {
         if (err && err.name === 'AbortError') {
-          waitText.textContent = ui.timeoutMsg;
+          waitText.textContent = timedOut ? ui.timeoutMsg : ui.stoppedMsg;
         } else {
           waitText.textContent = ui.netErr;
         }
