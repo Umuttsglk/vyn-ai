@@ -122,7 +122,21 @@
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
-    html, body {
+    html {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 15% 20%, var(--bg-glow-1), transparent 46%),
+        radial-gradient(circle at 85% 80%, var(--bg-glow-2), transparent 46%),
+        var(--bg-base);
+      background-attachment: scroll;
+    }
+    body {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
       width: 100%;
       height: var(--app-height);
       max-height: var(--app-height);
@@ -133,11 +147,9 @@
         var(--bg-base);
       background-attachment: scroll;
       color: #f8fafc;
-      transition: background 0.35s ease;
-    }
-    body {
       display: flex;
       flex-direction: row;
+      transition: background 0.35s ease;
     }
 
     /* Şık Kilit & Uyarı/Onay Modal Ekranları */
@@ -518,8 +530,8 @@
       min-width: 0;
       display: flex;
       flex-direction: column;
-      height: var(--app-height);
-      max-height: var(--app-height);
+      height: 100%;
+      max-height: 100%;
       background: transparent;
     }
 
@@ -828,7 +840,7 @@
 
     #bar-wrap {
       flex-shrink: 0;
-      padding: 6px 16px calc(10px + env(safe-area-inset-bottom, 0px));
+      padding: 6px 16px calc(8px + env(safe-area-inset-bottom, 0px));
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -1472,14 +1484,16 @@
     function syncViewportHeight() {
       const vv = window.visualViewport;
       const heightPx = vv ? Math.round(vv.height) : window.innerHeight;
-      const offsetTopPx = vv ? Math.max(0, Math.round(vv.offsetTop)) : 0;
       document.documentElement.style.setProperty('--app-height', `${heightPx}px`);
-      document.body.style.paddingTop = `${offsetTopPx}px`;
+      document.body.style.top = '0px';
+      document.body.style.height = `${heightPx}px`;
+      document.body.style.maxHeight = `${heightPx}px`;
 
       const keyboardLikelyOpen =
         document.activeElement === inp &&
         window.innerHeight - heightPx > 120;
       document.body.classList.toggle('keyboard-open', Boolean(keyboardLikelyOpen));
+      window.scrollTo(0, 0);
       chat.scrollTop = chat.scrollHeight;
     }
 
@@ -1488,8 +1502,13 @@
       window.visualViewport.addEventListener('scroll', syncViewportHeight);
     }
     window.addEventListener('resize', syncViewportHeight);
-    inp.addEventListener('focus', () => setTimeout(syncViewportHeight, 60));
-    inp.addEventListener('blur', () => setTimeout(syncViewportHeight, 120));
+    window.addEventListener('scroll', () => {
+      if (window.scrollX !== 0 || window.scrollY !== 0) {
+        window.scrollTo(0, 0);
+      }
+    });
+    inp.addEventListener('focus', () => setTimeout(syncViewportHeight, 50));
+    inp.addEventListener('blur', () => setTimeout(syncViewportHeight, 100));
 
     const RESPONSE_STYLE_RULE =
       "RESPONSE STYLE & COMPLETENESS RULE: Reply fast, concisely, and directly without unnecessary fluff or overly long paragraphs. However, NEVER cut off or end a response prematurely mid-sentence or mid-thought unless the user explicitly stops it; always finish your point cleanly. Stay aligned with the active conversation topic and do not jump to random unrelated subjects unless relevant or asked.";
