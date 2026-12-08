@@ -1072,6 +1072,9 @@
     let activeAbortController = null;
     let isGeneratingReply = false;
 
+    const RESPONSE_STYLE_RULE =
+      "RESPONSE STYLE & COMPLETENESS RULE: Keep responses relatively short, clear, and concise without unnecessary fluff or overly long essays. However, NEVER cut off or end a response prematurely mid-sentence or mid-thought unless the user explicitly stops it; always finish your point cleanly. Stay aligned with the active conversation topic and do not jump to random unrelated subjects unless relevant or asked.";
+
     const langUI = {
       tr: {
         subtitle: "Sohbet, İşlem & Bilgi Asistanı",
@@ -1095,9 +1098,9 @@
         langLockRule: "MANDATORY LANGUAGE LOCK: Understand the user's message even if it is written in another language, but write 100% of your reply strictly in Turkish (Türkçe). Do NOT use any other language.",
         thinkLabels: { fast: "Hızlı", logical: "Mantıklı", planned: "Planlı" },
         thinkInstructions: {
-          fast: "Kısa, net ve doğrudan sonuca odaklanan bir yanıt ver.",
-          logical: "Mantıklı, gerekçeli ve analitik bir şekilde açıkla.",
-          planned: "Adım adım, düzenli ve uygulanabilir bir plan sun."
+          fast: "Kısa, net ve doğrudan sonuca odaklanan, eksiksiz ve tamamlanmış bir yanıt ver.",
+          logical: "Kısa ve öz kalacak şekilde mantıklı, gerekçeli ve tutarlı bir açıklama yap.",
+          planned: "Kısa ve öz maddelerle net, uygulanabilir ve eksiksiz bir plan sun."
         },
         welcome: "Selam! Ben VYN AI. Sohbet edebilir, işlem yaptırabilir veya merak ettiğin konuları sorabilirsin.",
         placeholder: "VYN AI'a bir şey sor...",
@@ -1146,9 +1149,9 @@
         langLockRule: "MANDATORY LANGUAGE LOCK: Understand the user's message even if written in Turkish or any other language, but write 100% of your reply strictly in English. Never reply in Turkish or any other language.",
         thinkLabels: { fast: "Fast", logical: "Logical", planned: "Planned" },
         thinkInstructions: {
-          fast: "Give a short, clear, and direct answer.",
-          logical: "Explain logically with clear reasoning.",
-          planned: "Provide a structured, step-by-step action plan."
+          fast: "Give a short, clear, direct, and complete answer.",
+          logical: "Keep it concise while explaining logically with clear reasoning.",
+          planned: "Provide a concise, complete step-by-step action plan."
         },
         welcome: "Hi! I'm VYN AI. You can chat with me, get things done, or ask about anything you're curious about.",
         placeholder: "Ask VYN AI anything...",
@@ -1197,9 +1200,9 @@
         langLockRule: "MANDATORY LANGUAGE LOCK: Understand the user's message even if written in Turkish, English, or another language, but write 100% of your reply strictly in French (Français). Never reply in Turkish, English, or any other language.",
         thinkLabels: { fast: "Rapide", logical: "Logique", planned: "Planifié" },
         thinkInstructions: {
-          fast: "Donne une réponse courte, claire et directe.",
-          logical: "Explique de manière logique et structurée.",
-          planned: "Propose un plan d'action clair étape par étape."
+          fast: "Donne une réponse courte, claire, directe et complète.",
+          logical: "Reste concis tout en expliquant de manière logique et claire.",
+          planned: "Propose un plan d'action concis et complet étape par étape."
         },
         welcome: "Salut ! Je suis VYN AI. Tu peux discuter avec moi, effectuer des tâches ou me poser toutes tes questions.",
         placeholder: "Demande n'importe quoi à VYN AI...",
@@ -1248,9 +1251,9 @@
         langLockRule: "MANDATORY LANGUAGE LOCK: Understand the user's message even if written in Turkish, English, French, or another language, but write 100% of your reply strictly in Spanish (Español). Never reply in Turkish, English, or any other language.",
         thinkLabels: { fast: "Rápido", logical: "Lógico", planned: "Planificado" },
         thinkInstructions: {
-          fast: "Da una respuesta corta, clara y directa.",
-          logical: "Explica de forma lógica y razonada.",
-          planned: "Presenta un plan paso a paso claro y práctico."
+          fast: "Da una respuesta corta, clara, directa y completa.",
+          logical: "Sé conciso mientras explicas de forma lógica y razonada.",
+          planned: "Presenta un plan paso a paso conciso y completo."
         },
         welcome: "¡Hola! Soy VYN AI. Puedes chatear conmigo, realizar acciones o preguntarme lo que quieras.",
         placeholder: "Pregúntale lo que sea a VYN AI...",
@@ -1299,9 +1302,9 @@
         langLockRule: "AUTO-DETECT LANGUAGE MODE: Detect the exact language of the user's message and reply 100% in that same language. Always respond in the language the user spoke or wrote, even when switching languages.",
         thinkLabels: { fast: "Fast", logical: "Logical", planned: "Planned" },
         thinkInstructions: {
-          fast: "Give a short, clear, and direct answer in the user's spoken/written language.",
-          logical: "Explain logically with clear reasoning in the user's spoken/written language.",
-          planned: "Provide a structured, step-by-step action plan in the user's spoken/written language."
+          fast: "Give a short, clear, direct, and complete answer in the user's language.",
+          logical: "Keep it concise while explaining logically in the user's language.",
+          planned: "Provide a concise, complete step-by-step plan in the user's language."
         },
         welcome: "Hi! I'm VYN AI. Speak or write in any language you want and I will reply in your exact language.",
         placeholder: "Ask VYN AI in any language...",
@@ -1353,6 +1356,44 @@
       }
 
       return rules.join('\n');
+    }
+
+    function buildCrossSlotContext() {
+      const otherSlotsSummary = [];
+
+      slots.forEach((slot, idx) => {
+        if (idx === activeSlotIndex) return;
+        const hasTitle = Boolean(slot.title && slot.title.trim());
+        if (!hasTitle && slot.messages.length === 0) return;
+
+        const slotTitle = hasTitle
+          ? slot.title.trim()
+          : formatSlotTitle(slot.messages[0]?.text || '');
+
+        const recentSnippets = slot.messages
+          .slice(-4)
+          .map(m => {
+            const speaker = m.role === 'user' ? 'User' : 'VYN AI';
+            const clean = (m.text || '').replace(/\s+/g, ' ').trim();
+            const shortText = clean.length > 120 ? clean.slice(0, 120) + '...' : clean;
+            return `${speaker}: ${shortText}`;
+          })
+          .join(' | ');
+
+        otherSlotsSummary.push(
+          `- Slot ${idx + 1} ("${slotTitle}")${recentSnippets ? `: ${recentSnippets}` : ''}`
+        );
+      });
+
+      if (otherSlotsSummary.length === 0) {
+        return `ACTIVE SLOT MEMORY: You are currently in Slot ${activeSlotIndex + 1}. Remember every message in this active conversation and stay consistent with it.`;
+      }
+
+      return [
+        `CROSS-SLOT & ACTIVE MEMORY: You are currently in Slot ${activeSlotIndex + 1}. Keep full continuity with all messages in the current active slot, and also be aware of what was discussed in other slots so you understand the user's full context.`,
+        `When the user asks open-ended/continuation questions (like "napalım", "what next", or refers to past topics), you may naturally reference relevant topics from other slots if helpful, while keeping your answer focused, concise, and not randomly derailing the current thread.`,
+        `Other slots overview:\n${otherSlotsSummary.join('\n')}`
+      ].join('\n');
     }
 
     function saveState() {
@@ -1915,8 +1956,16 @@
         (ui.thinkInstructions && ui.thinkInstructions[currentThinkingMode]) || '';
       const langRule = ui.langLockRule || '';
       const creatorRule = buildCreatorIdentityRule(q);
+      const crossSlotContext = buildCrossSlotContext();
       const lockedHistory = buildLockedHistory(currentLang);
-      const outboundMessage = [langRule, creatorRule, `User message: ${q}`, modeInstruction]
+      const outboundMessage = [
+        langRule,
+        creatorRule,
+        RESPONSE_STYLE_RULE,
+        crossSlotContext,
+        `User message: ${q}`,
+        modeInstruction
+      ]
         .filter(Boolean)
         .join('\n\n');
 
@@ -1950,7 +1999,13 @@
             lang: currentLang,
             forceLang: currentLang === 'all' ? 'auto' : currentLang,
             targetLanguage: ui.langName,
-            thinkingMode: currentThinkingMode
+            thinkingMode: currentThinkingMode,
+            activeSlotIndex: activeSlotIndex + 1,
+            allSlotsContext: slots.map((s, idx) => ({
+              slot: idx + 1,
+              title: s.title || '',
+              messages: s.messages
+            }))
           })
         });
         const data = await r.json();
