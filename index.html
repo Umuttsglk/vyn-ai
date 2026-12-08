@@ -54,6 +54,9 @@
       --bg-glow-1: rgba(124, 58, 237, 0.24);
       --bg-glow-2: rgba(56, 189, 248, 0.18);
       --bg-base: linear-gradient(160deg, #070b14 0%, #0f172a 55%, #091021 100%);
+      --lock-bg-1: rgba(124, 58, 237, 0.32);
+      --lock-bg-2: rgba(56, 189, 248, 0.26);
+      --lock-surface: linear-gradient(155deg, rgba(13, 20, 38, 0.92), rgba(22, 33, 62, 0.88));
       --accent-1: #38bdf8;
       --accent-2: #a855f7;
       --send-grad: linear-gradient(135deg, #38bdf8, #2563eb);
@@ -65,6 +68,9 @@
       --bg-glow-1: rgba(124, 58, 237, 0.24);
       --bg-glow-2: rgba(56, 189, 248, 0.18);
       --bg-base: linear-gradient(160deg, #070b14 0%, #0f172a 55%, #091021 100%);
+      --lock-bg-1: rgba(124, 58, 237, 0.34);
+      --lock-bg-2: rgba(56, 189, 248, 0.28);
+      --lock-surface: linear-gradient(155deg, rgba(12, 18, 36, 0.94), rgba(23, 34, 64, 0.9));
       --accent-1: #38bdf8;
       --accent-2: #a855f7;
       --send-grad: linear-gradient(135deg, #38bdf8, #2563eb);
@@ -76,6 +82,9 @@
       --bg-glow-1: rgba(6, 182, 212, 0.26);
       --bg-glow-2: rgba(59, 130, 246, 0.2);
       --bg-base: linear-gradient(160deg, #041018 0%, #081c2c 55%, #05121d 100%);
+      --lock-bg-1: rgba(6, 182, 212, 0.34);
+      --lock-bg-2: rgba(37, 99, 235, 0.28);
+      --lock-surface: linear-gradient(155deg, rgba(5, 18, 29, 0.94), rgba(10, 35, 54, 0.9));
       --accent-1: #22d3ee;
       --accent-2: #3b82f6;
       --send-grad: linear-gradient(135deg, #22d3ee, #0284c7);
@@ -87,6 +96,9 @@
       --bg-glow-1: rgba(168, 85, 247, 0.28);
       --bg-glow-2: rgba(236, 72, 153, 0.18);
       --bg-base: linear-gradient(160deg, #10071a 0%, #1d0e33 55%, #120820 100%);
+      --lock-bg-1: rgba(168, 85, 247, 0.36);
+      --lock-bg-2: rgba(236, 72, 153, 0.28);
+      --lock-surface: linear-gradient(155deg, rgba(18, 8, 30, 0.94), rgba(38, 16, 62, 0.9));
       --accent-1: #c084fc;
       --accent-2: #f472b6;
       --send-grad: linear-gradient(135deg, #c084fc, #9333ea);
@@ -98,6 +110,9 @@
       --bg-glow-1: rgba(16, 185, 129, 0.24);
       --bg-glow-2: rgba(20, 184, 166, 0.18);
       --bg-base: linear-gradient(160deg, #05130f 0%, #0b241d 55%, #061712 100%);
+      --lock-bg-1: rgba(16, 185, 129, 0.34);
+      --lock-bg-2: rgba(20, 184, 166, 0.26);
+      --lock-surface: linear-gradient(155deg, rgba(6, 20, 16, 0.94), rgba(12, 42, 34, 0.9));
       --accent-1: #34d399;
       --accent-2: #2dd4bf;
       --send-grad: linear-gradient(135deg, #34d399, #059669);
@@ -118,6 +133,166 @@
       height: 100vh;
       overflow: hidden;
       transition: background 0.35s ease;
+    }
+
+    /* Şık Kilit Modal Ekranı */
+    #pinModalOverlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 80;
+      padding: 18px;
+      align-items: center;
+      justify-content: center;
+      background:
+        radial-gradient(circle at 22% 24%, var(--lock-bg-1), transparent 48%),
+        radial-gradient(circle at 78% 76%, var(--lock-bg-2), transparent 50%),
+        rgba(4, 7, 15, 0.78);
+      backdrop-filter: blur(16px);
+      transition: background 0.35s ease;
+    }
+    #pinModalOverlay.open {
+      display: flex;
+    }
+    @keyframes modalPop {
+      from {
+        opacity: 0;
+        transform: translateY(12px) scale(0.96);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+    .pin-modal-card {
+      width: 100%;
+      max-width: 390px;
+      background: var(--lock-surface);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      box-shadow:
+        0 24px 60px rgba(0, 0, 0, 0.55),
+        0 0 0 1px rgba(255, 255, 255, 0.05) inset,
+        0 0 36px var(--lock-bg-2);
+      border-radius: 24px;
+      padding: 24px 22px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      animation: modalPop 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+      transition: background 0.35s ease, box-shadow 0.35s ease;
+    }
+    .pin-modal-top {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .pin-badge-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.12), rgba(255, 255, 255, 0.03));
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      color: var(--accent-1);
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.28);
+    }
+    .pin-modal-titles {
+      min-width: 0;
+      flex: 1;
+    }
+    .pin-modal-title {
+      font-size: 1.02rem;
+      font-weight: 700;
+      color: #f8fafc;
+      line-height: 1.25;
+    }
+    .pin-modal-desc {
+      margin-top: 3px;
+      font-size: 0.8rem;
+      color: #cbd5e1;
+      line-height: 1.35;
+    }
+    .pin-input-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+    #pinModalInput {
+      width: 100%;
+      background: rgba(7, 11, 22, 0.72);
+      border: 1.5px solid rgba(148, 163, 184, 0.28);
+      border-radius: 14px;
+      padding: 12px 44px 12px 14px;
+      color: #f8fafc;
+      font-size: 1.05rem;
+      font-weight: 700;
+      letter-spacing: 0.22em;
+      outline: none;
+      transition: border-color 0.18s ease, box-shadow 0.18s ease;
+    }
+    #pinModalInput:focus {
+      border-color: var(--accent-1);
+      box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.18);
+    }
+    #pinModalInput.error {
+      border-color: #fb7185;
+      box-shadow: 0 0 0 3px rgba(251, 113, 133, 0.2);
+    }
+    .pin-len-hint {
+      position: absolute;
+      right: 12px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: #94a3b8;
+      letter-spacing: 0;
+      pointer-events: none;
+    }
+    .pin-modal-error {
+      min-height: 18px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: #fda4af;
+    }
+    .pin-modal-actions {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 8px;
+      margin-top: 2px;
+    }
+    .pin-btn-cancel {
+      border: 1px solid rgba(148, 163, 184, 0.28);
+      background: rgba(15, 23, 42, 0.65);
+      color: #cbd5e1;
+      font-size: 0.84rem;
+      font-weight: 600;
+      padding: 9px 15px;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+    .pin-btn-cancel:hover {
+      color: #ffffff;
+      border-color: rgba(148, 163, 184, 0.5);
+    }
+    .pin-btn-confirm {
+      border: none;
+      background: var(--active-grad);
+      color: #ffffff;
+      font-size: 0.84rem;
+      font-weight: 700;
+      padding: 9px 18px;
+      border-radius: 12px;
+      cursor: pointer;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+      transition: transform 0.15s ease, box-shadow 0.18s ease;
+    }
+    .pin-btn-confirm:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 8px 22px var(--lock-bg-2);
     }
 
     /* Sol Kenar Çubuğu (12 Sohbet Yuvası) */
@@ -909,6 +1084,42 @@
   </style>
 </head>
 <body class="mode-pc" data-theme="cosmic">
+  <div id="pinModalOverlay" role="dialog" aria-modal="true" aria-labelledby="pinModalTitle">
+    <div class="pin-modal-card">
+      <div class="pin-modal-top">
+        <div class="pin-badge-icon" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+            <rect x="5" y="11" width="14" height="10" rx="2.2" stroke="currentColor" stroke-width="2"/>
+            <path d="M8 11V7.5a4 4 0 0 1 8 0V11" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div class="pin-modal-titles">
+          <div id="pinModalTitle" class="pin-modal-title">Konuşma Kilidi</div>
+          <div id="pinModalDesc" class="pin-modal-desc">En fazla 6 haneli şifre girin.</div>
+        </div>
+      </div>
+
+      <div class="pin-input-wrap">
+        <input
+          type="password"
+          id="pinModalInput"
+          autocomplete="off"
+          placeholder="••••••"
+          oninput="handlePinInputChange()"
+          onkeydown="handlePinInputKey(event)"
+        />
+        <span id="pinLenHint" class="pin-len-hint">0 / 6</span>
+      </div>
+
+      <div id="pinModalError" class="pin-modal-error"></div>
+
+      <div class="pin-modal-actions">
+        <button type="button" id="pinCancelBtn" class="pin-btn-cancel" onclick="closePinModal()">İptal</button>
+        <button type="button" id="pinConfirmBtn" class="pin-btn-confirm" onclick="submitPinModal()">Onayla</button>
+      </div>
+    </div>
+  </div>
+
   <div id="sidebarBackdrop" onclick="toggleSidebar(false)"></div>
 
   <aside id="sidebar" aria-label="Sohbet Yuvaları">
@@ -1088,6 +1299,14 @@
     const mobileModeLabel = document.getElementById('mobileModeLabel');
     const sendBtn = document.getElementById('sendBtn');
     const sendBtnIcon = document.getElementById('sendBtnIcon');
+    const pinModalOverlay = document.getElementById('pinModalOverlay');
+    const pinModalTitle = document.getElementById('pinModalTitle');
+    const pinModalDesc = document.getElementById('pinModalDesc');
+    const pinModalInput = document.getElementById('pinModalInput');
+    const pinLenHint = document.getElementById('pinLenHint');
+    const pinModalError = document.getElementById('pinModalError');
+    const pinCancelBtn = document.getElementById('pinCancelBtn');
+    const pinConfirmBtn = document.getElementById('pinConfirmBtn');
     const langButtons = document.querySelectorAll('.lang-btn');
     const themeSwatches = document.querySelectorAll('.theme-swatch');
     const thinkButtons = document.querySelectorAll('.think-btn');
@@ -1109,6 +1328,7 @@
     let currentThinkingMode = 'logical';
     let activeAbortController = null;
     let isGeneratingReply = false;
+    let pendingPinAction = null;
 
     const RESPONSE_STYLE_RULE =
       "RESPONSE STYLE & COMPLETENESS RULE: Reply fast, concisely, and directly without unnecessary fluff or overly long paragraphs. However, NEVER cut off or end a response prematurely mid-sentence or mid-thought unless the user explicitly stops it; always finish your point cleanly. Stay aligned with the active conversation topic and do not jump to random unrelated subjects unless relevant or asked.";
@@ -1128,8 +1348,12 @@
         msgCountSuffix: "mesaj",
         lockSetTitle: "Şifre belirle ve kilitle",
         unlockTitle: "Kilidi aç",
-        setPinPrompt: "Bu konuşma için şifre belirleyin (en fazla 6 haneli):",
-        enterPinPrompt: "Kilitli konuşma için şifreyi girin (en fazla 6 haneli):",
+        modalSetTitle: "Konuşmayı Kilitle",
+        modalSetDesc: "Bu konuşma için en fazla 6 haneli şifre belirleyin.",
+        modalEnterTitle: "Şifre Doğrulama",
+        modalEnterDesc: "Kilitli konuşma için şifrenizi girin (en fazla 6 hane).",
+        modalCancel: "İptal",
+        modalConfirm: "Onayla",
         pinLimitExceeded: "Hane sınırı aşıldı! Şifre en fazla 6 haneli olabilir.",
         pinEmptyWarning: "Şifre boş bırakılamaz.",
         wrongPinWarning: "Şifre hatalı!",
@@ -1190,8 +1414,12 @@
         msgCountSuffix: "msgs",
         lockSetTitle: "Set password and lock",
         unlockTitle: "Unlock chat",
-        setPinPrompt: "Set a password for this chat (max 6 characters):",
-        enterPinPrompt: "Enter password for this locked chat (max 6 characters):",
+        modalSetTitle: "Lock Conversation",
+        modalSetDesc: "Set a password up to 6 characters for this conversation.",
+        modalEnterTitle: "Password Verification",
+        modalEnterDesc: "Enter the password for this locked chat (max 6 characters).",
+        modalCancel: "Cancel",
+        modalConfirm: "Confirm",
         pinLimitExceeded: "Character limit exceeded! Password can be at most 6 characters.",
         pinEmptyWarning: "Password cannot be empty.",
         wrongPinWarning: "Incorrect password!",
@@ -1252,8 +1480,12 @@
         msgCountSuffix: "msgs",
         lockSetTitle: "Définir un mot de passe et verrouiller",
         unlockTitle: "Déverrouiller le chat",
-        setPinPrompt: "Définissez un mot de passe pour ce chat (6 caractères max) :",
-        enterPinPrompt: "Entrez le mot de passe de ce chat verrouillé (6 caractères max) :",
+        modalSetTitle: "Verrouiller la Conversation",
+        modalSetDesc: "Définissez un mot de passe de 6 caractères maximum.",
+        modalEnterTitle: "Vérification du Mot de Passe",
+        modalEnterDesc: "Entrez le mot de passe de ce chat verrouillé (6 caractères max).",
+        modalCancel: "Annuler",
+        modalConfirm: "Valider",
         pinLimitExceeded: "Limite de caractères dépassée ! Maximum 6 caractères.",
         pinEmptyWarning: "Le mot de passe ne peut pas être vide.",
         wrongPinWarning: "Mot de passe incorrect !",
@@ -1314,8 +1546,12 @@
         msgCountSuffix: "msgs",
         lockSetTitle: "Establecer contraseña y bloquear",
         unlockTitle: "Desbloquear chat",
-        setPinPrompt: "Establece una contraseña para este chat (máx. 6 caracteres):",
-        enterPinPrompt: "Ingresa la contraseña de este chat bloqueado (máx. 6 caracteres):",
+        modalSetTitle: "Bloquear Conversación",
+        modalSetDesc: "Establece una contraseña de máximo 6 caracteres.",
+        modalEnterTitle: "Verificar Contraseña",
+        modalEnterDesc: "Ingresa la contraseña de este chat bloqueado (máx. 6 caracteres).",
+        modalCancel: "Cancelar",
+        modalConfirm: "Confirmar",
         pinLimitExceeded: "¡Límite de caracteres excedido! Máximo 6 caracteres.",
         pinEmptyWarning: "La contraseña no puede estar vacía.",
         wrongPinWarning: "¡Contraseña incorrecta!",
@@ -1376,8 +1612,12 @@
         msgCountSuffix: "msgs",
         lockSetTitle: "Set password and lock",
         unlockTitle: "Unlock chat",
-        setPinPrompt: "Set a password for this chat (max 6 characters):",
-        enterPinPrompt: "Enter password for this locked chat (max 6 characters):",
+        modalSetTitle: "Lock Conversation",
+        modalSetDesc: "Set a password up to 6 characters for this conversation.",
+        modalEnterTitle: "Password Verification",
+        modalEnterDesc: "Enter the password for this locked chat (max 6 characters).",
+        modalCancel: "Cancel",
+        modalConfirm: "Confirm",
         pinLimitExceeded: "Character limit exceeded! Password can be at most 6 characters.",
         pinEmptyWarning: "Password cannot be empty.",
         wrongPinWarning: "Incorrect password!",
@@ -1426,27 +1666,97 @@
       }
     };
 
-    function promptAndVerifySlotPin(slot, isSettingPin) {
+    function openPinModal({ isSettingPin, slot, onSuccess }) {
       const ui = langUI[currentLang] || langUI.tr;
-      const entered = window.prompt(isSettingPin ? ui.setPinPrompt : ui.enterPinPrompt);
-      if (entered === null) {
-        return { ok: false, cancelled: true };
-      }
-      const trimmed = entered.trim();
-      if (!trimmed) {
-        window.alert(ui.pinEmptyWarning);
-        return { ok: false, cancelled: false };
-      }
-      if (trimmed.length > MAX_PIN_LENGTH) {
-        window.alert(ui.pinLimitExceeded);
-        return { ok: false, cancelled: false };
-      }
-      if (!isSettingPin && trimmed !== (slot.pin || '')) {
-        window.alert(ui.wrongPinWarning);
-        return { ok: false, cancelled: false };
-      }
-      return { ok: true, pin: trimmed };
+      pendingPinAction = { isSettingPin, slot, onSuccess };
+
+      pinModalTitle.textContent = isSettingPin ? ui.modalSetTitle : ui.modalEnterTitle;
+      pinModalDesc.textContent = isSettingPin ? ui.modalSetDesc : ui.modalEnterDesc;
+      pinCancelBtn.textContent = ui.modalCancel;
+      pinConfirmBtn.textContent = ui.modalConfirm;
+
+      pinModalInput.value = '';
+      pinModalInput.classList.remove('error');
+      pinModalError.textContent = '';
+      pinLenHint.textContent = `0 / ${MAX_PIN_LENGTH}`;
+
+      pinModalOverlay.classList.add('open');
+      setTimeout(() => {
+        pinModalInput.focus();
+      }, 20);
     }
+
+    function closePinModal() {
+      pendingPinAction = null;
+      pinModalOverlay.classList.remove('open');
+      pinModalInput.value = '';
+      pinModalInput.classList.remove('error');
+      pinModalError.textContent = '';
+    }
+
+    function handlePinInputChange() {
+      const ui = langUI[currentLang] || langUI.tr;
+      const val = pinModalInput.value;
+      pinLenHint.textContent = `${val.length} / ${MAX_PIN_LENGTH}`;
+
+      if (val.length > MAX_PIN_LENGTH) {
+        pinModalInput.classList.add('error');
+        pinModalError.textContent = ui.pinLimitExceeded;
+      } else {
+        pinModalInput.classList.remove('error');
+        pinModalError.textContent = '';
+      }
+    }
+
+    function submitPinModal() {
+      if (!pendingPinAction) return;
+      const ui = langUI[currentLang] || langUI.tr;
+      const { isSettingPin, slot, onSuccess } = pendingPinAction;
+      const trimmed = pinModalInput.value.trim();
+
+      if (!trimmed) {
+        pinModalInput.classList.add('error');
+        pinModalError.textContent = ui.pinEmptyWarning;
+        pinModalInput.focus();
+        return;
+      }
+
+      if (trimmed.length > MAX_PIN_LENGTH) {
+        pinModalInput.classList.add('error');
+        pinModalError.textContent = ui.pinLimitExceeded;
+        pinModalInput.focus();
+        return;
+      }
+
+      if (!isSettingPin && trimmed !== (slot.pin || '')) {
+        pinModalInput.classList.add('error');
+        pinModalError.textContent = ui.wrongPinWarning;
+        pinModalInput.focus();
+        return;
+      }
+
+      const callback = onSuccess;
+      closePinModal();
+      if (typeof callback === 'function') {
+        callback(trimmed);
+      }
+    }
+
+    function handlePinInputKey(e) {
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        submitPinModal();
+      } else if (e.key === 'Escape') {
+        e.preventDefault();
+        closePinModal();
+      }
+    }
+
+    pinModalOverlay.addEventListener('click', (e) => {
+      if (e.target === pinModalOverlay) {
+        closePinModal();
+      }
+    });
 
     function toggleSlotLock(idx, event) {
       if (event) event.stopPropagation();
@@ -1454,28 +1764,36 @@
       if (!slot) return;
 
       if (!slot.locked) {
-        const res = promptAndVerifySlotPin(slot, true);
-        if (!res.ok) return;
-        slot.pin = res.pin;
-        slot.locked = true;
-        slot.updatedAt = Date.now();
-        if (editingSlotIndex === idx) editingSlotIndex = null;
-        saveState();
-        renderSlotList();
-        if (idx === activeSlotIndex) {
-          renderActiveSlotMessages();
-        }
+        openPinModal({
+          isSettingPin: true,
+          slot,
+          onSuccess: (pin) => {
+            slot.pin = pin;
+            slot.locked = true;
+            slot.updatedAt = Date.now();
+            if (editingSlotIndex === idx) editingSlotIndex = null;
+            saveState();
+            renderSlotList();
+            if (idx === activeSlotIndex) {
+              renderActiveSlotMessages();
+            }
+          }
+        });
       } else {
-        const res = promptAndVerifySlotPin(slot, false);
-        if (!res.ok) return;
-        slot.locked = false;
-        slot.pin = '';
-        slot.updatedAt = Date.now();
-        saveState();
-        renderSlotList();
-        if (idx === activeSlotIndex) {
-          renderActiveSlotMessages();
-        }
+        openPinModal({
+          isSettingPin: false,
+          slot,
+          onSuccess: () => {
+            slot.locked = false;
+            slot.pin = '';
+            slot.updatedAt = Date.now();
+            saveState();
+            renderSlotList();
+            if (idx === activeSlotIndex) {
+              renderActiveSlotMessages();
+            }
+          }
+        });
       }
     }
 
@@ -1610,16 +1928,7 @@
       return clean.length > 26 ? clean.slice(0, 26) + '...' : clean;
     }
 
-    function startRenameSlot(idx, event) {
-      if (event) event.stopPropagation();
-      const slot = slots[idx];
-      if (!slot) return;
-
-      if (slot.locked) {
-        const res = promptAndVerifySlotPin(slot, false);
-        if (!res.ok) return;
-      }
-
+    function openRenameInputForSlot(idx) {
       editingSlotIndex = idx;
       renderSlotList();
       const input = slotList.querySelector(`input[data-rename-idx="${idx}"]`);
@@ -1627,6 +1936,23 @@
         input.focus();
         input.select();
       }
+    }
+
+    function startRenameSlot(idx, event) {
+      if (event) event.stopPropagation();
+      const slot = slots[idx];
+      if (!slot) return;
+
+      if (slot.locked) {
+        openPinModal({
+          isSettingPin: false,
+          slot,
+          onSuccess: () => openRenameInputForSlot(idx)
+        });
+        return;
+      }
+
+      openRenameInputForSlot(idx);
     }
 
     function commitRenameSlot(idx, newTitleRaw) {
@@ -1817,15 +2143,7 @@
       syncRegenerateButtonsState();
     }
 
-    function selectSlot(idx) {
-      const targetSlot = slots[idx];
-      if (!targetSlot) return;
-
-      if (targetSlot.locked) {
-        const res = promptAndVerifySlotPin(targetSlot, false);
-        if (!res.ok) return;
-      }
-
+    function activateSlotNow(idx) {
       if (editingSlotIndex !== null) editingSlotIndex = null;
       if (isGeneratingReply && activeAbortController) {
         activeAbortController.abort();
@@ -1837,6 +2155,22 @@
       if (window.innerWidth <= 820) {
         toggleSidebar(false);
       }
+    }
+
+    function selectSlot(idx) {
+      const targetSlot = slots[idx];
+      if (!targetSlot) return;
+
+      if (targetSlot.locked) {
+        openPinModal({
+          isSettingPin: false,
+          slot: targetSlot,
+          onSuccess: () => activateSlotNow(idx)
+        });
+        return;
+      }
+
+      activateSlotNow(idx);
     }
 
     function startNewSlotChat() {
@@ -1878,19 +2212,7 @@
       inp.focus();
     }
 
-    function deleteSlot(idx) {
-      const ui = langUI[currentLang] || langUI.tr;
-      const slot = slots[idx];
-      if (!slot) return;
-
-      const confirmed = window.confirm(ui.deleteConfirm);
-      if (!confirmed) return;
-
-      if (slot.locked) {
-        const res = promptAndVerifySlotPin(slot, false);
-        if (!res.ok) return;
-      }
-
+    function performSlotDeletion(idx) {
       if (editingSlotIndex === idx) editingSlotIndex = null;
       if (idx === activeSlotIndex && isGeneratingReply && activeAbortController) {
         activeAbortController.abort();
@@ -1909,6 +2231,26 @@
       if (idx === activeSlotIndex) {
         renderActiveSlotMessages();
       }
+    }
+
+    function deleteSlot(idx) {
+      const ui = langUI[currentLang] || langUI.tr;
+      const slot = slots[idx];
+      if (!slot) return;
+
+      const confirmed = window.confirm(ui.deleteConfirm);
+      if (!confirmed) return;
+
+      if (slot.locked) {
+        openPinModal({
+          isSettingPin: false,
+          slot,
+          onSuccess: () => performSlotDeletion(idx)
+        });
+        return;
+      }
+
+      performSlotDeletion(idx);
     }
 
     function buildLockedHistory(lang, customMessages = null) {
