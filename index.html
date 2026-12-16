@@ -127,7 +127,6 @@
       --user-grad: linear-gradient(135deg, #059669, #047857);
     }
 
-    /* Özel Admin Konsept Katmanı (Tema Renginden Bağımsız Sahne ve Yazı Stili) */
     body[data-custom-concept]:not([data-custom-concept="none"]) {
       --bg-glow-1: var(--concept-glow-1, rgba(56, 189, 248, 0.3));
       --bg-glow-2: var(--concept-glow-2, rgba(168, 85, 247, 0.25));
@@ -171,91 +170,28 @@
       transition: background 0.35s ease;
     }
 
-    /* Sabit Arka Plan Atmosfer Katmanı (Yazı Yazarken Kesinlikle Sıfırlanmaz) */
+    /* Sabit Etkileşimli Sahne Katmanı (Kutucuk/Etiket Yok, Fare Hareketi & Tıklama Aktif) */
     #conceptAtmosphereLayer {
       position: fixed;
       top: 0;
       left: 0;
       width: 100vw;
       height: 100vh;
-      pointer-events: none;
-      z-index: 2;
+      pointer-events: auto;
+      z-index: 4;
       opacity: 0;
       transition: opacity 0.35s ease;
       overflow: hidden;
+      cursor: default;
     }
     body[data-custom-concept]:not([data-custom-concept="none"]) #conceptAtmosphereLayer {
       opacity: 1;
     }
-
-    /* Tıklanabilir İnteraktif Tema Nesnesi (Hediye, Zanpakuto, Roblox Bloğu vb.) */
-    #conceptInteractiveDock {
-      position: fixed;
-      top: 64px;
-      right: 16px;
-      z-index: 24;
-      display: none;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-      justify-content: flex-end;
-    }
-    body[data-custom-concept]:not([data-custom-concept="none"]) #conceptInteractiveDock {
-      display: flex;
-    }
-    .concept-prop-btn {
-      pointer-events: auto;
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 7px 14px;
-      border-radius: 999px;
-      font-size: 0.8rem;
-      font-weight: 800;
-      cursor: pointer;
-      color: #ffffff;
-      background: rgba(10, 16, 32, 0.86);
-      border: 1.5px solid var(--concept-bubble-border, rgba(125, 211, 252, 0.55));
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.42), 0 0 18px var(--concept-glow-1, rgba(56, 189, 248, 0.35));
-      backdrop-filter: blur(12px);
-      transition: transform 0.16s ease, box-shadow 0.18s ease, background 0.18s ease;
-      animation: propFloat 2.8s ease-in-out infinite;
-    }
-    .concept-prop-btn:hover {
-      transform: scale(1.06) translateY(-2px);
-      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.52), 0 0 24px var(--concept-glow-2, rgba(168, 85, 247, 0.5));
-    }
-    .concept-prop-btn:active {
-      transform: scale(0.95);
-    }
-    .concept-prop-icon {
-      font-size: 1.15rem;
-      line-height: 1;
-    }
-    .concept-sub-pill {
-      pointer-events: auto;
-      padding: 5px 10px;
-      border-radius: 999px;
-      font-size: 0.72rem;
-      font-weight: 700;
-      cursor: pointer;
-      color: #e0f2fe;
-      background: rgba(15, 23, 42, 0.8);
-      border: 1px solid rgba(148, 163, 184, 0.32);
-      backdrop-filter: blur(10px);
-      transition: all 0.15s ease;
-    }
-    .concept-sub-pill:hover {
-      border-color: var(--accent-1);
-      color: #ffffff;
-      transform: translateY(-1px);
-    }
-    @keyframes propFloat {
-      0%, 100% { transform: translateY(0px); }
-      50% { transform: translateY(-3px); }
+    body.pickaxe-hover #conceptAtmosphereLayer {
+      cursor: none;
     }
 
-    /* Admin Panel Overlay (Full Mavi + Akan Hacker/Kod Yazıları + Lacivert Metinler) */
+    /* Admin Panel Overlay */
     #adminModalOverlay {
       display: none;
       position: fixed;
@@ -404,7 +340,6 @@
       color: #082f49;
     }
 
-    /* Şık Kilit & Uyarı/Onay Modal Ekranları */
     .themed-modal-overlay {
       display: none;
       position: fixed;
@@ -577,7 +512,6 @@
       background: linear-gradient(135deg, #f43f5e, #be123c);
     }
 
-    /* İnteraktif Dünya Haritası & Yer Keşif Ekranı */
     #worldModalOverlay {
       display: none;
       position: fixed;
@@ -1075,7 +1009,6 @@
       z-index: 25;
     }
 
-    /* Sağ Ana Alan */
     .main-shell {
       position: relative;
       z-index: 5;
@@ -1086,6 +1019,10 @@
       height: 100%;
       max-height: 100%;
       background: transparent;
+      pointer-events: none;
+    }
+    .main-shell > * {
+      pointer-events: auto;
     }
 
     header {
@@ -1284,6 +1221,10 @@
       width: 100%;
       margin: 0 auto;
       transition: max-width 0.2s ease, padding 0.2s ease;
+      pointer-events: none;
+    }
+    #chat .msg {
+      pointer-events: auto;
     }
     @keyframes msgEnter {
       from {
@@ -1421,6 +1362,10 @@
       align-items: center;
       gap: 8px;
       background: transparent;
+      pointer-events: none;
+    }
+    #bar-wrap > * {
+      pointer-events: auto;
     }
     #starter-cards {
       width: 100%;
@@ -1593,7 +1538,6 @@
       box-shadow: 0 2px 10px rgba(15, 23, 42, 0.38);
     }
 
-    /* PC Modu */
     body.mode-pc #chat {
       max-width: 980px;
       padding: 24px 28px 16px;
@@ -1611,7 +1555,6 @@
       font-size: 1.03rem;
     }
 
-    /* Gemini Tarzı Akıcı Mobil Mod */
     body.mode-mobile header {
       padding: 8px 10px;
       gap: 6px;
@@ -1781,9 +1724,8 @@
 </head>
 <body class="mode-pc" data-theme="cosmic" data-custom-concept="none">
   <canvas id="conceptAtmosphereLayer"></canvas>
-  <div id="conceptInteractiveDock" aria-live="polite"></div>
 
-  <!-- Admin Panel Modal (Mavi Arka Plan + Akan Kodlar + Lacivert Yazılar) -->
+  <!-- Admin Panel Modal -->
   <div id="adminModalOverlay" role="dialog" aria-modal="true" aria-labelledby="adminModalTitle">
     <canvas id="adminMatrixCanvas"></canvas>
     <div class="admin-panel-card">
@@ -1798,14 +1740,14 @@
       </div>
 
       <div class="admin-sub">
-        Aklına gelen <b>her şeyi</b> yaz: <b>Roblox</b>, <b>Bleach</b>, <b>Anime</b>, <b>Noel</b>, <b>Halloween</b>, <b>Minecraft</b>, <b>Uzay</b> veya hayalindeki herhangi bir konu! Arka plan ve konuşmalar o temaya bürünür, ayrıca ekranda o temaya özel <b>tıklanabilir nesne</b> (hediye kutusu, Ichigo'nun Zanpakuto'su, Roblox ikonu vb.) çıkar.
+        İstediğin <b>her şeyi</b> yaz: <b>Bleach</b> (zincirle sarkan ve fareyle sallanan Zangetsu + her basışta farklı karakter güç/efekt düşüşü), <b>Minecraft</b> (üstte buz sarkıtları, kazma imleci, kırılıp düşme ve toz yayılması), <b>Noel</b> (tıklayınca akan kar taneleri ve değişen öğeler), <b>Roblox</b>, <b>Anime</b> veya aklındaki herhangi bir konsept!
       </div>
 
       <div class="admin-input-row">
         <input
           type="text"
           id="adminConceptInput"
-          placeholder="Örn: roblox, bleach, noel, anime, minecraft, uzay..."
+          placeholder="Örn: bleach, minecraft, noel, roblox, anime, uzay..."
           onkeydown="handleAdminInputKey(event)"
         />
         <button type="button" class="admin-btn primary" onclick="applyAdminConcept()">Uygula</button>
@@ -1814,12 +1756,12 @@
       </div>
 
       <div class="admin-presets">
-        <button type="button" class="admin-chip" onclick="quickAdminConcept('roblox')">🟥 Roblox</button>
-        <button type="button" class="admin-chip" onclick="quickAdminConcept('bleach')">⚔️ Bleach</button>
-        <button type="button" class="admin-chip" onclick="quickAdminConcept('anime')">🌸 Anime</button>
-        <button type="button" class="admin-chip" onclick="quickAdminConcept('noel')">🎁 Noel</button>
-        <button type="button" class="admin-chip" onclick="quickAdminConcept('halloween')">🎃 Halloween</button>
-        <button type="button" class="admin-chip" onclick="quickAdminConcept('minecraft')">🟩 Minecraft</button>
+        <button type="button" class="admin-chip" onclick="quickAdminConcept('bleach')">Bleach</button>
+        <button type="button" class="admin-chip" onclick="quickAdminConcept('minecraft')">Minecraft</button>
+        <button type="button" class="admin-chip" onclick="quickAdminConcept('noel')">Noel</button>
+        <button type="button" class="admin-chip" onclick="quickAdminConcept('roblox')">Roblox</button>
+        <button type="button" class="admin-chip" onclick="quickAdminConcept('anime')">Anime</button>
+        <button type="button" class="admin-chip" onclick="quickAdminConcept('uzay')">Uzay</button>
       </div>
 
       <div class="admin-active-box">
@@ -2182,7 +2124,6 @@
     const adminConceptInput = document.getElementById('adminConceptInput');
     const adminActiveStatus = document.getElementById('adminActiveStatus');
     const adminSavedListText = document.getElementById('adminSavedListText');
-    const conceptInteractiveDock = document.getElementById('conceptInteractiveDock');
     const conceptAtmosphereCanvas = document.getElementById('conceptAtmosphereLayer');
     const adminMatrixCanvas = document.getElementById('adminMatrixCanvas');
     const sidebarNewLabel = document.getElementById('sidebarNewLabel');
@@ -2245,14 +2186,22 @@
 
     let adminMatrixAnimId = null;
     let atmosphereAnimId = null;
-    let atmosphereParticles = [];
-    let burstParticles = [];
+    let ambientParticles = [];
+    let hangingChains = [];
+    let iciclesList = [];
+    let interactiveSnowflakes = [];
+    let fallingProps = [];
+    let dustSparks = [];
+    let lastDropIndex = -1;
+    let pointerX = -9999;
+    let pointerY = -9999;
+    let lastPointerX = -9999;
+    let lastPointerY = -9999;
     let lastCanvasWidth = 0;
     let lastCanvasHeight = 0;
     let lastViewportWidth = window.innerWidth;
     let lastViewportHeight = window.innerHeight;
 
-    /* Yazım Hatasına Dayanıklı Normalizasyon & Kavram Eşleştirme */
     function normalizeTypos(input) {
       return (input || '')
         .toLocaleLowerCase('tr')
@@ -2306,7 +2255,6 @@
       return false;
     }
 
-    /* Evrensel Konsept Motoru (Her Şeyi Algılar + Tıklanabilir Nesne & Mini Modlar Üretir) */
     function buildConceptConfig(rawText) {
       const trimmed = (rawText || '').trim();
       const norm = normalizeTypos(trimmed);
@@ -2322,14 +2270,54 @@
           bubbleBorder: 'rgba(251, 146, 60, 0.45)',
           userGrad: 'linear-gradient(135deg, #ea580c, #1d4ed8)',
           textColor: '#ffedd5',
-          glyphs: ['⚔️', '🌑', '⚡', '✦'],
-          propIcon: '⚔️',
-          propLabel: 'Ichigo Zanpakuto',
-          dropGlyphs: ['⚔️', '⚡', '🌑', '🔥'],
-          subModes: [
-            { label: 'Shikai Mod', preset: 'Bleach Shikai' },
-            { label: 'Bankai Tensa', preset: 'Bleach Bankai' },
-            { label: 'Hollow Mask', preset: 'Bleach Hollow' }
+          glyphs: ['⚡', '🌑', '✦', '🔥'],
+          randomDrops: [
+            ['⚡', '🌑', '🌀'],
+            ['🔥', '☀️', '🗡️'],
+            ['❄️', '🧊', '🌸'],
+            ['🐍', '⚡', '💫']
+          ]
+        };
+      }
+
+      if (fuzzyTokenMatch(norm, ['minecraft', 'creeper', 'elmas', 'diamond', 'steve', 'kazi', 'sarkit', 'buz'])) {
+        return {
+          rawLabel: trimmed,
+          modeKey: 'minecraft',
+          glow1: 'rgba(34, 197, 94, 0.34)',
+          glow2: 'rgba(56, 189, 248, 0.28)',
+          bg: 'linear-gradient(160deg, #07170d 0%, #112b19 52%, #091d24 100%)',
+          bubbleBg: 'rgba(16, 40, 24, 0.86)',
+          bubbleBorder: 'rgba(74, 222, 128, 0.42)',
+          userGrad: 'linear-gradient(135deg, #16a34a, #0284c7)',
+          textColor: '#dcfce7',
+          glyphs: ['💎', '🟩', '⛏️', '🧊'],
+          randomDrops: [
+            ['💎', '🪙', '✨'],
+            ['🟩', '🟫', '🧱'],
+            ['🔥', '🌋', '⚡'],
+            ['🏹', '🛡️', '🧪']
+          ]
+        };
+      }
+
+      if (fuzzyTokenMatch(norm, ['yilbasi', 'yil basi', 'yeni yil', 'yeniyil', 'noel', 'christmas', 'kar'])) {
+        return {
+          rawLabel: trimmed,
+          modeKey: 'newyear',
+          glow1: 'rgba(250, 204, 21, 0.3)',
+          glow2: 'rgba(56, 189, 248, 0.3)',
+          bg: 'linear-gradient(160deg, #071326 0%, #0b2242 52%, #09152b 100%)',
+          bubbleBg: 'rgba(12, 34, 64, 0.86)',
+          bubbleBorder: 'rgba(250, 204, 21, 0.42)',
+          userGrad: 'linear-gradient(135deg, #0284c7, #ca8a04)',
+          textColor: '#fef9c3',
+          glyphs: ['❄️', '❅', '✨', '⭐'],
+          randomDrops: [
+            ['❄️', '❅', '✨'],
+            ['⭐', '🌟', '💫'],
+            ['🔔', '🕯️', '❄️'],
+            ['🌲', '❄️', '🔮']
           ]
         };
       }
@@ -2345,19 +2333,17 @@
           bubbleBorder: 'rgba(248, 113, 113, 0.45)',
           userGrad: 'linear-gradient(135deg, #dc2626, #2563eb)',
           textColor: '#fee2e2',
-          glyphs: ['🟥', '🟩', '🟦', '🟨'],
-          propIcon: '🟥',
-          propLabel: 'Roblox Küpü',
-          dropGlyphs: ['🟥', '💰', '🟩', '🟦'],
-          subModes: [
-            { label: 'Obby Parkur', preset: 'Roblox Obby' },
-            { label: 'Robux Yağmuru', preset: 'Roblox Robux' },
-            { label: 'Blox Fruits', preset: 'Blox Fruits' }
+          glyphs: ['🟥', '🟦', '🟩', '🟨'],
+          randomDrops: [
+            ['🟥', '🟦', '🟩'],
+            ['🟨', '🟪', '🟧'],
+            ['🎲', '🧩', '🕹️'],
+            ['🏆', '⚡', '🌟']
           ]
         };
       }
 
-      if (fuzzyTokenMatch(norm, ['anime', 'manga', 'naruto', 'one piece', 'luffy', 'goku', 'jujutsu', 'gojo', 'demon slayer', 'aot'])) {
+      if (fuzzyTokenMatch(norm, ['anime', 'manga', 'naruto', 'one piece', 'luffy', 'goku', 'jujutsu', 'gojo', 'demon slayer'])) {
         return {
           rawLabel: trimmed,
           modeKey: 'anime',
@@ -2369,35 +2355,11 @@
           userGrad: 'linear-gradient(135deg, #db2777, #6366f1)',
           textColor: '#fce7f3',
           glyphs: ['🌸', '✨', '⛩️', '⭐'],
-          propIcon: '🌸',
-          propLabel: 'Anime Ruhu',
-          dropGlyphs: ['🌸', '⭐', '✨', '⛩️'],
-          subModes: [
-            { label: 'Shonen Enerji', preset: 'Shonen Anime' },
-            { label: 'Sakura Gecesi', preset: 'Sakura Anime' },
-            { label: 'Katana Mod', preset: 'Samurai Anime' }
-          ]
-        };
-      }
-
-      if (fuzzyTokenMatch(norm, ['yilbasi', 'yil basi', 'yeni yil', 'yeniyil', 'noel', 'christmas', 'kar', 'hediye'])) {
-        return {
-          rawLabel: trimmed,
-          modeKey: 'newyear',
-          glow1: 'rgba(250, 204, 21, 0.3)',
-          glow2: 'rgba(56, 189, 248, 0.3)',
-          bg: 'linear-gradient(160deg, #071326 0%, #0b2242 52%, #09152b 100%)',
-          bubbleBg: 'rgba(12, 34, 64, 0.86)',
-          bubbleBorder: 'rgba(250, 204, 21, 0.42)',
-          userGrad: 'linear-gradient(135deg, #0284c7, #ca8a04)',
-          textColor: '#fef9c3',
-          glyphs: ['❄️', '✨', '🎄', '⭐'],
-          propIcon: '🎁',
-          propLabel: 'Noel Hediyesi',
-          dropGlyphs: ['🎁', '🎀', '🎄', '🧸'],
-          subModes: [
-            { label: 'Kar Fırtınası', preset: 'Noel Kar' },
-            { label: 'Yılbaşı Işıkları', preset: 'Yılbaşı Kutlama' }
+          randomDrops: [
+            ['🌸', '🍃', '✨'],
+            ['🔥', '🍥', '⚡'],
+            ['🌊', '🐉', '🌀'],
+            ['🌙', '⛩️', '🔮']
           ]
         };
       }
@@ -2414,72 +2376,26 @@
           userGrad: 'linear-gradient(135deg, #ea580c, #7e22ce)',
           textColor: '#ffedd5',
           glyphs: ['🎃', '👻', '🦇', '🕸️'],
-          propIcon: '🎃',
-          propLabel: 'Balkabağı Sürprizi',
-          dropGlyphs: ['🎃', '🍬', '👻', '🦇'],
-          subModes: [
-            { label: 'Perili Şato', preset: 'Perili Halloween' },
-            { label: 'Şeker Yağmuru', preset: 'Halloween Şeker' }
+          randomDrops: [
+            ['🎃', '🕯️', '🍂'],
+            ['👻', '🔮', '🌙'],
+            ['🦇', '🌑', '⚡'],
+            ['🕷️', '🕸️', '✨']
           ]
         };
       }
 
-      if (fuzzyTokenMatch(norm, ['minecraft', 'creeper', 'elmas', 'diamond', 'steve', 'kazi'])) {
-        return {
-          rawLabel: trimmed,
-          modeKey: 'minecraft',
-          glow1: 'rgba(34, 197, 94, 0.34)',
-          glow2: 'rgba(56, 189, 248, 0.28)',
-          bg: 'linear-gradient(160deg, #07170d 0%, #112b19 52%, #091d24 100%)',
-          bubbleBg: 'rgba(16, 40, 24, 0.86)',
-          bubbleBorder: 'rgba(74, 222, 128, 0.42)',
-          userGrad: 'linear-gradient(135deg, #16a34a, #0284c7)',
-          textColor: '#dcfce7',
-          glyphs: ['🟩', '💎', '⛏️', '🌲'],
-          propIcon: '💎',
-          propLabel: 'Elmas Bloğu',
-          dropGlyphs: ['💎', '🟩', '⛏️', '🪙'],
-          subModes: [
-            { label: 'Elmas Madeni', preset: 'Minecraft Elmas' },
-            { label: 'Nether Mod', preset: 'Minecraft Nether' }
-          ]
-        };
-      }
-
-      if (fuzzyTokenMatch(norm, ['uzay', 'galaksi', 'yildiz', 'gezegen', 'nasa', 'evren'])) {
-        return {
-          rawLabel: trimmed,
-          modeKey: 'space',
-          glow1: 'rgba(99, 102, 241, 0.35)',
-          glow2: 'rgba(56, 189, 248, 0.25)',
-          bg: 'linear-gradient(160deg, #040612 0%, #0b1029 55%, #060918 100%)',
-          bubbleBg: 'rgba(15, 23, 52, 0.86)',
-          bubbleBorder: 'rgba(129, 140, 248, 0.4)',
-          userGrad: 'linear-gradient(135deg, #4f46e5, #0284c7)',
-          textColor: '#e0e7ff',
-          glyphs: ['✦', '🪐', '✨', '🚀'],
-          propIcon: '🪐',
-          propLabel: 'Kozmik Gezegen',
-          dropGlyphs: ['🚀', '☄️', '🌟', '🛸'],
-          subModes: [
-            { label: 'Süpernova', preset: 'Süpernova Uzay' },
-            { label: 'Kara Delik', preset: 'Kara Delik Evren' }
-          ]
-        };
-      }
-
-      // Kullanıcının yazdığı HERHANGİ BİR kelime/konsept için otomatik dinamik tema ve tıklanabilir nesne üretimi
       let hash = 0;
       for (let i = 0; i < norm.length; i++) {
         hash = (hash * 31 + norm.charCodeAt(i)) % 360;
       }
       const hue1 = hash;
       const hue2 = (hash + 65) % 360;
-
-      const iconPool = ['⚡', '🔥', '🌟', '💎', '🎮', '🚀', '👑', '🐉', '🌊', '🔮', '🎯', '🏆'];
-      const chosenIcon = iconPool[hash % iconPool.length];
-      const secondIcon = iconPool[(hash + 3) % iconPool.length];
-      const thirdIcon = iconPool[(hash + 7) % iconPool.length];
+      const pool = ['⚡', '🔥', '🌟', '💎', '🌊', '🔮', '🌙', '🍃', '❄️', '✨', '🪐', '🐉'];
+      const g0 = pool[hash % pool.length];
+      const g1 = pool[(hash + 2) % pool.length];
+      const g2 = pool[(hash + 5) % pool.length];
+      const g3 = pool[(hash + 8) % pool.length];
 
       return {
         rawLabel: trimmed,
@@ -2491,13 +2407,12 @@
         bubbleBorder: `hsla(${hue2}, 85%, 68%, 0.44)`,
         userGrad: `linear-gradient(135deg, hsl(${hue1}, 78%, 45%), hsl(${hue2}, 76%, 42%))`,
         textColor: `hsl(${hue2}, 95%, 94%)`,
-        glyphs: [chosenIcon, '✦', secondIcon, '·'],
-        propIcon: chosenIcon,
-        propLabel: trimmed,
-        dropGlyphs: [chosenIcon, secondIcon, thirdIcon, '✨'],
-        subModes: [
-          { label: `${trimmed} Turbo`, preset: `${trimmed} Turbo` },
-          { label: `${trimmed} Epik`, preset: `${trimmed} Epik` }
+        glyphs: [g0, g1, g2, '✦'],
+        randomDrops: [
+          [g0, g1, '✦'],
+          [g2, g3, '✨'],
+          [g1, g2, '💫'],
+          [g3, g0, '🌟']
         ]
       };
     }
@@ -2513,56 +2428,360 @@
       return true;
     }
 
+    function buildSceneEntities() {
+      const w = lastCanvasWidth || window.innerWidth;
+      const h = lastCanvasHeight || window.innerHeight;
+      const mode = activeCustomConcept?.modeKey || 'custom';
+      const glyphs = activeCustomConcept?.glyphs || ['✦'];
+
+      ambientParticles = Array.from({ length: 22 }, (_, idx) => ({
+        x: Math.random() * w,
+        y: Math.random() * h,
+        vy: 0.4 + Math.random() * 1.0,
+        vx: (Math.random() - 0.5) * 0.45,
+        size: 12 + Math.random() * 9,
+        glyph: glyphs[idx % glyphs.length],
+        alpha: 0.22 + Math.random() * 0.35
+      }));
+
+      hangingChains = [];
+      iciclesList = [];
+      interactiveSnowflakes = [];
+
+      if (mode === 'bleach') {
+        const anchorX = Math.max(120, Math.min(w - 120, w * 0.72));
+        hangingChains.push({
+          kind: 'zanpakuto',
+          anchorX,
+          anchorY: 54,
+          chainLen: Math.min(185, h * 0.24),
+          angle: 0.08,
+          angularVel: 0,
+          hitX: anchorX,
+          hitY: 220,
+          hitRadius: 58
+        });
+      } else if (mode === 'minecraft') {
+        const count = Math.max(5, Math.min(10, Math.floor(w / 150)));
+        const usableW = Math.max(240, w - 140);
+        for (let i = 0; i < count; i++) {
+          const x = 70 + (usableW / Math.max(1, count - 1)) * i;
+          const len = 58 + ((i * 23) % 44);
+          iciclesList.push({
+            id: i,
+            x,
+            topY: 56,
+            len,
+            width: 22,
+            sway: 0,
+            swayVel: 0,
+            broken: false,
+            respawnTimer: 0
+          });
+        }
+      } else if (mode === 'newyear') {
+        const count = 14;
+        for (let i = 0; i < count; i++) {
+          interactiveSnowflakes.push({
+            x: 60 + Math.random() * Math.max(120, w - 120),
+            y: 70 + Math.random() * Math.max(140, h - 220),
+            vy: 0.65 + Math.random() * 1.1,
+            vx: (Math.random() - 0.5) * 0.8,
+            size: 20 + Math.random() * 11,
+            glyph: i % 2 === 0 ? '❄️' : '❅',
+            streaming: false,
+            streamTimer: 0
+          });
+        }
+      } else {
+        const anchorX = Math.max(120, Math.min(w - 120, w * 0.74));
+        hangingChains.push({
+          kind: 'generic',
+          glyph: glyphs[0] || '✦',
+          anchorX,
+          anchorY: 54,
+          chainLen: Math.min(165, h * 0.22),
+          angle: 0.06,
+          angularVel: 0,
+          hitX: anchorX,
+          hitY: 205,
+          hitRadius: 50
+        });
+      }
+    }
+
     function initAtmosphereParticles(forceRebuild = false) {
       const resized = ensureAtmosphereCanvasSize();
       if (!activeCustomConcept) {
-        atmosphereParticles = [];
-        burstParticles = [];
+        ambientParticles = [];
+        hangingChains = [];
+        iciclesList = [];
+        interactiveSnowflakes = [];
+        fallingProps = [];
+        dustSparks = [];
         return;
       }
-      if (!forceRebuild && !resized && atmosphereParticles.length > 0) {
+      if (!forceRebuild && !resized && ambientParticles.length > 0) {
         return;
       }
-      const w = lastCanvasWidth || window.innerWidth;
-      const h = lastCanvasHeight || window.innerHeight;
-      const glyphs = activeCustomConcept.glyphs || ['✦'];
-      atmosphereParticles = Array.from({ length: 24 }, (_, idx) => ({
-        x: Math.random() * w,
-        y: Math.random() * h,
-        vy: 0.45 + Math.random() * 1.1,
-        vx: (Math.random() - 0.5) * 0.5,
-        size: 13 + Math.random() * 10,
-        glyph: glyphs[idx % glyphs.length],
-        alpha: 0.26 + Math.random() * 0.44
-      }));
+      buildSceneEntities();
     }
 
-    /* Tıklanabilir Tema Nesnesine Basınca Aşağıya 3-4 Özel Nesne Düşürür */
-    function triggerConceptPropDrop() {
+    function spawnRandomConceptDrop(originX, originY, extraCount = 3) {
       if (!activeCustomConcept) return;
-      const w = lastCanvasWidth || window.innerWidth;
-      const drops = activeCustomConcept.dropGlyphs || [activeCustomConcept.propIcon || '✨'];
-      const count = 4;
+      const sets = activeCustomConcept.randomDrops || [['✨', '✦', '🌟']];
+      let nextIdx = Math.floor(Math.random() * sets.length);
+      if (sets.length > 1 && nextIdx === lastDropIndex) {
+        nextIdx = (nextIdx + 1) % sets.length;
+      }
+      lastDropIndex = nextIdx;
+      const chosenSet = sets[nextIdx];
 
-      for (let i = 0; i < count; i++) {
-        const spawnX = Math.max(40, Math.min(w - 40, w - 95 - i * 48 + (Math.random() - 0.5) * 36));
-        burstParticles.push({
-          x: spawnX,
-          y: 78 + i * 8,
-          vy: 2.2 + Math.random() * 1.8,
-          vx: -0.9 - Math.random() * 1.4,
-          rot: (Math.random() - 0.5) * 0.4,
-          vrot: (Math.random() - 0.5) * 0.06,
-          size: 26 + Math.random() * 8,
-          glyph: drops[i % drops.length],
+      for (let i = 0; i < extraCount; i++) {
+        const glyph = chosenSet[i % chosenSet.length];
+        fallingProps.push({
+          x: originX + (Math.random() - 0.5) * 70,
+          y: originY + i * 10,
+          vx: (Math.random() - 0.5) * 3.2,
+          vy: 2.0 + Math.random() * 2.2,
+          rot: (Math.random() - 0.5) * 0.6,
+          vrot: (Math.random() - 0.5) * 0.1,
+          size: 25 + Math.random() * 9,
+          glyph,
           alpha: 1
         });
       }
+    }
 
-      if (!atmosphereAnimId) {
-        startAtmosphereLoop(false);
+    function spawnDustBurst(x, y, color = 'rgba(224, 242, 254, 0.9)', count = 18) {
+      for (let i = 0; i < count; i++) {
+        const angle = Math.random() * Math.PI * 2;
+        const speed = 1.2 + Math.random() * 4.5;
+        dustSparks.push({
+          x,
+          y,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed - 1.2,
+          radius: 2 + Math.random() * 4,
+          color,
+          alpha: 1
+        });
       }
     }
+
+    function drawChainLinks(ctx, x1, y1, x2, y2, links = 9) {
+      for (let i = 1; i <= links; i++) {
+        const t = i / (links + 1);
+        const lx = x1 + (x2 - x1) * t;
+        const ly = y1 + (y2 - y1) * t;
+        ctx.save();
+        ctx.translate(lx, ly);
+        ctx.rotate(Math.atan2(y2 - y1, x2 - x1) + Math.PI / 2);
+        ctx.strokeStyle = i % 2 === 0 ? '#cbd5e1' : '#94a3b8';
+        ctx.lineWidth = 2.4;
+        ctx.beginPath();
+        ctx.ellipse(0, 0, 4.2, 7.2, 0, 0, Math.PI * 2);
+        ctx.stroke();
+        ctx.restore();
+      }
+    }
+
+    function drawZangetsu(ctx, tipX, tipY, angle) {
+      ctx.save();
+      ctx.translate(tipX, tipY);
+      ctx.rotate(angle);
+
+      ctx.fillStyle = '#0f172a';
+      ctx.fillRect(-4.5, 0, 9, 34);
+      ctx.strokeStyle = '#e2e8f0';
+      ctx.lineWidth = 1.6;
+      for (let y = 5; y <= 28; y += 5) {
+        ctx.beginPath();
+        ctx.moveTo(-4.5, y);
+        ctx.lineTo(4.5, y + 2.5);
+        ctx.stroke();
+      }
+
+      ctx.fillStyle = '#1e293b';
+      ctx.strokeStyle = '#fb923c';
+      ctx.lineWidth = 1.5;
+      ctx.beginPath();
+      ctx.roundRect(-13, 34, 26, 6, 2);
+      ctx.fill();
+      ctx.stroke();
+
+      ctx.fillStyle = '#090d16';
+      ctx.strokeStyle = '#38bdf8';
+      ctx.lineWidth = 1.6;
+      ctx.beginPath();
+      ctx.moveTo(-10, 40);
+      ctx.lineTo(10, 40);
+      ctx.lineTo(12, 138);
+      ctx.lineTo(0, 154);
+      ctx.lineTo(-10, 146);
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+
+      ctx.strokeStyle = 'rgba(224, 242, 254, 0.85)';
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(-8, 44);
+      ctx.lineTo(-8, 144);
+      ctx.stroke();
+
+      ctx.restore();
+    }
+
+    function drawIcicle(ctx, ic) {
+      const tipX = ic.x + ic.sway;
+      const tipY = ic.topY + ic.len;
+      ctx.save();
+
+      const grad = ctx.createLinearGradient(ic.x, ic.topY, tipX, tipY);
+      grad.addColorStop(0, 'rgba(186, 230, 253, 0.92)');
+      grad.addColorStop(0.55, 'rgba(56, 189, 248, 0.78)');
+      grad.addColorStop(1, 'rgba(224, 242, 254, 0.95)');
+
+      ctx.fillStyle = grad;
+      ctx.strokeStyle = 'rgba(240, 249, 255, 0.9)';
+      ctx.lineWidth = 1.5;
+      ctx.beginPath();
+      ctx.moveTo(ic.x - ic.width * 0.5, ic.topY);
+      ctx.lineTo(ic.x + ic.width * 0.5, ic.topY);
+      ctx.lineTo(tipX, tipY);
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+
+      ctx.strokeStyle = 'rgba(255, 255, 255, 0.65)';
+      ctx.lineWidth = 1.2;
+      ctx.beginPath();
+      ctx.moveTo(ic.x - 3, ic.topY + 6);
+      ctx.lineTo(tipX - 1, tipY - 10);
+      ctx.stroke();
+
+      ctx.restore();
+    }
+
+    function drawPickaxeCursor(ctx, x, y) {
+      if (x < 0 || y < 0) return;
+      ctx.save();
+      ctx.translate(x + 12, y - 10);
+      ctx.rotate(-0.45);
+
+      ctx.strokeStyle = '#92400e';
+      ctx.lineWidth = 4.5;
+      ctx.lineCap = 'round';
+      ctx.beginPath();
+      ctx.moveTo(0, -10);
+      ctx.lineTo(0, 18);
+      ctx.stroke();
+
+      ctx.strokeStyle = '#38bdf8';
+      ctx.lineWidth = 5;
+      ctx.beginPath();
+      ctx.arc(0, 4, 15, Math.PI * 1.15, Math.PI * 1.85);
+      ctx.stroke();
+
+      ctx.restore();
+    }
+
+    function updatePointerFromEvent(e) {
+      const rect = conceptAtmosphereCanvas.getBoundingClientRect();
+      pointerX = e.clientX - rect.left;
+      pointerY = e.clientY - rect.top;
+
+      if (lastPointerX > -1000 && lastPointerY > -1000) {
+        const dx = pointerX - lastPointerX;
+        for (const chain of hangingChains) {
+          const dist = Math.hypot(pointerX - chain.hitX, pointerY - chain.hitY);
+          if (dist < chain.hitRadius + 38) {
+            chain.angularVel += dx * 0.0022;
+          }
+        }
+        for (const ic of iciclesList) {
+          if (ic.broken) continue;
+          const dist = Math.hypot(pointerX - ic.x, pointerY - (ic.topY + ic.len * 0.55));
+          if (dist < 42) {
+            ic.swayVel += dx * 0.018;
+          }
+        }
+      }
+
+      lastPointerX = pointerX;
+      lastPointerY = pointerY;
+
+      const overIcicle = iciclesList.some(
+        (ic) => !ic.broken && Math.hypot(pointerX - ic.x, pointerY - (ic.topY + ic.len * 0.55)) < 44
+      );
+      document.body.classList.toggle('pickaxe-hover', Boolean(activeCustomConcept?.modeKey === 'minecraft' && overIcicle));
+    }
+
+    conceptAtmosphereCanvas.addEventListener('pointermove', updatePointerFromEvent);
+    conceptAtmosphereCanvas.addEventListener('pointerleave', () => {
+      pointerX = -9999;
+      pointerY = -9999;
+      lastPointerX = -9999;
+      lastPointerY = -9999;
+      document.body.classList.remove('pickaxe-hover');
+    });
+
+    conceptAtmosphereCanvas.addEventListener('click', (e) => {
+      if (!activeCustomConcept) return;
+      updatePointerFromEvent(e);
+      const mode = activeCustomConcept.modeKey;
+
+      for (const chain of hangingChains) {
+        const dist = Math.hypot(pointerX - chain.hitX, pointerY - chain.hitY);
+        if (dist < chain.hitRadius + 46) {
+          chain.angularVel += (pointerX < chain.hitX ? 1 : -1) * 0.14;
+          spawnRandomConceptDrop(chain.hitX, chain.hitY + 60, 4);
+          spawnDustBurst(chain.hitX, chain.hitY + 40, 'rgba(251, 146, 60, 0.85)', 14);
+          return;
+        }
+      }
+
+      if (mode === 'minecraft') {
+        for (const ic of iciclesList) {
+          if (ic.broken) continue;
+          const midY = ic.topY + ic.len * 0.55;
+          if (Math.abs(pointerX - ic.x) < 34 && pointerY >= ic.topY - 12 && pointerY <= ic.topY + ic.len + 24) {
+            ic.broken = true;
+            ic.respawnTimer = 260;
+            spawnDustBurst(ic.x, midY, 'rgba(186, 230, 253, 0.92)', 22);
+            fallingProps.push({
+              x: ic.x,
+              y: midY,
+              vx: (Math.random() - 0.5) * 2.2,
+              vy: 2.8,
+              rot: ic.sway,
+              vrot: (Math.random() - 0.5) * 0.12,
+              size: 28,
+              glyph: '🧊',
+              alpha: 1
+            });
+            spawnRandomConceptDrop(ic.x, midY, 2);
+            return;
+          }
+        }
+      }
+
+      if (mode === 'newyear') {
+        for (const sf of interactiveSnowflakes) {
+          if (Math.hypot(pointerX - sf.x, pointerY - sf.y) < 36) {
+            sf.streaming = true;
+            sf.streamTimer = 95;
+            sf.vy = 5.2;
+            sf.vx = (Math.random() - 0.5) * 2.4;
+            spawnRandomConceptDrop(sf.x, sf.y, 2);
+            return;
+          }
+        }
+      }
+
+      spawnRandomConceptDrop(pointerX, pointerY, 3);
+    });
 
     function startAtmosphereLoop(forceRebuild = true) {
       if (!activeCustomConcept) {
@@ -2585,9 +2804,10 @@
         }
         const w = conceptAtmosphereCanvas.width;
         const h = conceptAtmosphereCanvas.height;
+        const mode = activeCustomConcept.modeKey;
         ctx.clearRect(0, 0, w, h);
 
-        for (const p of atmosphereParticles) {
+        for (const p of ambientParticles) {
           p.y += p.vy;
           p.x += p.vx;
           if (p.y > h + 24) {
@@ -2600,22 +2820,84 @@
           ctx.save();
           ctx.globalAlpha = p.alpha;
           ctx.font = `${Math.round(p.size)}px system-ui, sans-serif`;
-          ctx.fillStyle = '#f8fafc';
           ctx.fillText(p.glyph, p.x, p.y);
           ctx.restore();
         }
 
-        for (let i = burstParticles.length - 1; i >= 0; i--) {
-          const b = burstParticles[i];
+        for (const chain of hangingChains) {
+          const gravityAccel = -0.012 * Math.sin(chain.angle);
+          chain.angularVel = (chain.angularVel + gravityAccel) * 0.992;
+          chain.angle += chain.angularVel;
+
+          const tipX = chain.anchorX + Math.sin(chain.angle) * chain.chainLen;
+          const tipY = chain.anchorY + Math.cos(chain.angle) * chain.chainLen;
+          chain.hitX = tipX;
+          chain.hitY = tipY + 45;
+
+          drawChainLinks(ctx, chain.anchorX, chain.anchorY, tipX, tipY, 8);
+
+          if (chain.kind === 'zanpakuto') {
+            drawZangetsu(ctx, tipX, tipY, -chain.angle);
+          } else {
+            ctx.save();
+            ctx.translate(tipX, tipY + 18);
+            ctx.rotate(-chain.angle);
+            ctx.font = '32px system-ui, sans-serif';
+            ctx.fillText(chain.glyph || '✦', -16, 12);
+            ctx.restore();
+          }
+        }
+
+        for (const ic of iciclesList) {
+          if (ic.broken) {
+            ic.respawnTimer -= 1;
+            if (ic.respawnTimer <= 0) {
+              ic.broken = false;
+              ic.sway = 0;
+              ic.swayVel = 0;
+            }
+            continue;
+          }
+          ic.swayVel = (ic.swayVel - ic.sway * 0.04) * 0.94;
+          ic.sway += ic.swayVel;
+          drawIcicle(ctx, ic);
+        }
+
+        for (const sf of interactiveSnowflakes) {
+          if (sf.streaming) {
+            sf.streamTimer -= 1;
+            sf.y += sf.vy;
+            sf.x += sf.vx;
+            if (sf.streamTimer <= 0 || sf.y > h + 24) {
+              sf.streaming = false;
+              sf.vy = 0.7 + Math.random() * 1.0;
+            }
+          } else {
+            sf.y += sf.vy * 0.35;
+            sf.x += Math.sin(sf.y * 0.02) * 0.35;
+          }
+          if (sf.y > h + 24) {
+            sf.y = -24;
+            sf.x = 60 + Math.random() * Math.max(120, w - 120);
+          }
+          ctx.save();
+          ctx.globalAlpha = sf.streaming ? 0.98 : 0.72;
+          ctx.font = `${Math.round(sf.size)}px system-ui, sans-serif`;
+          ctx.fillText(sf.glyph, sf.x - sf.size / 2, sf.y + sf.size / 2);
+          ctx.restore();
+        }
+
+        for (let i = fallingProps.length - 1; i >= 0; i--) {
+          const b = fallingProps[i];
           b.x += b.vx;
           b.y += b.vy;
-          b.vy += 0.08;
+          b.vy += 0.07;
           b.rot += b.vrot;
-          if (b.y > h - 80) {
-            b.alpha -= 0.035;
+          if (b.y > h - 90) {
+            b.alpha -= 0.03;
           }
           if (b.y > h + 40 || b.alpha <= 0) {
-            burstParticles.splice(i, 1);
+            fallingProps.splice(i, 1);
             continue;
           }
           ctx.save();
@@ -2627,54 +2909,41 @@
           ctx.restore();
         }
 
+        for (let i = dustSparks.length - 1; i >= 0; i--) {
+          const sp = dustSparks[i];
+          sp.x += sp.vx;
+          sp.y += sp.vy;
+          sp.vy += 0.05;
+          sp.alpha -= 0.024;
+          if (sp.alpha <= 0) {
+            dustSparks.splice(i, 1);
+            continue;
+          }
+          ctx.save();
+          ctx.globalAlpha = Math.max(0, sp.alpha);
+          ctx.fillStyle = sp.color;
+          ctx.beginPath();
+          ctx.arc(sp.x, sp.y, sp.radius, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.restore();
+        }
+
+        if (mode === 'minecraft' && document.body.classList.contains('pickaxe-hover')) {
+          drawPickaxeCursor(ctx, pointerX, pointerY);
+        }
+
         atmosphereAnimId = requestAnimationFrame(step);
       }
+
       atmosphereAnimId = requestAnimationFrame(step);
-    }
-
-    function renderConceptInteractiveDock() {
-      conceptInteractiveDock.innerHTML = '';
-      if (!activeCustomConcept) return;
-
-      const mainBtn = document.createElement('button');
-      mainBtn.type = 'button';
-      mainBtn.className = 'concept-prop-btn';
-      mainBtn.title = 'Tıkla ve efekti çalıştır!';
-      mainBtn.onclick = () => triggerConceptPropDrop();
-
-      const iconSpan = document.createElement('span');
-      iconSpan.className = 'concept-prop-icon';
-      iconSpan.textContent = activeCustomConcept.propIcon || '✨';
-
-      const lblSpan = document.createElement('span');
-      lblSpan.textContent = activeCustomConcept.propLabel || activeCustomConcept.rawLabel;
-
-      mainBtn.appendChild(iconSpan);
-      mainBtn.appendChild(lblSpan);
-      conceptInteractiveDock.appendChild(mainBtn);
-
-      if (Array.isArray(activeCustomConcept.subModes)) {
-        activeCustomConcept.subModes.forEach((sub) => {
-          const subBtn = document.createElement('button');
-          subBtn.type = 'button';
-          subBtn.className = 'concept-sub-pill';
-          subBtn.textContent = sub.label;
-          subBtn.onclick = () => {
-            const subCfg = buildConceptConfig(sub.preset);
-            subCfg.rawLabel = `${activeCustomConcept.rawLabel} • ${sub.label}`;
-            subCfg.propLabel = sub.label;
-            applyCustomConcept(subCfg, true, true);
-            triggerConceptPropDrop();
-          };
-          conceptInteractiveDock.appendChild(subBtn);
-        });
-      }
     }
 
     function applyCustomConcept(conceptCfg, persist = true, rebuildParticles = true) {
       if (!conceptCfg || !conceptCfg.rawLabel) {
         activeCustomConcept = null;
-        burstParticles = [];
+        fallingProps = [];
+        dustSparks = [];
+        document.body.classList.remove('pickaxe-hover');
         document.body.setAttribute('data-custom-concept', 'none');
         document.body.style.removeProperty('--concept-glow-1');
         document.body.style.removeProperty('--concept-glow-2');
@@ -2683,7 +2952,6 @@
         document.body.style.removeProperty('--concept-bubble-border');
         document.body.style.removeProperty('--concept-user-grad');
         document.body.style.removeProperty('--concept-text');
-        conceptInteractiveDock.innerHTML = '';
         if (atmosphereAnimId) {
           cancelAnimationFrame(atmosphereAnimId);
           atmosphereAnimId = null;
@@ -2704,7 +2972,6 @@
           document.body.style.removeProperty('--concept-user-grad');
         }
         document.body.style.setProperty('--concept-text', conceptCfg.textColor);
-        renderConceptInteractiveDock();
         startAtmosphereLoop(rebuildParticles);
       }
       refreshAdminStatusUI();
@@ -2739,9 +3006,7 @@
       const fontSize = 15;
       const columns = Math.max(12, Math.floor(adminMatrixCanvas.width / fontSize));
       const drops = Array.from({ length: columns }, () => Math.random() * 40);
-      const snippets = [
-        '01', '10', 'VYN', 'ROOT', 'SYS', 'NET', 'HEX', '0xFF', 'SSH', 'NODE', 'TLS', 'AI'
-      ];
+      const snippets = ['01', '10', 'VYN', 'ROOT', 'SYS', 'NET', 'HEX', '0xFF', 'SSH', 'NODE', 'TLS', 'AI'];
 
       function drawFrame() {
         if (!adminModalOverlay.classList.contains('open')) return;
@@ -3271,7 +3536,6 @@
       }
     };
 
-    /* Dünya Haritası ve Keşif Fonksiyonları */
     function initWorldMapIfNeeded() {
       if (worldMapInstance || typeof L === 'undefined') return;
 
