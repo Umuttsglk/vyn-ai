@@ -127,7 +127,6 @@
       --user-grad: linear-gradient(135deg, #059669, #047857);
     }
 
-    /* Özel Admin Konsept Katmanı (Tema Renginden Bağımsız Sahne ve Yazı Stili) */
     body[data-custom-concept]:not([data-custom-concept="none"]) {
       --bg-glow-1: var(--concept-glow-1, rgba(56, 189, 248, 0.3));
       --bg-glow-2: var(--concept-glow-2, rgba(168, 85, 247, 0.25));
@@ -171,91 +170,24 @@
       transition: background 0.35s ease;
     }
 
-    /* Sabit Arka Plan Atmosfer Katmanı (Yazı Yazarken Kesinlikle Sıfırlanmaz) */
     #conceptAtmosphereLayer {
       position: fixed;
       top: 0;
       left: 0;
       width: 100vw;
       height: 100vh;
-      pointer-events: none;
-      z-index: 2;
+      pointer-events: auto;
+      z-index: 4;
       opacity: 0;
       transition: opacity 0.35s ease;
       overflow: hidden;
+      cursor: pointer;
     }
     body[data-custom-concept]:not([data-custom-concept="none"]) #conceptAtmosphereLayer {
       opacity: 1;
     }
 
-    /* Tıklanabilir İnteraktif Tema Nesnesi (Hediye, Zanpakuto, Roblox Bloğu vb.) */
-    #conceptInteractiveDock {
-      position: fixed;
-      top: 64px;
-      right: 16px;
-      z-index: 24;
-      display: none;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-      justify-content: flex-end;
-    }
-    body[data-custom-concept]:not([data-custom-concept="none"]) #conceptInteractiveDock {
-      display: flex;
-    }
-    .concept-prop-btn {
-      pointer-events: auto;
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 7px 14px;
-      border-radius: 999px;
-      font-size: 0.8rem;
-      font-weight: 800;
-      cursor: pointer;
-      color: #ffffff;
-      background: rgba(10, 16, 32, 0.86);
-      border: 1.5px solid var(--concept-bubble-border, rgba(125, 211, 252, 0.55));
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.42), 0 0 18px var(--concept-glow-1, rgba(56, 189, 248, 0.35));
-      backdrop-filter: blur(12px);
-      transition: transform 0.16s ease, box-shadow 0.18s ease, background 0.18s ease;
-      animation: propFloat 2.8s ease-in-out infinite;
-    }
-    .concept-prop-btn:hover {
-      transform: scale(1.06) translateY(-2px);
-      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.52), 0 0 24px var(--concept-glow-2, rgba(168, 85, 247, 0.5));
-    }
-    .concept-prop-btn:active {
-      transform: scale(0.95);
-    }
-    .concept-prop-icon {
-      font-size: 1.15rem;
-      line-height: 1;
-    }
-    .concept-sub-pill {
-      pointer-events: auto;
-      padding: 5px 10px;
-      border-radius: 999px;
-      font-size: 0.72rem;
-      font-weight: 700;
-      cursor: pointer;
-      color: #e0f2fe;
-      background: rgba(15, 23, 42, 0.8);
-      border: 1px solid rgba(148, 163, 184, 0.32);
-      backdrop-filter: blur(10px);
-      transition: all 0.15s ease;
-    }
-    .concept-sub-pill:hover {
-      border-color: var(--accent-1);
-      color: #ffffff;
-      transform: translateY(-1px);
-    }
-    @keyframes propFloat {
-      0%, 100% { transform: translateY(0px); }
-      50% { transform: translateY(-3px); }
-    }
-
-    /* Admin Panel Overlay (Full Mavi + Akan Hacker/Kod Yazıları + Lacivert Metinler) */
+    /* Admin Panel Modal */
     #adminModalOverlay {
       display: none;
       position: fixed;
@@ -404,7 +336,6 @@
       color: #082f49;
     }
 
-    /* Şık Kilit & Uyarı/Onay Modal Ekranları */
     .themed-modal-overlay {
       display: none;
       position: fixed;
@@ -577,7 +508,6 @@
       background: linear-gradient(135deg, #f43f5e, #be123c);
     }
 
-    /* İnteraktif Dünya Haritası & Yer Keşif Ekranı */
     #worldModalOverlay {
       display: none;
       position: fixed;
@@ -876,7 +806,6 @@
       }
     }
 
-    /* Sol Kenar Çubuğu (12 Sohbet Yuvası) */
     #sidebar {
       width: 296px;
       flex-shrink: 0;
@@ -1075,7 +1004,6 @@
       z-index: 25;
     }
 
-    /* Sağ Ana Alan */
     .main-shell {
       position: relative;
       z-index: 5;
@@ -1086,6 +1014,10 @@
       height: 100%;
       max-height: 100%;
       background: transparent;
+      pointer-events: none;
+    }
+    .main-shell > * {
+      pointer-events: auto;
     }
 
     header {
@@ -1284,6 +1216,10 @@
       width: 100%;
       margin: 0 auto;
       transition: max-width 0.2s ease, padding 0.2s ease;
+      pointer-events: none;
+    }
+    #chat .msg {
+      pointer-events: auto;
     }
     @keyframes msgEnter {
       from {
@@ -1421,6 +1357,10 @@
       align-items: center;
       gap: 8px;
       background: transparent;
+      pointer-events: none;
+    }
+    #bar-wrap > * {
+      pointer-events: auto;
     }
     #starter-cards {
       width: 100%;
@@ -1593,7 +1533,6 @@
       box-shadow: 0 2px 10px rgba(15, 23, 42, 0.38);
     }
 
-    /* PC Modu */
     body.mode-pc #chat {
       max-width: 980px;
       padding: 24px 28px 16px;
@@ -1611,7 +1550,6 @@
       font-size: 1.03rem;
     }
 
-    /* Gemini Tarzı Akıcı Mobil Mod */
     body.mode-mobile header {
       padding: 8px 10px;
       gap: 6px;
@@ -1781,9 +1719,8 @@
 </head>
 <body class="mode-pc" data-theme="cosmic" data-custom-concept="none">
   <canvas id="conceptAtmosphereLayer"></canvas>
-  <div id="conceptInteractiveDock" aria-live="polite"></div>
 
-  <!-- Admin Panel Modal (Mavi Arka Plan + Akan Kodlar + Lacivert Yazılar) -->
+  <!-- Admin Panel Modal -->
   <div id="adminModalOverlay" role="dialog" aria-modal="true" aria-labelledby="adminModalTitle">
     <canvas id="adminMatrixCanvas"></canvas>
     <div class="admin-panel-card">
@@ -1794,32 +1731,32 @@
           </svg>
           <span id="adminModalTitle">VYN ADMIN PANEL</span>
         </div>
-        <button type="button" class="admin-btn" onclick="closeAdminModal()">Kapat</button>
+        <button type="button" id="adminCloseBtn" class="admin-btn" onclick="closeAdminModal()">Kapat</button>
       </div>
 
-      <div class="admin-sub">
-        Aklına gelen <b>her şeyi</b> yaz: <b>Roblox</b>, <b>Bleach</b>, <b>Anime</b>, <b>Noel</b>, <b>Halloween</b>, <b>Minecraft</b>, <b>Uzay</b> veya hayalindeki herhangi bir konu! Arka plan ve konuşmalar o temaya bürünür, ayrıca ekranda o temaya özel <b>tıklanabilir nesne</b> (hediye kutusu, Ichigo'nun Zanpakuto'su, Roblox ikonu vb.) çıkar.
+      <div id="adminSubText" class="admin-sub">
+        İstediğin <b>her şeyi</b> yaz: <b>Bleach</b> (tıklayınca Ichigo, Rukia, Renji, Byakuya, Aizen ve Zanpakuto öğeleri düşer), <b>Çiçek</b> (tıklayınca farklı çiçek çizimleri düşer), <b>Minecraft</b>, <b>Noel</b> veya aklındaki herhangi bir konsept!
       </div>
 
       <div class="admin-input-row">
         <input
           type="text"
           id="adminConceptInput"
-          placeholder="Örn: roblox, bleach, noel, anime, minecraft, uzay..."
+          placeholder="Örn: bleach, çiçek, minecraft, noel..."
           onkeydown="handleAdminInputKey(event)"
         />
-        <button type="button" class="admin-btn primary" onclick="applyAdminConcept()">Uygula</button>
-        <button type="button" class="admin-btn danger" onclick="deleteActiveConcept()">Temayı Sil</button>
-        <button type="button" class="admin-btn" onclick="resetAdminPanel()">Sıfırla</button>
+        <button type="button" id="adminApplyBtn" class="admin-btn primary" onclick="applyAdminConcept()">Uygula</button>
+        <button type="button" id="adminDeleteBtn" class="admin-btn danger" onclick="deleteActiveConcept()">Temayı Sil</button>
+        <button type="button" id="adminResetBtn" class="admin-btn" onclick="resetAdminPanel()">Sıfırla</button>
       </div>
 
       <div class="admin-presets">
-        <button type="button" class="admin-chip" onclick="quickAdminConcept('roblox')">🟥 Roblox</button>
-        <button type="button" class="admin-chip" onclick="quickAdminConcept('bleach')">⚔️ Bleach</button>
-        <button type="button" class="admin-chip" onclick="quickAdminConcept('anime')">🌸 Anime</button>
-        <button type="button" class="admin-chip" onclick="quickAdminConcept('noel')">🎁 Noel</button>
-        <button type="button" class="admin-chip" onclick="quickAdminConcept('halloween')">🎃 Halloween</button>
-        <button type="button" class="admin-chip" onclick="quickAdminConcept('minecraft')">🟩 Minecraft</button>
+        <button type="button" class="admin-chip" onclick="quickAdminConcept('bleach')">Bleach</button>
+        <button type="button" class="admin-chip" onclick="quickAdminConcept('çiçek')">Çiçek</button>
+        <button type="button" class="admin-chip" onclick="quickAdminConcept('minecraft')">Minecraft</button>
+        <button type="button" class="admin-chip" onclick="quickAdminConcept('noel')">Noel</button>
+        <button type="button" class="admin-chip" onclick="quickAdminConcept('uzay')">Uzay</button>
+        <button type="button" class="admin-chip" onclick="quickAdminConcept('anime')">Anime</button>
       </div>
 
       <div class="admin-active-box">
@@ -2036,7 +1973,7 @@
         </div>
 
         <div class="pill-group lang-box" role="group" aria-label="Language">
-          <span class="group-label">Language:</span>
+          <span id="langGroupLabel" class="group-label">Language:</span>
           <button type="button" class="lang-btn active" data-lang="tr" onclick="setLang('tr')">Türkçe</button>
           <button type="button" class="lang-btn" data-lang="en" onclick="setLang('en')">English</button>
           <button type="button" class="lang-btn" data-lang="fr" onclick="setLang('fr')">Français</button>
@@ -2068,7 +2005,7 @@
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true">
             <path d="M4 17l6-6-6-6M12 19h8" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
           </svg>
-          <span>Admin Panel</span>
+          <span id="adminBtnLabel">Admin Panel</span>
         </button>
         <div id="headerSub" class="header-sub">Sohbet, İşlem & Bilgi Asistanı</div>
       </div>
@@ -2160,9 +2097,11 @@
     const chat = document.getElementById('chat');
     const inp = document.getElementById('inp');
     const headerSub = document.getElementById('headerSub');
+    const langGroupLabel = document.getElementById('langGroupLabel');
     const themesLabel = document.getElementById('themesLabel');
     const downloadChatBtn = document.getElementById('downloadChatBtn');
     const worldBtnLabel = document.getElementById('worldBtnLabel');
+    const adminBtnLabel = document.getElementById('adminBtnLabel');
     const worldModalOverlay = document.getElementById('worldModalOverlay');
     const worldModalTitle = document.getElementById('worldModalTitle');
     const worldSearchInput = document.getElementById('worldSearchInput');
@@ -2179,10 +2118,15 @@
     const worldPlacePhoto = document.getElementById('worldPlacePhoto');
     const worldPlaceDesc = document.getElementById('worldPlaceDesc');
     const adminModalOverlay = document.getElementById('adminModalOverlay');
+    const adminModalTitle = document.getElementById('adminModalTitle');
+    const adminSubText = document.getElementById('adminSubText');
+    const adminCloseBtn = document.getElementById('adminCloseBtn');
+    const adminApplyBtn = document.getElementById('adminApplyBtn');
+    const adminDeleteBtn = document.getElementById('adminDeleteBtn');
+    const adminResetBtn = document.getElementById('adminResetBtn');
     const adminConceptInput = document.getElementById('adminConceptInput');
     const adminActiveStatus = document.getElementById('adminActiveStatus');
     const adminSavedListText = document.getElementById('adminSavedListText');
-    const conceptInteractiveDock = document.getElementById('conceptInteractiveDock');
     const conceptAtmosphereCanvas = document.getElementById('conceptAtmosphereLayer');
     const adminMatrixCanvas = document.getElementById('adminMatrixCanvas');
     const sidebarNewLabel = document.getElementById('sidebarNewLabel');
@@ -2245,14 +2189,326 @@
 
     let adminMatrixAnimId = null;
     let atmosphereAnimId = null;
-    let atmosphereParticles = [];
-    let burstParticles = [];
+    let ambientParticles = [];
+    let fallingProps = [];
+    let lastDropIndex = -1;
     let lastCanvasWidth = 0;
     let lastCanvasHeight = 0;
     let lastViewportWidth = window.innerWidth;
     let lastViewportHeight = window.innerHeight;
 
-    /* Yazım Hatasına Dayanıklı Normalizasyon & Kavram Eşleştirme */
+    const I18N = {
+      tr: {
+        sub: 'Sohbet, İşlem & Bilgi Asistanı',
+        langLabel: 'Language:',
+        themesLabel: 'Temalar:',
+        pcMode: 'PC Mod',
+        mobileMode: 'Mobil Mod',
+        download: 'İndir',
+        worldBtn: 'Harita',
+        adminBtn: 'Admin Panel',
+        placeholder: "VYN AI'a bir şey sor...",
+        welcome: 'Selam! Ben VYN AI. Sohbet edebilir, işlem yaptırabilir veya merak ettiğin konuları sorabilirsin.',
+        copy: 'Kopyala',
+        copied: 'Kopyalandı',
+        regen: 'Yeniden Oluştur',
+        stopTitle: 'Yanıtlamayı Durdur',
+        sendTitle: 'Gönder',
+        thinkingFast: 'Hızlı yanıt hazırlanıyor',
+        thinkingLogical: 'Mantıklı analiz yapılıyor',
+        thinkingPlanned: 'Planlı yol haritası çıkarılıyor',
+        thinkFastBtn: 'Hızlı',
+        thinkLogicalBtn: 'Mantıklı',
+        thinkPlannedBtn: 'Planlı',
+        newChat: 'Yeni Sohbet',
+        savedChats: 'Kayıtlı Sohbetler',
+        emptySlot: 'Boş Yuva',
+        lockedTitle: 'Şifreli Sohbet',
+        lockedSub: 'Açmak için şifre girin',
+        msgsCount: 'mesaj',
+        noMsgYet: 'Henüz mesaj yok',
+        sidebarFoot: 'Tarayıcı hafızasında otomatik saklanır',
+        cards: [
+          { title: 'Serbest Sohbet', desc: 'Günün nasıl geçiyor? Bana bir fikir anlat.', prompt: 'Bugün harika bir fikir aklıma geldi, seninle paylaşmak istiyorum. Nereden başlayalım?' },
+          { title: 'Hızlı Bilgi', desc: 'Karmaşık bir konuyu sade şekilde açıkla.', prompt: 'Yapay zekanın nasıl çalıştığını karmaşık terimler kullanmadan sade bir dille anlatır mısın?' },
+          { title: 'Strateji & Plan', desc: 'Hedefin için net bir strateji ve yol haritası çıkar.', prompt: 'Yeni bir beceri öğrenmek için bana adım adım uygulanabilir bir haftalık plan hazırlar mısın?' }
+        ],
+        pinSetTitle: 'Konuşmayı Şifrele',
+        pinSetDesc: 'Bu sohbeti korumak için en fazla 6 haneli bir şifre belirleyin.',
+        pinUnlockTitle: 'Şifreli Konuşma',
+        pinUnlockDesc: 'Bu sohbete erişmek için şifreyi girin.',
+        pinRemoveTitle: 'Şifreyi Kaldır',
+        pinRemoveDesc: 'Kilidi kaldırmak için mevcut şifreyi girin.',
+        pinErrEmpty: 'Lütfen bir şifre girin.',
+        pinErrMax: 'Şifre en fazla 6 karakter olabilir.',
+        pinErrWrong: 'Şifre hatalı. Tekrar deneyin.',
+        cancel: 'İptal',
+        confirm: 'Onayla',
+        dialogWarnTitle: 'Uyarı',
+        dialogConfirmTitle: 'Onay Gerekli',
+        ok: 'Tamam',
+        allSlotsFull: '12 konuşma yuvasının tamamı dolu. Yeni sohbet açmak için bir yuvayı silin.',
+        slotLockedMsg: 'Bu yuva şifreli. Açmak için önce şifreyi girin.',
+        deleteSlotConfirm: 'Bu konuşma yuvasını silmek istediğinize emin misiniz?',
+        worldTitle: 'VYN Dünya Keşfi',
+        worldSearchPh: 'Merak ettiğiniz yeri yazın...',
+        worldSearchBtn: 'Ara',
+        worldSat: 'Uydu',
+        worldStreet: 'Harita',
+        worldHint: 'Fare veya parmakla dünyayı döndürün, yakınlaştırın ya da tıklayın',
+        worldGmaps: "Google Maps'te Aç",
+        worldDefaultTitle: 'Dünya Genel Görünümü',
+        worldDefaultDesc: 'Yukarıdaki arama kutusuna merak ettiğiniz herhangi bir şehir, ülke veya tarihi yeri yazıp "Ara" butonuna basın ya da dünya haritasında istediğiniz noktaya tıklayın; hem uydu/harita görüntüsünü hem de öne çıkan özelliklerini göstereyim.',
+        worldSearching: 'Konum ve bölge bilgileri aranıyor...',
+        worldNotFound: 'Bu konum bulunamadı. Farklı bir yer adı veya ülke/şehir bilgisi deneyin.',
+        adminTitle: 'VYN ADMIN PANEL',
+        adminClose: 'Kapat',
+        adminApply: 'Uygula',
+        adminDelete: 'Temayı Sil',
+        adminReset: 'Sıfırla',
+        adminInputPh: 'Örn: bleach, çiçek, minecraft, noel...',
+        adminSub: 'İstediğin <b>her şeyi</b> yaz: <b>Bleach</b> (tıklayınca Ichigo, Rukia, Renji, Byakuya, Aizen ve Zanpakuto öğeleri düşer), <b>Çiçek</b> (tıklayınca farklı çiçek çizimleri düşer), <b>Minecraft</b>, <b>Noel</b> veya aklındaki herhangi bir konsept!',
+        adminNoActive: 'Aktif Özel Tema: Yok (Standart)',
+        adminActivePrefix: 'Aktif Özel Tema',
+        adminNoSaved: 'Kayıtlı Özel Tema: Yok',
+        adminSavedPrefix: 'Kayıtlı Özel Temalar',
+        conceptAppliedMsg: (label) => `Özel konsept aktif edildi: "${label}". Ekrana her tıkladığında bu konsepte uygun farklı öğeler düşecek.`
+      },
+      en: {
+        sub: 'Chat, Action & Knowledge Assistant',
+        langLabel: 'Language:',
+        themesLabel: 'Themes:',
+        pcMode: 'PC Mode',
+        mobileMode: 'Mobile Mode',
+        download: 'Download',
+        worldBtn: 'Map',
+        adminBtn: 'Admin Panel',
+        placeholder: 'Ask VYN AI anything...',
+        welcome: 'Hi! I am VYN AI. We can chat, run tasks, or explore any topic you are curious about.',
+        copy: 'Copy',
+        copied: 'Copied',
+        regen: 'Regenerate',
+        stopTitle: 'Stop Generating',
+        sendTitle: 'Send',
+        thinkingFast: 'Preparing a fast response',
+        thinkingLogical: 'Performing logical analysis',
+        thinkingPlanned: 'Building a structured roadmap',
+        thinkFastBtn: 'Fast',
+        thinkLogicalBtn: 'Logical',
+        thinkPlannedBtn: 'Planned',
+        newChat: 'New Chat',
+        savedChats: 'Saved Chats',
+        emptySlot: 'Empty Slot',
+        lockedTitle: 'Locked Chat',
+        lockedSub: 'Enter passcode to unlock',
+        msgsCount: 'messages',
+        noMsgYet: 'No messages yet',
+        sidebarFoot: 'Automatically saved in browser storage',
+        cards: [
+          { title: 'Free Chat', desc: 'How is your day going? Share an idea with me.', prompt: 'I just came up with an interesting idea today and would love to bounce it off you. Where should we start?' },
+          { title: 'Quick Info', desc: 'Explain a complex topic in plain terms.', prompt: 'Can you explain how artificial intelligence works in simple terms without heavy jargon?' },
+          { title: 'Strategy & Plan', desc: 'Create a clear strategy and roadmap for your goal.', prompt: 'Can you create a practical step-by-step one-week plan to learn a new skill?' }
+        ],
+        pinSetTitle: 'Lock Conversation',
+        pinSetDesc: 'Set a passcode of up to 6 characters to protect this chat.',
+        pinUnlockTitle: 'Locked Conversation',
+        pinUnlockDesc: 'Enter the passcode to access this chat.',
+        pinRemoveTitle: 'Remove Passcode',
+        pinRemoveDesc: 'Enter the current passcode to unlock this chat.',
+        pinErrEmpty: 'Please enter a passcode.',
+        pinErrMax: 'Passcode can be at most 6 characters.',
+        pinErrWrong: 'Incorrect passcode. Please try again.',
+        cancel: 'Cancel',
+        confirm: 'Confirm',
+        dialogWarnTitle: 'Warning',
+        dialogConfirmTitle: 'Confirmation Required',
+        ok: 'OK',
+        allSlotsFull: 'All 12 chat slots are full. Delete a slot to start a new chat.',
+        slotLockedMsg: 'This slot is locked. Enter the passcode first.',
+        deleteSlotConfirm: 'Are you sure you want to delete this chat slot?',
+        worldTitle: 'VYN World Explorer',
+        worldSearchPh: 'Type any place you want to explore...',
+        worldSearchBtn: 'Search',
+        worldSat: 'Satellite',
+        worldStreet: 'Map',
+        worldHint: 'Drag to rotate, zoom, or click anywhere on the world map',
+        worldGmaps: 'Open in Google Maps',
+        worldDefaultTitle: 'Global Overview',
+        worldDefaultDesc: 'Type any city, country, or landmark in the search box above and press "Search", or click any point on the map to explore its view and key highlights.',
+        worldSearching: 'Searching location and regional details...',
+        worldNotFound: 'Location not found. Try another place name, city, or country.',
+        adminTitle: 'VYN ADMIN PANEL',
+        adminClose: 'Close',
+        adminApply: 'Apply',
+        adminDelete: 'Delete Theme',
+        adminReset: 'Reset',
+        adminInputPh: 'e.g. bleach, flower, minecraft, christmas...',
+        adminSub: 'Type <b>anything</b> you like: <b>Bleach</b> (clicking drops Ichigo, Rukia, Renji, Byakuya, Aizen & Zanpakuto items), <b>Flower</b> (clicking drops varied flower drawings), <b>Minecraft</b>, <b>Christmas</b>, or any custom concept!',
+        adminNoActive: 'Active Custom Theme: None (Default)',
+        adminActivePrefix: 'Active Custom Theme',
+        adminNoSaved: 'Saved Custom Themes: None',
+        adminSavedPrefix: 'Saved Custom Themes',
+        conceptAppliedMsg: (label) => `Custom concept activated: "${label}". Every click on the screen will drop varied items matching this concept.`
+      },
+      fr: {
+        sub: 'Assistant de Chat, d’Action & d’Information',
+        langLabel: 'Langue :',
+        themesLabel: 'Thèmes :',
+        pcMode: 'Mode PC',
+        mobileMode: 'Mode Mobile',
+        download: 'Télécharger',
+        worldBtn: 'Carte',
+        adminBtn: 'Admin Panel',
+        placeholder: 'Posez une question à VYN AI...',
+        welcome: 'Salut ! Je suis VYN AI. Nous pouvons discuter, exécuter des tâches ou explorer tout ce qui vous intéresse.',
+        copy: 'Copier',
+        copied: 'Copié',
+        regen: 'Régénérer',
+        stopTitle: 'Arrêter',
+        sendTitle: 'Envoyer',
+        thinkingFast: 'Réponse rapide en préparation',
+        thinkingLogical: 'Analyse logique en cours',
+        thinkingPlanned: 'Élaboration d’un plan structuré',
+        thinkFastBtn: 'Rapide',
+        thinkLogicalBtn: 'Logique',
+        thinkPlannedBtn: 'Planifié',
+        newChat: 'Nouveau Chat',
+        savedChats: 'Chats Enregistrés',
+        emptySlot: 'Emplacement Vide',
+        lockedTitle: 'Chat Verrouillé',
+        lockedSub: 'Entrez le code pour déverrouiller',
+        msgsCount: 'messages',
+        noMsgYet: 'Aucun message',
+        sidebarFoot: 'Enregistré automatiquement dans le navigateur',
+        cards: [
+          { title: 'Chat Libre', desc: 'Comment se passe ta journée ? Partage une idée.', prompt: "J'ai eu une idée intéressante aujourd'hui et j'aimerais en discuter avec toi. Par où commencer ?" },
+          { title: 'Info Rapide', desc: 'Explique un sujet complexe simplement.', prompt: 'Peux-tu expliquer simplement comment fonctionne l’intelligence artificielle ?' },
+          { title: 'Stratégie & Plan', desc: 'Établis une stratégie claire pour ton objectif.', prompt: 'Peux-tu préparer un plan pratique sur une semaine pour apprendre une nouvelle compétence ?' }
+        ],
+        pinSetTitle: 'Verrouiller la Discussion',
+        pinSetDesc: 'Définissez un code de 6 caractères maximum pour protéger ce chat.',
+        pinUnlockTitle: 'Discussion Verrouillée',
+        pinUnlockDesc: 'Entrez le code pour accéder à ce chat.',
+        pinRemoveTitle: 'Supprimer le Code',
+        pinRemoveDesc: 'Entrez le code actuel pour déverrouiller ce chat.',
+        pinErrEmpty: 'Veuillez saisir un code.',
+        pinErrMax: 'Le code ne doit pas dépasser 6 caractères.',
+        pinErrWrong: 'Code incorrect. Réessayez.',
+        cancel: 'Annuler',
+        confirm: 'Confirmer',
+        dialogWarnTitle: 'Avertissement',
+        dialogConfirmTitle: 'Confirmation Requise',
+        ok: 'OK',
+        allSlotsFull: 'Les 12 emplacements sont pleins. Supprimez-en un pour créer un nouveau chat.',
+        slotLockedMsg: 'Cet emplacement est verrouillé. Entrez d’abord le code.',
+        deleteSlotConfirm: 'Voulez-vous vraiment supprimer cet emplacement de chat ?',
+        worldTitle: 'Exploration Mondiale VYN',
+        worldSearchPh: 'Écrivez un lieu à explorer...',
+        worldSearchBtn: 'Chercher',
+        worldSat: 'Satellite',
+        worldStreet: 'Carte',
+        worldHint: 'Faites glisser pour pivoter, zoomez ou cliquez sur la carte',
+        worldGmaps: 'Ouvrir dans Google Maps',
+        worldDefaultTitle: 'Aperçu Mondial',
+        worldDefaultDesc: 'Saisissez une ville, un pays ou un lieu dans la barre de recherche et cliquez sur "Chercher", ou cliquez sur la carte pour voir ses détails.',
+        worldSearching: 'Recherche du lieu et des informations...',
+        worldNotFound: 'Lieu introuvable. Essayez un autre nom.',
+        adminTitle: 'VYN ADMIN PANEL',
+        adminClose: 'Fermer',
+        adminApply: 'Appliquer',
+        adminDelete: 'Supprimer le Thème',
+        adminReset: 'Réinitialiser',
+        adminInputPh: 'Ex. : bleach, fleur, minecraft, noël...',
+        adminSub: 'Écris <b>ce que tu veux</b> : <b>Bleach</b> (Ichigo, Rukia, Renji, Byakuya, Aizen et Zanpakuto tombent au clic), <b>Fleur</b> (différentes fleurs tombent), <b>Minecraft</b>, <b>Noël</b> ou tout autre concept !',
+        adminNoActive: 'Thème Personnalisé Actif : Aucun (Défaut)',
+        adminActivePrefix: 'Thème Personnalisé Actif',
+        adminNoSaved: 'Thèmes Enregistrés : Aucun',
+        adminSavedPrefix: 'Thèmes Enregistrés',
+        conceptAppliedMsg: (label) => `Concept personnalisé activé : "${label}". Chaque clic fera tomber des éléments variés liés à ce concept.`
+      },
+      es: {
+        sub: 'Asistente de Chat, Acción e Información',
+        langLabel: 'Idioma:',
+        themesLabel: 'Temas:',
+        pcMode: 'Modo PC',
+        mobileMode: 'Modo Móvil',
+        download: 'Descargar',
+        worldBtn: 'Mapa',
+        adminBtn: 'Admin Panel',
+        placeholder: 'Pregúntale algo a VYN AI...',
+        welcome: '¡Hola! Soy VYN AI. Podemos charlar, hacer tareas o explorar cualquier tema que te interese.',
+        copy: 'Copiar',
+        copied: 'Copiado',
+        regen: 'Regenerar',
+        stopTitle: 'Detener',
+        sendTitle: 'Enviar',
+        thinkingFast: 'Preparando respuesta rápida',
+        thinkingLogical: 'Realizando análisis lógico',
+        thinkingPlanned: 'Creando un plan estructurado',
+        thinkFastBtn: 'Rápido',
+        thinkLogicalBtn: 'Lógico',
+        thinkPlannedBtn: 'Planificado',
+        newChat: 'Nuevo Chat',
+        savedChats: 'Chats Guardados',
+        emptySlot: 'Ranura Vacía',
+        lockedTitle: 'Chat Bloqueado',
+        lockedSub: 'Ingresa el código para desbloquear',
+        msgsCount: 'mensajes',
+        noMsgYet: 'Sin mensajes aún',
+        sidebarFoot: 'Guardado automáticamente en el navegador',
+        cards: [
+          { title: 'Chat Libre', desc: '¿Cómo va tu día? Cuéntame una idea.', prompt: 'Hoy se me ocurrió una idea interesante y quiero compartirla contigo. ¿Por dónde empezamos?' },
+          { title: 'Info Rápida', desc: 'Explica un tema complejo de forma sencilla.', prompt: '¿Puedes explicar de forma sencilla cómo funciona la inteligencia artificial?' },
+          { title: 'Estrategia y Plan', desc: 'Crea una estrategia clara para tu meta.', prompt: '¿Puedes preparar un plan práctico de una semana para aprender una nueva habilidad?' }
+        ],
+        pinSetTitle: 'Bloquear Conversación',
+        pinSetDesc: 'Define un código de hasta 6 caracteres para proteger este chat.',
+        pinUnlockTitle: 'Conversación Bloqueada',
+        pinUnlockDesc: 'Ingresa el código para acceder a este chat.',
+        pinRemoveTitle: 'Quitar Código',
+        pinRemoveDesc: 'Ingresa el código actual para desbloquear este chat.',
+        pinErrEmpty: 'Por favor ingresa un código.',
+        pinErrMax: 'El código puede tener máximo 6 caracteres.',
+        pinErrWrong: 'Código incorrecto. Inténtalo de nuevo.',
+        cancel: 'Cancelar',
+        confirm: 'Confirmar',
+        dialogWarnTitle: 'Advertencia',
+        dialogConfirmTitle: 'Confirmación Requerida',
+        ok: 'Aceptar',
+        allSlotsFull: 'Las 12 ranuras están llenas. Elimina una para iniciar un nuevo chat.',
+        slotLockedMsg: 'Esta ranura está bloqueada. Ingresa primero el código.',
+        deleteSlotConfirm: '¿Seguro que deseas eliminar esta ranura de chat?',
+        worldTitle: 'Explorador Mundial VYN',
+        worldSearchPh: 'Escribe un lugar para explorar...',
+        worldSearchBtn: 'Buscar',
+        worldSat: 'Satélite',
+        worldStreet: 'Mapa',
+        worldHint: 'Arrastra para girar, haz zoom o haz clic en el mapa',
+        worldGmaps: 'Abrir en Google Maps',
+        worldDefaultTitle: 'Vista Global',
+        worldDefaultDesc: 'Escribe cualquier ciudad, país o lugar en el buscador y pulsa "Buscar", o haz clic en el mapa para ver sus detalles.',
+        worldSearching: 'Buscando ubicación e información...',
+        worldNotFound: 'No se encontró la ubicación. Prueba con otro nombre.',
+        adminTitle: 'VYN ADMIN PANEL',
+        adminClose: 'Cerrar',
+        adminApply: 'Aplicar',
+        adminDelete: 'Eliminar Tema',
+        adminReset: 'Restablecer',
+        adminInputPh: 'Ej.: bleach, flor, minecraft, navidad...',
+        adminSub: 'Escribe <b>lo que quieras</b>: <b>Bleach</b> (al hacer clic caen Ichigo, Rukia, Renji, Byakuya, Aizen y Zanpakuto), <b>Flor</b> (caen distintas flores), <b>Minecraft</b>, <b>Navidad</b> o cualquier concepto.',
+        adminNoActive: 'Tema Personalizado Activo: Ninguno (Predeterminado)',
+        adminActivePrefix: 'Tema Personalizado Activo',
+        adminNoSaved: 'Temas Guardados: Ninguno',
+        adminSavedPrefix: 'Temas Guardados',
+        conceptAppliedMsg: (label) => `Concepto personalizado activado: "${label}". Cada clic hará caer elementos variados de este concepto.`
+      }
+    };
+    I18N.all = I18N.en;
+
+    function t() {
+      return I18N[currentLang] || I18N.tr;
+    }
+
     function normalizeTypos(input) {
       return (input || '')
         .toLocaleLowerCase('tr')
@@ -2306,12 +2562,11 @@
       return false;
     }
 
-    /* Evrensel Konsept Motoru (Her Şeyi Algılar + Tıklanabilir Nesne & Mini Modlar Üretir) */
     function buildConceptConfig(rawText) {
       const trimmed = (rawText || '').trim();
       const norm = normalizeTypos(trimmed);
 
-      if (fuzzyTokenMatch(norm, ['bleach', 'ichigo', 'zanpakuto', 'zangetsu', 'bankai', 'soul reaper', 'shinigami'])) {
+      if (fuzzyTokenMatch(norm, ['bleach', 'ichigo', 'zanpakuto', 'zangetsu', 'bankai', 'soul reaper', 'shinigami', 'rukia', 'aizen', 'renji', 'byakuya'])) {
         return {
           rawLabel: trimmed,
           modeKey: 'bleach',
@@ -2322,109 +2577,40 @@
           bubbleBorder: 'rgba(251, 146, 60, 0.45)',
           userGrad: 'linear-gradient(135deg, #ea580c, #1d4ed8)',
           textColor: '#ffedd5',
-          glyphs: ['⚔️', '🌑', '⚡', '✦'],
-          propIcon: '⚔️',
-          propLabel: 'Ichigo Zanpakuto',
-          dropGlyphs: ['⚔️', '⚡', '🌑', '🔥'],
-          subModes: [
-            { label: 'Shikai Mod', preset: 'Bleach Shikai' },
-            { label: 'Bankai Tensa', preset: 'Bleach Bankai' },
-            { label: 'Hollow Mask', preset: 'Bleach Hollow' }
+          dropItems: [
+            { kind: 'sprite', sprite: 'ichigo_head', size: 48 },
+            { kind: 'sprite', sprite: 'rukia_head', size: 46 },
+            { kind: 'sprite', sprite: 'renji_head', size: 46 },
+            { kind: 'sprite', sprite: 'byakuya_head', size: 46 },
+            { kind: 'sprite', sprite: 'aizen_head', size: 46 },
+            { kind: 'sprite', sprite: 'zangetsu_blade', size: 50 },
+            { kind: 'sprite', sprite: 'getsuga_wave', size: 48 }
           ]
         };
       }
 
-      if (fuzzyTokenMatch(norm, ['roblox', 'robux', 'blox', 'obby', 'brookhaven'])) {
+      if (fuzzyTokenMatch(norm, ['cicek', 'flower', 'fleur', 'flor', 'gul', 'papatya', 'lale', 'aycicegi', 'bahce', 'botanik'])) {
         return {
           rawLabel: trimmed,
-          modeKey: 'roblox',
-          glow1: 'rgba(239, 68, 68, 0.34)',
-          glow2: 'rgba(59, 130, 246, 0.28)',
-          bg: 'linear-gradient(160deg, #0c101d 0%, #1d1b36 52%, #241118 100%)',
-          bubbleBg: 'rgba(26, 30, 52, 0.86)',
-          bubbleBorder: 'rgba(248, 113, 113, 0.45)',
-          userGrad: 'linear-gradient(135deg, #dc2626, #2563eb)',
-          textColor: '#fee2e2',
-          glyphs: ['🟥', '🟩', '🟦', '🟨'],
-          propIcon: '🟥',
-          propLabel: 'Roblox Küpü',
-          dropGlyphs: ['🟥', '💰', '🟩', '🟦'],
-          subModes: [
-            { label: 'Obby Parkur', preset: 'Roblox Obby' },
-            { label: 'Robux Yağmuru', preset: 'Roblox Robux' },
-            { label: 'Blox Fruits', preset: 'Blox Fruits' }
+          modeKey: 'flower',
+          glow1: 'rgba(244, 114, 182, 0.32)',
+          glow2: 'rgba(74, 222, 128, 0.28)',
+          bg: 'linear-gradient(160deg, #0a1412 0%, #162922 52%, #241322 100%)',
+          bubbleBg: 'rgba(20, 38, 32, 0.86)',
+          bubbleBorder: 'rgba(244, 114, 182, 0.44)',
+          userGrad: 'linear-gradient(135deg, #db2777, #16a34a)',
+          textColor: '#fdf2f8',
+          dropItems: [
+            { kind: 'sprite', sprite: 'flower_rose', size: 44 },
+            { kind: 'sprite', sprite: 'flower_daisy', size: 44 },
+            { kind: 'sprite', sprite: 'flower_tulip', size: 44 },
+            { kind: 'sprite', sprite: 'flower_sunflower', size: 46 },
+            { kind: 'sprite', sprite: 'flower_lotus', size: 44 }
           ]
         };
       }
 
-      if (fuzzyTokenMatch(norm, ['anime', 'manga', 'naruto', 'one piece', 'luffy', 'goku', 'jujutsu', 'gojo', 'demon slayer', 'aot'])) {
-        return {
-          rawLabel: trimmed,
-          modeKey: 'anime',
-          glow1: 'rgba(244, 114, 182, 0.34)',
-          glow2: 'rgba(129, 140, 248, 0.3)',
-          bg: 'linear-gradient(160deg, #0f081c 0%, #23123b 52%, #190d2e 100%)',
-          bubbleBg: 'rgba(32, 18, 54, 0.86)',
-          bubbleBorder: 'rgba(244, 114, 182, 0.45)',
-          userGrad: 'linear-gradient(135deg, #db2777, #6366f1)',
-          textColor: '#fce7f3',
-          glyphs: ['🌸', '✨', '⛩️', '⭐'],
-          propIcon: '🌸',
-          propLabel: 'Anime Ruhu',
-          dropGlyphs: ['🌸', '⭐', '✨', '⛩️'],
-          subModes: [
-            { label: 'Shonen Enerji', preset: 'Shonen Anime' },
-            { label: 'Sakura Gecesi', preset: 'Sakura Anime' },
-            { label: 'Katana Mod', preset: 'Samurai Anime' }
-          ]
-        };
-      }
-
-      if (fuzzyTokenMatch(norm, ['yilbasi', 'yil basi', 'yeni yil', 'yeniyil', 'noel', 'christmas', 'kar', 'hediye'])) {
-        return {
-          rawLabel: trimmed,
-          modeKey: 'newyear',
-          glow1: 'rgba(250, 204, 21, 0.3)',
-          glow2: 'rgba(56, 189, 248, 0.3)',
-          bg: 'linear-gradient(160deg, #071326 0%, #0b2242 52%, #09152b 100%)',
-          bubbleBg: 'rgba(12, 34, 64, 0.86)',
-          bubbleBorder: 'rgba(250, 204, 21, 0.42)',
-          userGrad: 'linear-gradient(135deg, #0284c7, #ca8a04)',
-          textColor: '#fef9c3',
-          glyphs: ['❄️', '✨', '🎄', '⭐'],
-          propIcon: '🎁',
-          propLabel: 'Noel Hediyesi',
-          dropGlyphs: ['🎁', '🎀', '🎄', '🧸'],
-          subModes: [
-            { label: 'Kar Fırtınası', preset: 'Noel Kar' },
-            { label: 'Yılbaşı Işıkları', preset: 'Yılbaşı Kutlama' }
-          ]
-        };
-      }
-
-      if (fuzzyTokenMatch(norm, ['halloween', 'halowen', 'cadilar', 'cadi', 'kabak', 'korku', 'hayalet'])) {
-        return {
-          rawLabel: trimmed,
-          modeKey: 'halloween',
-          glow1: 'rgba(249, 115, 22, 0.36)',
-          glow2: 'rgba(147, 51, 234, 0.3)',
-          bg: 'linear-gradient(160deg, #0d0714 0%, #1d0e28 52%, #170b06 100%)',
-          bubbleBg: 'rgba(34, 17, 45, 0.86)',
-          bubbleBorder: 'rgba(251, 146, 60, 0.42)',
-          userGrad: 'linear-gradient(135deg, #ea580c, #7e22ce)',
-          textColor: '#ffedd5',
-          glyphs: ['🎃', '👻', '🦇', '🕸️'],
-          propIcon: '🎃',
-          propLabel: 'Balkabağı Sürprizi',
-          dropGlyphs: ['🎃', '🍬', '👻', '🦇'],
-          subModes: [
-            { label: 'Perili Şato', preset: 'Perili Halloween' },
-            { label: 'Şeker Yağmuru', preset: 'Halloween Şeker' }
-          ]
-        };
-      }
-
-      if (fuzzyTokenMatch(norm, ['minecraft', 'creeper', 'elmas', 'diamond', 'steve', 'kazi'])) {
+      if (fuzzyTokenMatch(norm, ['minecraft', 'creeper', 'elmas', 'diamond', 'steve', 'kazi', 'buz'])) {
         return {
           rawLabel: trimmed,
           modeKey: 'minecraft',
@@ -2435,51 +2621,51 @@
           bubbleBorder: 'rgba(74, 222, 128, 0.42)',
           userGrad: 'linear-gradient(135deg, #16a34a, #0284c7)',
           textColor: '#dcfce7',
-          glyphs: ['🟩', '💎', '⛏️', '🌲'],
-          propIcon: '💎',
-          propLabel: 'Elmas Bloğu',
-          dropGlyphs: ['💎', '🟩', '⛏️', '🪙'],
-          subModes: [
-            { label: 'Elmas Madeni', preset: 'Minecraft Elmas' },
-            { label: 'Nether Mod', preset: 'Minecraft Nether' }
+          dropItems: [
+            { kind: 'sprite', sprite: 'mc_diamond', size: 42 },
+            { kind: 'sprite', sprite: 'mc_grass', size: 42 },
+            { kind: 'sprite', sprite: 'mc_creeper', size: 42 },
+            { kind: 'sprite', sprite: 'mc_pickaxe', size: 44 },
+            { kind: 'sprite', sprite: 'mc_ice', size: 42 }
           ]
         };
       }
 
-      if (fuzzyTokenMatch(norm, ['uzay', 'galaksi', 'yildiz', 'gezegen', 'nasa', 'evren'])) {
+      if (fuzzyTokenMatch(norm, ['yilbasi', 'yil basi', 'yeni yil', 'yeniyil', 'noel', 'christmas', 'navidad', 'kar'])) {
         return {
           rawLabel: trimmed,
-          modeKey: 'space',
-          glow1: 'rgba(99, 102, 241, 0.35)',
-          glow2: 'rgba(56, 189, 248, 0.25)',
-          bg: 'linear-gradient(160deg, #040612 0%, #0b1029 55%, #060918 100%)',
-          bubbleBg: 'rgba(15, 23, 52, 0.86)',
-          bubbleBorder: 'rgba(129, 140, 248, 0.4)',
-          userGrad: 'linear-gradient(135deg, #4f46e5, #0284c7)',
-          textColor: '#e0e7ff',
-          glyphs: ['✦', '🪐', '✨', '🚀'],
-          propIcon: '🪐',
-          propLabel: 'Kozmik Gezegen',
-          dropGlyphs: ['🚀', '☄️', '🌟', '🛸'],
-          subModes: [
-            { label: 'Süpernova', preset: 'Süpernova Uzay' },
-            { label: 'Kara Delik', preset: 'Kara Delik Evren' }
+          modeKey: 'newyear',
+          glow1: 'rgba(250, 204, 21, 0.3)',
+          glow2: 'rgba(56, 189, 248, 0.3)',
+          bg: 'linear-gradient(160deg, #071326 0%, #0b2242 52%, #09152b 100%)',
+          bubbleBg: 'rgba(12, 34, 64, 0.86)',
+          bubbleBorder: 'rgba(250, 204, 21, 0.42)',
+          userGrad: 'linear-gradient(135deg, #0284c7, #ca8a04)',
+          textColor: '#fef9c3',
+          dropItems: [
+            { kind: 'sprite', sprite: 'ny_snowflake', size: 42 },
+            { kind: 'sprite', sprite: 'ny_star', size: 42 },
+            { kind: 'sprite', sprite: 'ny_tree', size: 44 },
+            { kind: 'sprite', sprite: 'ny_gift', size: 42 },
+            { kind: 'sprite', sprite: 'ny_bell', size: 42 }
           ]
         };
       }
 
-      // Kullanıcının yazdığı HERHANGİ BİR kelime/konsept için otomatik dinamik tema ve tıklanabilir nesne üretimi
       let hash = 0;
       for (let i = 0; i < norm.length; i++) {
         hash = (hash * 31 + norm.charCodeAt(i)) % 360;
       }
       const hue1 = hash;
       const hue2 = (hash + 65) % 360;
-
-      const iconPool = ['⚡', '🔥', '🌟', '💎', '🎮', '🚀', '👑', '🐉', '🌊', '🔮', '🎯', '🏆'];
-      const chosenIcon = iconPool[hash % iconPool.length];
-      const secondIcon = iconPool[(hash + 3) % iconPool.length];
-      const thirdIcon = iconPool[(hash + 7) % iconPool.length];
+      const emojiPool = ['⚡', '🔥', '🌟', '💎', '🌊', '🔮', '🌙', '🍃', '❄️', '✨', '🪐', '🐉', '🎯', '🛡️'];
+      const pickedEmojis = [
+        emojiPool[hash % emojiPool.length],
+        emojiPool[(hash + 3) % emojiPool.length],
+        emojiPool[(hash + 6) % emojiPool.length],
+        emojiPool[(hash + 9) % emojiPool.length],
+        emojiPool[(hash + 12) % emojiPool.length]
+      ];
 
       return {
         rawLabel: trimmed,
@@ -2491,13 +2677,12 @@
         bubbleBorder: `hsla(${hue2}, 85%, 68%, 0.44)`,
         userGrad: `linear-gradient(135deg, hsl(${hue1}, 78%, 45%), hsl(${hue2}, 76%, 42%))`,
         textColor: `hsl(${hue2}, 95%, 94%)`,
-        glyphs: [chosenIcon, '✦', secondIcon, '·'],
-        propIcon: chosenIcon,
-        propLabel: trimmed,
-        dropGlyphs: [chosenIcon, secondIcon, thirdIcon, '✨'],
-        subModes: [
-          { label: `${trimmed} Turbo`, preset: `${trimmed} Turbo` },
-          { label: `${trimmed} Epik`, preset: `${trimmed} Epik` }
+        dropItems: [
+          { kind: 'sprite', sprite: 'concept_emblem', hue: hue1, hue2, label: trimmed, size: 46 },
+          { kind: 'emoji', glyph: pickedEmojis[0], size: 38 },
+          { kind: 'emoji', glyph: pickedEmojis[1], size: 38 },
+          { kind: 'emoji', glyph: pickedEmojis[2], size: 38 },
+          { kind: 'emoji', glyph: pickedEmojis[3], size: 38 }
         ]
       };
     }
@@ -2516,275 +2701,611 @@
     function initAtmosphereParticles(forceRebuild = false) {
       const resized = ensureAtmosphereCanvasSize();
       if (!activeCustomConcept) {
-        atmosphereParticles = [];
-        burstParticles = [];
+        ambientParticles = [];
+        fallingProps = [];
         return;
       }
-      if (!forceRebuild && !resized && atmosphereParticles.length > 0) {
-        return;
-      }
+      if (!forceRebuild && !resized && ambientParticles.length > 0) return;
+
       const w = lastCanvasWidth || window.innerWidth;
       const h = lastCanvasHeight || window.innerHeight;
-      const glyphs = activeCustomConcept.glyphs || ['✦'];
-      atmosphereParticles = Array.from({ length: 24 }, (_, idx) => ({
+      const items = activeCustomConcept.dropItems || [{ kind: 'emoji', glyph: '✦', size: 34 }];
+
+      ambientParticles = Array.from({ length: 16 }, (_, idx) => ({
         x: Math.random() * w,
         y: Math.random() * h,
-        vy: 0.45 + Math.random() * 1.1,
-        vx: (Math.random() - 0.5) * 0.5,
-        size: 13 + Math.random() * 10,
-        glyph: glyphs[idx % glyphs.length],
-        alpha: 0.26 + Math.random() * 0.44
+        vy: 0.35 + Math.random() * 0.8,
+        vx: (Math.random() - 0.5) * 0.38,
+        item: items[idx % items.length],
+        scale: 0.45 + Math.random() * 0.22,
+        alpha: 0.16 + Math.random() * 0.2
       }));
     }
 
-    /* Tıklanabilir Tema Nesnesine Basınca Aşağıya 3-4 Özel Nesne Düşürür */
-    function triggerConceptPropDrop() {
-      if (!activeCustomConcept) return;
-      const w = lastCanvasWidth || window.innerWidth;
-      const drops = activeCustomConcept.dropGlyphs || [activeCustomConcept.propIcon || '✨'];
-      const count = 4;
-
-      for (let i = 0; i < count; i++) {
-        const spawnX = Math.max(40, Math.min(w - 40, w - 95 - i * 48 + (Math.random() - 0.5) * 36));
-        burstParticles.push({
-          x: spawnX,
-          y: 78 + i * 8,
-          vy: 2.2 + Math.random() * 1.8,
-          vx: -0.9 - Math.random() * 1.4,
-          rot: (Math.random() - 0.5) * 0.4,
-          vrot: (Math.random() - 0.5) * 0.06,
-          size: 26 + Math.random() * 8,
-          glyph: drops[i % drops.length],
-          alpha: 1
-        });
+    function drawConceptItem(ctx, item, size = 44) {
+      if (!item) return;
+      if (item.kind === 'emoji') {
+        ctx.font = `${Math.round(size)}px system-ui, sans-serif`;
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(item.glyph, 0, 0);
+        return;
       }
 
-      if (!atmosphereAnimId) {
-        startAtmosphereLoop(false);
-      }
-    }
+      const r = size * 0.46;
+      const s = item.sprite;
 
-    function startAtmosphereLoop(forceRebuild = true) {
-      if (!activeCustomConcept) {
-        if (atmosphereAnimId) {
-          cancelAnimationFrame(atmosphereAnimId);
-          atmosphereAnimId = null;
+      if (s === 'ichigo_head') {
+        ctx.fillStyle = '#f97316';
+        ctx.beginPath();
+        ctx.moveTo(-r * 1.05, -r * 0.1);
+        ctx.lineTo(-r * 1.25, -r * 0.95);
+        ctx.lineTo(-r * 0.45, -r * 0.65);
+        ctx.lineTo(-r * 0.1, -r * 1.2);
+        ctx.lineTo(r * 0.35, -r * 0.68);
+        ctx.lineTo(r * 1.15, -r * 1.0);
+        ctx.lineTo(r * 0.95, -r * 0.1);
+        ctx.closePath();
+        ctx.fill();
+
+        ctx.fillStyle = '#fde0c5';
+        ctx.beginPath();
+        ctx.arc(0, r * 0.12, r * 0.72, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.fillStyle = '#1e293b';
+        ctx.beginPath();
+        ctx.arc(-r * 0.25, r * 0.08, r * 0.1, 0, Math.PI * 2);
+        ctx.arc(r * 0.25, r * 0.08, r * 0.1, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.strokeStyle = '#7c2d12';
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.moveTo(-r * 0.22, r * 0.42);
+        ctx.lineTo(r * 0.22, r * 0.42);
+        ctx.stroke();
+        return;
+      }
+
+      if (s === 'rukia_head') {
+        ctx.fillStyle = '#0f172a';
+        ctx.beginPath();
+        ctx.arc(0, -r * 0.05, r * 0.95, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = '#fff1f2';
+        ctx.beginPath();
+        ctx.arc(0, r * 0.14, r * 0.68, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = '#6366f1';
+        ctx.beginPath();
+        ctx.arc(-r * 0.24, r * 0.1, r * 0.12, 0, Math.PI * 2);
+        ctx.arc(r * 0.24, r * 0.1, r * 0.12, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.strokeStyle = '#9f1239';
+        ctx.lineWidth = 1.8;
+        ctx.beginPath();
+        ctx.arc(0, r * 0.42, r * 0.16, 0.15 * Math.PI, 0.85 * Math.PI);
+        ctx.stroke();
+        return;
+      }
+
+      if (s === 'renji_head') {
+        ctx.fillStyle = '#dc2626';
+        ctx.beginPath();
+        ctx.arc(0, -r * 0.25, r * 0.72, Math.PI, 0);
+        ctx.fill();
+        ctx.fillStyle = '#facc15';
+        ctx.fillRect(-r * 0.74, -r * 0.24, r * 1.48, r * 0.2);
+        ctx.fillStyle = '#fde0c5';
+        ctx.beginPath();
+        ctx.arc(0, r * 0.16, r * 0.68, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.strokeStyle = '#b91c1c';
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.moveTo(-r * 0.35, -r * 0.02);
+        ctx.lineTo(-r * 0.15, r * 0.24);
+        ctx.moveTo(r * 0.35, -r * 0.02);
+        ctx.lineTo(r * 0.15, r * 0.24);
+        ctx.stroke();
+        return;
+      }
+
+      if (s === 'byakuya_head') {
+        ctx.fillStyle = '#1e293b';
+        ctx.beginPath();
+        ctx.arc(0, 0, r * 0.88, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = '#fef2f2';
+        ctx.beginPath();
+        ctx.arc(0, r * 0.14, r * 0.66, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = '#f8fafc';
+        ctx.beginPath();
+        ctx.moveTo(-r * 0.2, -r * 0.62);
+        ctx.lineTo(r * 0.2, -r * 0.62);
+        ctx.lineTo(0, -r * 0.26);
+        ctx.closePath();
+        ctx.fill();
+        ctx.fillStyle = '#475569';
+        ctx.beginPath();
+        ctx.arc(-r * 0.24, r * 0.1, r * 0.1, 0, Math.PI * 2);
+        ctx.arc(r * 0.24, r * 0.1, r * 0.1, 0, Math.PI * 2);
+        ctx.fill();
+        return;
+      }
+
+      if (s === 'aizen_head') {
+        ctx.fillStyle = '#78350f';
+        ctx.beginPath();
+        ctx.arc(0, -r * 0.08, r * 0.86, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = '#fef3c7';
+        ctx.beginPath();
+        ctx.arc(0, r * 0.14, r * 0.66, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.strokeStyle = '#38bdf8';
+        ctx.lineWidth = 1.6;
+        ctx.strokeRect(-r * 0.44, -r * 0.02, r * 0.34, r * 0.22);
+        ctx.strokeRect(r * 0.1, -r * 0.02, r * 0.34, r * 0.22);
+        return;
+      }
+
+      if (s === 'zangetsu_blade') {
+        ctx.fillStyle = '#e2e8f0';
+        ctx.beginPath();
+        ctx.moveTo(-r * 0.24, -r * 1.05);
+        ctx.lineTo(r * 0.24, -r * 1.05);
+        ctx.lineTo(r * 0.24, r * 0.45);
+        ctx.lineTo(-r * 0.24, r * 0.45);
+        ctx.closePath();
+        ctx.fill();
+        ctx.fillStyle = '#0f172a';
+        ctx.fillRect(-r * 0.12, -r * 0.9, r * 0.24, r * 1.25);
+        ctx.fillStyle = '#1e293b';
+        ctx.fillRect(-r * 0.09, r * 0.45, r * 0.18, r * 0.55);
+        return;
+      }
+
+      if (s === 'getsuga_wave') {
+        ctx.strokeStyle = '#38bdf8';
+        ctx.lineWidth = 4;
+        ctx.beginPath();
+        ctx.arc(0, 0, r * 0.72, -0.7 * Math.PI, 0.7 * Math.PI);
+        ctx.stroke();
+        ctx.strokeStyle = '#0f172a';
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.arc(-r * 0.12, 0, r * 0.52, -0.65 * Math.PI, 0.65 * Math.PI);
+        ctx.stroke();
+        return;
+      }
+
+      if (s === 'flower_rose') {
+        for (let i = 0; i < 6; i++) {
+          ctx.save();
+          ctx.rotate((i * Math.PI) / 3);
+          ctx.fillStyle = '#f43f5e';
+          ctx.beginPath();
+          ctx.ellipse(0, -r * 0.48, r * 0.34, r * 0.52, 0, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.restore();
+        }
+        ctx.fillStyle = '#fbbf24';
+        ctx.beginPath();
+        ctx.arc(0, 0, r * 0.26, 0, Math.PI * 2);
+        ctx.fill();
+        return;
+      }
+
+      if (s === 'flower_daisy') {
+        for (let i = 0; i < 8; i++) {
+          ctx.save();
+          ctx.rotate((i * Math.PI) / 4);
+          ctx.fillStyle = '#ffffff';
+          ctx.beginPath();
+          ctx.ellipse(0, -r * 0.54, r * 0.24, r * 0.44, 0, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.restore();
+        }
+        ctx.fillStyle = '#facc15';
+        ctx.beginPath();
+        ctx.arc(0, 0, r * 0.3, 0, Math.PI * 2);
+        ctx.fill();
+        return;
+      }
+
+      if (s === 'flower_tulip') {
+        ctx.fillStyle = '#22c55e';
+        ctx.fillRect(-r * 0.08, r * 0.15, r * 0.16, r * 0.75);
+        ctx.fillStyle = '#ec4899';
+        ctx.beginPath();
+        ctx.arc(0, -r * 0.15, r * 0.56, 0, Math.PI, false);
+        ctx.lineTo(-r * 0.56, -r * 0.72);
+        ctx.lineTo(-r * 0.22, -r * 0.45);
+        ctx.lineTo(0, -r * 0.78);
+        ctx.lineTo(r * 0.22, -r * 0.45);
+        ctx.lineTo(r * 0.56, -r * 0.72);
+        ctx.closePath();
+        ctx.fill();
+        return;
+      }
+
+      if (s === 'flower_sunflower') {
+        for (let i = 0; i < 10; i++) {
+          ctx.save();
+          ctx.rotate((i * Math.PI) / 5);
+          ctx.fillStyle = '#eab308';
+          ctx.beginPath();
+          ctx.ellipse(0, -r * 0.6, r * 0.22, r * 0.42, 0, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.restore();
+        }
+        ctx.fillStyle = '#451a03';
+        ctx.beginPath();
+        ctx.arc(0, 0, r * 0.4, 0, Math.PI * 2);
+        ctx.fill();
+        return;
+      }
+
+      if (s === 'flower_lotus') {
+        for (let i = -2; i <= 2; i++) {
+          ctx.save();
+          ctx.rotate(i * 0.35);
+          ctx.fillStyle = i % 2 === 0 ? '#f472b6' : '#fbcfe8';
+          ctx.beginPath();
+          ctx.ellipse(0, -r * 0.35, r * 0.28, r * 0.58, 0, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.restore();
         }
         return;
       }
-      initAtmosphereParticles(forceRebuild);
-      if (atmosphereAnimId) return;
 
-      const ctx = conceptAtmosphereCanvas.getContext('2d');
-      if (!ctx) return;
-
-      function step() {
-        if (!activeCustomConcept) {
-          atmosphereAnimId = null;
-          return;
-        }
-        const w = conceptAtmosphereCanvas.width;
-        const h = conceptAtmosphereCanvas.height;
-        ctx.clearRect(0, 0, w, h);
-
-        for (const p of atmosphereParticles) {
-          p.y += p.vy;
-          p.x += p.vx;
-          if (p.y > h + 24) {
-            p.y = -24;
-            p.x = Math.random() * w;
-          }
-          if (p.x < -24) p.x = w + 24;
-          if (p.x > w + 24) p.x = -24;
-
-          ctx.save();
-          ctx.globalAlpha = p.alpha;
-          ctx.font = `${Math.round(p.size)}px system-ui, sans-serif`;
-          ctx.fillStyle = '#f8fafc';
-          ctx.fillText(p.glyph, p.x, p.y);
-          ctx.restore();
-        }
-
-        for (let i = burstParticles.length - 1; i >= 0; i--) {
-          const b = burstParticles[i];
-          b.x += b.vx;
-          b.y += b.vy;
-          b.vy += 0.08;
-          b.rot += b.vrot;
-          if (b.y > h - 80) {
-            b.alpha -= 0.035;
-          }
-          if (b.y > h + 40 || b.alpha <= 0) {
-            burstParticles.splice(i, 1);
-            continue;
-          }
-          ctx.save();
-          ctx.globalAlpha = Math.max(0, b.alpha);
-          ctx.translate(b.x, b.y);
-          ctx.rotate(b.rot);
-          ctx.font = `${Math.round(b.size)}px system-ui, sans-serif`;
-          ctx.fillText(b.glyph, -b.size / 2, b.size / 2);
-          ctx.restore();
-        }
-
-        atmosphereAnimId = requestAnimationFrame(step);
+      if (s === 'mc_diamond') {
+        ctx.fillStyle = '#38bdf8';
+        ctx.beginPath();
+        ctx.moveTo(0, -r * 0.85);
+        ctx.lineTo(r * 0.85, 0);
+        ctx.lineTo(0, r * 0.85);
+        ctx.lineTo(-r * 0.85, 0);
+        ctx.closePath();
+        ctx.fill();
+        ctx.fillStyle = '#bae6fd';
+        ctx.beginPath();
+        ctx.moveTo(0, -r * 0.45);
+        ctx.lineTo(r * 0.45, 0);
+        ctx.lineTo(0, r * 0.45);
+        ctx.lineTo(-r * 0.45, 0);
+        ctx.closePath();
+        ctx.fill();
+        return;
       }
-      atmosphereAnimId = requestAnimationFrame(step);
+
+      if (s === 'mc_grass') {
+        ctx.fillStyle = '#78350f';
+        ctx.fillRect(-r * 0.72, -r * 0.72, r * 1.44, r * 1.44);
+        ctx.fillStyle = '#22c55e';
+        ctx.fillRect(-r * 0.72, -r * 0.72, r * 1.44, r * 0.52);
+        return;
+      }
+
+      if (s === 'mc_creeper') {
+        ctx.fillStyle = '#22c55e';
+        ctx.fillRect(-r * 0.72, -r * 0.72, r * 1.44, r * 1.44);
+        ctx.fillStyle = '#052e16';
+        ctx.fillRect(-r * 0.46, -r * 0.36, r * 0.32, r * 0.32);
+        ctx.fillRect(r * 0.14, -r * 0.36, r * 0.32, r * 0.32);
+        ctx.fillRect(-r * 0.18, -r * 0.04, r * 0.36, r * 0.28);
+        ctx.fillRect(-r * 0.36, r * 0.14, r * 0.22, r * 0.36);
+        ctx.fillRect(r * 0.14, r * 0.14, r * 0.22, r * 0.36);
+        return;
+      }
+
+      if (s === 'mc_pickaxe') {
+        ctx.strokeStyle = '#92400e';
+        ctx.lineWidth = 4;
+        ctx.beginPath();
+        ctx.moveTo(-r * 0.55, r * 0.75);
+        ctx.lineTo(r * 0.45, -r * 0.35);
+        ctx.stroke();
+        ctx.strokeStyle = '#38bdf8';
+        ctx.lineWidth = 5;
+        ctx.beginPath();
+        ctx.arc(r * 0.15, -r * 0.15, r * 0.72, -0.9 * Math.PI, 0.25 * Math.PI);
+        ctx.stroke();
+        return;
+      }
+
+      if (s === 'mc_ice') {
+        ctx.fillStyle = '#7dd3fc';
+        ctx.beginPath();
+        ctx.moveTo(-r * 0.65, -r * 0.7);
+        ctx.lineTo(r * 0.65, -r * 0.7);
+        ctx.lineTo(0, r * 0.9);
+        ctx.closePath();
+        ctx.fill();
+        return;
+      }
+
+      if (s === 'ny_snowflake') {
+        ctx.strokeStyle = '#e0f2fe';
+        ctx.lineWidth = 2.4;
+        for (let i = 0; i < 3; i++) {
+          ctx.save();
+          ctx.rotate((i * Math.PI) / 3);
+          ctx.beginPath();
+          ctx.moveTo(0, -r * 0.85);
+          ctx.lineTo(0, r * 0.85);
+          ctx.stroke();
+          ctx.restore();
+        }
+        return;
+      }
+
+      if (s === 'ny_star' || s === 'ny_tree' || s === 'ny_gift' || s === 'ny_bell' || s === 'concept_emblem') {
+        const g = ctx.createLinearGradient(-r, -r, r, r);
+        g.addColorStop(0, `hsl(${item.hue ?? 200}, 90%, 62%)`);
+        g.addColorStop(1, `hsl(${item.hue2 ?? 270}, 88%, 58%)`);
+        ctx.fillStyle = g;
+        ctx.beginPath();
+        ctx.arc(0, 0, r * 0.82, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = '#ffffff';
+        ctx.font = `bold ${Math.max(10, Math.round(r * 0.68))}px system-ui, sans-serif`;
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText((item.label || 'VYN').slice(0, 3).toUpperCase(), 0, 1);
+      }
     }
 
-    function renderConceptInteractiveDock() {
-      conceptInteractiveDock.innerHTML = '';
+    function spawnFallingConceptProp(x, y) {
       if (!activeCustomConcept) return;
+      const items = activeCustomConcept.dropItems || [];
+      if (!items.length) return;
 
-      const mainBtn = document.createElement('button');
-      mainBtn.type = 'button';
-      mainBtn.className = 'concept-prop-btn';
-      mainBtn.title = 'Tıkla ve efekti çalıştır!';
-      mainBtn.onclick = () => triggerConceptPropDrop();
-
-      const iconSpan = document.createElement('span');
-      iconSpan.className = 'concept-prop-icon';
-      iconSpan.textContent = activeCustomConcept.propIcon || '✨';
-
-      const lblSpan = document.createElement('span');
-      lblSpan.textContent = activeCustomConcept.propLabel || activeCustomConcept.rawLabel;
-
-      mainBtn.appendChild(iconSpan);
-      mainBtn.appendChild(lblSpan);
-      conceptInteractiveDock.appendChild(mainBtn);
-
-      if (Array.isArray(activeCustomConcept.subModes)) {
-        activeCustomConcept.subModes.forEach((sub) => {
-          const subBtn = document.createElement('button');
-          subBtn.type = 'button';
-          subBtn.className = 'concept-sub-pill';
-          subBtn.textContent = sub.label;
-          subBtn.onclick = () => {
-            const subCfg = buildConceptConfig(sub.preset);
-            subCfg.rawLabel = `${activeCustomConcept.rawLabel} • ${sub.label}`;
-            subCfg.propLabel = sub.label;
-            applyCustomConcept(subCfg, true, true);
-            triggerConceptPropDrop();
-          };
-          conceptInteractiveDock.appendChild(subBtn);
-        });
+      let chosenIdx = Math.floor(Math.random() * items.length);
+      if (items.length > 1 && chosenIdx === lastDropIndex) {
+        chosenIdx = (chosenIdx + 1 + Math.floor(Math.random() * (items.length - 1))) % items.length;
       }
+      lastDropIndex = chosenIdx;
+      const item = items[chosenIdx];
+
+      fallingProps.push({
+        x,
+        y,
+        vx: (Math.random() - 0.5) * 2.2,
+        vy: -2.2 - Math.random() * 1.4,
+        rot: (Math.random() - 0.5) * 0.35,
+        vRot: (Math.random() - 0.5) * 0.08,
+        item,
+        size: (item.size || 42) * (0.86 + Math.random() * 0.24),
+        alpha: 1,
+        life: 0
+      });
     }
 
-    function applyCustomConcept(conceptCfg, persist = true, rebuildParticles = true) {
-      if (!conceptCfg || !conceptCfg.rawLabel) {
-        activeCustomConcept = null;
-        burstParticles = [];
-        document.body.setAttribute('data-custom-concept', 'none');
-        document.body.style.removeProperty('--concept-glow-1');
-        document.body.style.removeProperty('--concept-glow-2');
-        document.body.style.removeProperty('--concept-bg');
-        document.body.style.removeProperty('--concept-bubble-bg');
-        document.body.style.removeProperty('--concept-bubble-border');
-        document.body.style.removeProperty('--concept-user-grad');
-        document.body.style.removeProperty('--concept-text');
-        conceptInteractiveDock.innerHTML = '';
-        if (atmosphereAnimId) {
-          cancelAnimationFrame(atmosphereAnimId);
-          atmosphereAnimId = null;
-        }
-        const actx = conceptAtmosphereCanvas.getContext('2d');
-        if (actx) actx.clearRect(0, 0, conceptAtmosphereCanvas.width, conceptAtmosphereCanvas.height);
-      } else {
-        activeCustomConcept = conceptCfg;
-        document.body.setAttribute('data-custom-concept', conceptCfg.modeKey || 'custom');
-        document.body.style.setProperty('--concept-glow-1', conceptCfg.glow1);
-        document.body.style.setProperty('--concept-glow-2', conceptCfg.glow2);
-        document.body.style.setProperty('--concept-bg', conceptCfg.bg);
-        document.body.style.setProperty('--concept-bubble-bg', conceptCfg.bubbleBg);
-        document.body.style.setProperty('--concept-bubble-border', conceptCfg.bubbleBorder);
-        if (conceptCfg.userGrad) {
-          document.body.style.setProperty('--concept-user-grad', conceptCfg.userGrad);
-        } else {
-          document.body.style.removeProperty('--concept-user-grad');
-        }
-        document.body.style.setProperty('--concept-text', conceptCfg.textColor);
-        renderConceptInteractiveDock();
-        startAtmosphereLoop(rebuildParticles);
+    function handleAtmosphereClick(e) {
+      if (!activeCustomConcept) return;
+      if (e.target.closest('button, input, textarea, select, a, .msg, .starter-card, .pin-modal-card, .world-modal-shell, .admin-panel-card')) {
+        return;
       }
-      refreshAdminStatusUI();
-      if (persist) saveState();
+      spawnFallingConceptProp(e.clientX, e.clientY);
     }
 
-    function refreshAdminStatusUI() {
+    conceptAtmosphereCanvas.addEventListener('click', handleAtmosphereClick);
+    document.addEventListener('click', (e) => {
+      if (!activeCustomConcept) return;
+      if (e.target.closest('button, input, textarea, select, a, .msg, .starter-card, .pin-modal-card, .world-modal-shell, .admin-panel-card')) {
+        return;
+      }
+      if (e.target === conceptAtmosphereCanvas) return;
+      spawnFallingConceptProp(e.clientX, e.clientY);
+    });
+
+    function renderAtmosphereFrame() {
+      if (!activeCustomConcept) {
+        atmosphereAnimId = null;
+        return;
+      }
+      ensureAtmosphereCanvasSize();
+      const ctx = conceptAtmosphereCanvas.getContext('2d');
+      const w = lastCanvasWidth || window.innerWidth;
+      const h = lastCanvasHeight || window.innerHeight;
+      ctx.clearRect(0, 0, w, h);
+
+      for (const p of ambientParticles) {
+        p.x += p.vx;
+        p.y += p.vy;
+        if (p.y > h + 28) {
+          p.y = -28;
+          p.x = Math.random() * w;
+        }
+        if (p.x < -28) p.x = w + 28;
+        if (p.x > w + 28) p.x = -28;
+
+        ctx.save();
+        ctx.globalAlpha = p.alpha;
+        ctx.translate(p.x, p.y);
+        ctx.scale(p.scale, p.scale);
+        drawConceptItem(ctx, p.item, p.item.size || 38);
+        ctx.restore();
+      }
+
+      for (let i = fallingProps.length - 1; i >= 0; i--) {
+        const fp = fallingProps[i];
+        fp.life += 1;
+        fp.vy += 0.24;
+        fp.vx *= 0.992;
+        fp.x += fp.vx;
+        fp.y += fp.vy;
+        fp.rot += fp.vRot;
+
+        if (fp.y > h - 24) {
+          fp.y = h - 24;
+          fp.vy = -Math.abs(fp.vy) * 0.42;
+          fp.vx *= 0.78;
+          if (Math.abs(fp.vy) < 1.1) {
+            fp.alpha -= 0.04;
+          }
+        }
+        if (fp.life > 170) {
+          fp.alpha -= 0.035;
+        }
+
+        if (fp.alpha <= 0.02 || fp.y > h + 90) {
+          fallingProps.splice(i, 1);
+          continue;
+        }
+
+        ctx.save();
+        ctx.globalAlpha = Math.max(0, Math.min(1, fp.alpha));
+        ctx.translate(fp.x, fp.y);
+        ctx.rotate(fp.rot);
+        drawConceptItem(ctx, fp.item, fp.size);
+        ctx.restore();
+      }
+
+      atmosphereAnimId = requestAnimationFrame(renderAtmosphereFrame);
+    }
+
+    function startAtmosphereLoop() {
+      initAtmosphereParticles(true);
+      if (atmosphereAnimId) cancelAnimationFrame(atmosphereAnimId);
       if (activeCustomConcept) {
-        adminActiveStatus.textContent = `Aktif Özel Tema: ${activeCustomConcept.rawLabel}`;
+        atmosphereAnimId = requestAnimationFrame(renderAtmosphereFrame);
       } else {
-        adminActiveStatus.textContent = 'Aktif Özel Tema: Yok (Standart)';
+        const ctx = conceptAtmosphereCanvas.getContext('2d');
+        if (ctx) ctx.clearRect(0, 0, conceptAtmosphereCanvas.width, conceptAtmosphereCanvas.height);
+      }
+    }
+
+    function applyCustomConceptVisuals(rawText, announceInChat = false) {
+      const trimmed = (rawText || '').trim();
+      if (!trimmed) {
+        clearCustomConcept();
+        return;
+      }
+      const cfg = buildConceptConfig(trimmed);
+      activeCustomConcept = cfg;
+
+      if (!savedCustomConcepts.some((c) => normalizeTypos(c) === normalizeTypos(trimmed))) {
+        savedCustomConcepts.unshift(trimmed);
+        savedCustomConcepts = savedCustomConcepts.slice(0, 12);
+      }
+
+      document.body.setAttribute('data-custom-concept', cfg.modeKey);
+      document.body.style.setProperty('--concept-glow-1', cfg.glow1);
+      document.body.style.setProperty('--concept-glow-2', cfg.glow2);
+      document.body.style.setProperty('--concept-bg', cfg.bg);
+      document.body.style.setProperty('--concept-bubble-bg', cfg.bubbleBg);
+      document.body.style.setProperty('--concept-bubble-border', cfg.bubbleBorder);
+      document.body.style.setProperty('--concept-user-grad', cfg.userGrad);
+      document.body.style.setProperty('--concept-text', cfg.textColor);
+
+      updateAdminPanelUI();
+      startAtmosphereLoop();
+      saveAllState();
+
+      if (announceInChat && !isGeneratingReply) {
+        const slot = slots[activeSlotIndex];
+        const msgText = t().conceptAppliedMsg(trimmed);
+        const aiMsg = { role: 'ai', text: msgText };
+        slot.messages.push(aiMsg);
+        slot.updatedAt = Date.now();
+        if (!slot.customTitle) {
+          slot.title = trimmed;
+        }
+        renderCurrentSlot();
+        renderSlotList();
+        saveAllState();
+      }
+    }
+
+    function clearCustomConcept() {
+      activeCustomConcept = null;
+      document.body.setAttribute('data-custom-concept', 'none');
+      document.body.style.removeProperty('--concept-glow-1');
+      document.body.style.removeProperty('--concept-glow-2');
+      document.body.style.removeProperty('--concept-bg');
+      document.body.style.removeProperty('--concept-bubble-bg');
+      document.body.style.removeProperty('--concept-bubble-border');
+      document.body.style.removeProperty('--concept-user-grad');
+      document.body.style.removeProperty('--concept-text');
+      startAtmosphereLoop();
+      updateAdminPanelUI();
+      saveAllState();
+    }
+
+    function updateAdminPanelUI() {
+      const strings = t();
+      adminModalTitle.textContent = strings.adminTitle;
+      adminCloseBtn.textContent = strings.adminClose;
+      adminApplyBtn.textContent = strings.adminApply;
+      adminDeleteBtn.textContent = strings.adminDelete;
+      adminResetBtn.textContent = strings.adminReset;
+      adminConceptInput.placeholder = strings.adminInputPh;
+      adminSubText.innerHTML = strings.adminSub;
+
+      if (activeCustomConcept) {
+        adminActiveStatus.textContent = `${strings.adminActivePrefix}: ${activeCustomConcept.rawLabel}`;
+      } else {
+        adminActiveStatus.textContent = strings.adminNoActive;
       }
 
       if (savedCustomConcepts.length > 0) {
-        adminSavedListText.textContent = `Kayıtlı Özel Temalar: ${savedCustomConcepts.map(c => c.rawLabel).join(', ')}`;
+        adminSavedListText.textContent = `${strings.adminSavedPrefix}: ${savedCustomConcepts.join(', ')}`;
       } else {
-        adminSavedListText.textContent = 'Kayıtlı Özel Tema: Yok';
+        adminSavedListText.textContent = strings.adminNoSaved;
       }
     }
 
     function startAdminMatrixRain() {
-      stopAdminMatrixRain();
+      if (adminMatrixAnimId) cancelAnimationFrame(adminMatrixAnimId);
       const ctx = adminMatrixCanvas.getContext('2d');
-      if (!ctx) return;
+      const cols = Math.max(24, Math.floor(window.innerWidth / 24));
+      const drops = new Array(cols).fill(1).map(() => Math.random() * 20);
+      const glyphs = '01VYNADMINBLCHFLWR';
 
-      function resizeCanvas() {
-        adminMatrixCanvas.width = adminModalOverlay.clientWidth || window.innerWidth;
-        adminMatrixCanvas.height = adminModalOverlay.clientHeight || window.innerHeight;
-      }
-      resizeCanvas();
-
-      const fontSize = 15;
-      const columns = Math.max(12, Math.floor(adminMatrixCanvas.width / fontSize));
-      const drops = Array.from({ length: columns }, () => Math.random() * 40);
-      const snippets = [
-        '01', '10', 'VYN', 'ROOT', 'SYS', 'NET', 'HEX', '0xFF', 'SSH', 'NODE', 'TLS', 'AI'
-      ];
-
-      function drawFrame() {
-        if (!adminModalOverlay.classList.contains('open')) return;
+      function step() {
+        if (!adminModalOverlay.classList.contains('open')) {
+          adminMatrixAnimId = null;
+          return;
+        }
+        adminMatrixCanvas.width = window.innerWidth;
+        adminMatrixCanvas.height = window.innerHeight;
         ctx.fillStyle = 'rgba(2, 132, 199, 0.14)';
         ctx.fillRect(0, 0, adminMatrixCanvas.width, adminMatrixCanvas.height);
 
-        ctx.font = `700 ${fontSize}px ui-monospace, SFMono-Regular, Menlo, monospace`;
+        ctx.fillStyle = '#e0f2fe';
+        ctx.font = 'bold 14px ui-monospace, monospace';
         for (let i = 0; i < drops.length; i++) {
-          const text = snippets[(i + Math.floor(drops[i])) % snippets.length];
-          const x = i * fontSize;
-          const y = drops[i] * fontSize;
-
-          ctx.fillStyle = i % 3 === 0 ? '#1e3a8a' : '#0c4a6e';
-          ctx.fillText(text, x, y);
-
-          if (y > adminMatrixCanvas.height && Math.random() > 0.975) {
+          const ch = glyphs[Math.floor(Math.random() * glyphs.length)];
+          ctx.fillText(ch, i * 24, drops[i] * 20);
+          if (drops[i] * 20 > adminMatrixCanvas.height && Math.random() > 0.975) {
             drops[i] = 0;
           }
-          drops[i] += 0.55;
+          drops[i] += 0.65;
         }
-        adminMatrixAnimId = requestAnimationFrame(drawFrame);
+        adminMatrixAnimId = requestAnimationFrame(step);
       }
-
-      adminMatrixAnimId = requestAnimationFrame(drawFrame);
-    }
-
-    function stopAdminMatrixRain() {
-      if (adminMatrixAnimId) {
-        cancelAnimationFrame(adminMatrixAnimId);
-        adminMatrixAnimId = null;
-      }
+      adminMatrixAnimId = requestAnimationFrame(step);
     }
 
     function openAdminModal() {
+      updateAdminPanelUI();
+      adminConceptInput.value = activeCustomConcept ? activeCustomConcept.rawLabel : '';
       adminModalOverlay.classList.add('open');
-      refreshAdminStatusUI();
       startAdminMatrixRain();
       setTimeout(() => adminConceptInput.focus(), 40);
     }
 
     function closeAdminModal() {
-      stopAdminMatrixRain();
       adminModalOverlay.classList.remove('open');
+      if (adminMatrixAnimId) {
+        cancelAnimationFrame(adminMatrixAnimId);
+        adminMatrixAnimId = null;
+      }
     }
 
     function handleAdminInputKey(e) {
@@ -2797,849 +3318,106 @@
       }
     }
 
-    function quickAdminConcept(label) {
-      adminConceptInput.value = label;
-      applyAdminConcept();
+    function applyAdminConcept() {
+      const val = (adminConceptInput.value || '').trim();
+      if (!val) {
+        clearCustomConcept();
+        closeAdminModal();
+        return;
+      }
+      applyCustomConceptVisuals(val, true);
+      closeAdminModal();
     }
 
-    function applyAdminConcept() {
-      const val = adminConceptInput.value.trim();
-      if (!val) return;
-      const cfg = buildConceptConfig(val);
-      savedCustomConcepts = [
-        cfg,
-        ...savedCustomConcepts.filter(item => normalizeTypos(item.rawLabel) !== normalizeTypos(cfg.rawLabel))
-      ].slice(0, 8);
-      applyCustomConcept(cfg, true, true);
+    function quickAdminConcept(name) {
+      adminConceptInput.value = name;
+      applyCustomConceptVisuals(name, true);
+      closeAdminModal();
     }
 
     function deleteActiveConcept() {
-      if (!activeCustomConcept) return;
-      const targetNorm = normalizeTypos(activeCustomConcept.rawLabel);
-      savedCustomConcepts = savedCustomConcepts.filter(item => normalizeTypos(item.rawLabel) !== targetNorm);
-      applyCustomConcept(savedCustomConcepts[0] || null, true, true);
+      if (activeCustomConcept) {
+        const targetNorm = normalizeTypos(activeCustomConcept.rawLabel);
+        savedCustomConcepts = savedCustomConcepts.filter((c) => normalizeTypos(c) !== targetNorm);
+      }
+      adminConceptInput.value = '';
+      clearCustomConcept();
     }
 
     function resetAdminPanel() {
       adminConceptInput.value = '';
       savedCustomConcepts = [];
-      applyCustomConcept(null, true, true);
+      clearCustomConcept();
     }
 
-    function syncViewportHeight() {
-      const vv = window.visualViewport;
-      const heightPx = vv ? Math.round(vv.height) : window.innerHeight;
-      document.documentElement.style.setProperty('--app-height', `${heightPx}px`);
-      document.body.style.top = '0px';
-      document.body.style.height = `${heightPx}px`;
-      document.body.style.maxHeight = `${heightPx}px`;
-
-      const curW = window.innerWidth;
-      const curH = window.innerHeight;
-      if (curW !== lastViewportWidth || curH !== lastViewportHeight) {
-        lastViewportWidth = curW;
-        lastViewportHeight = curH;
-        if (activeCustomConcept) {
-          ensureAtmosphereCanvasSize();
-        }
-      }
-
-      const keyboardLikelyOpen =
-        document.activeElement === inp &&
-        window.innerHeight - heightPx > 120;
-      document.body.classList.toggle('keyboard-open', Boolean(keyboardLikelyOpen));
-      window.scrollTo(0, 0);
-      chat.scrollTop = chat.scrollHeight;
-    }
-
-    if (window.visualViewport) {
-      window.visualViewport.addEventListener('resize', syncViewportHeight);
-      window.visualViewport.addEventListener('scroll', syncViewportHeight);
-    }
-    window.addEventListener('resize', syncViewportHeight);
-    window.addEventListener('scroll', () => {
-      if (window.scrollX !== 0 || window.scrollY !== 0) {
-        window.scrollTo(0, 0);
-      }
-    });
-    inp.addEventListener('focus', () => setTimeout(syncViewportHeight, 50));
-    inp.addEventListener('blur', () => setTimeout(syncViewportHeight, 100));
-
-    const RESPONSE_STYLE_RULE =
-      "CORE INTELLIGENCE & COMPLETENESS MANDATE: You are VYN AI, a highly intelligent, knowledgeable, and perceptive assistant. Understand all topics deeply (science, coding, games, anime, history, math, daily life) and tolerate all spelling mistakes, typos, missing characters, or slang seamlessly without mentioning them. Give clear, accurate, complete answers and NEVER stop or cut off mid-sentence or mid-explanation unless the user explicitly clicks Stop. Stay focused on the user's intent.";
-
-    const langUI = {
-      tr: {
-        subtitle: "Sohbet, İşlem & Bilgi Asistanı",
-        themes: "Temalar:",
-        pcMode: "PC Mod",
-        mobileMode: "Mobil Mod",
-        downloadChat: "İndir",
-        worldBtn: "Harita",
-        worldTitle: "VYN Dünya Keşfi",
-        worldPlaceholder: "Merak ettiğiniz yeri yazın...",
-        worldSearchBtn: "Ara",
-        worldSat: "Uydu",
-        worldStreet: "Harita",
-        worldHint: "Fare veya parmakla dünyayı döndürün, yakınlaştırın ya da tıklayın",
-        worldGmaps: "Google Maps'te Aç",
-        worldSearching: "Konum aranıyor ve özellikleri hazırlanıyor...",
-        worldNotFound: "Bu isimde bir yer bulunamadı, lütfen şehir veya ülke adını biraz daha net yazın.",
-        newChat: "Yeni Sohbet",
-        savedChats: "Kayıtlı Sohbetler",
-        emptySlot: "Boş Yuva",
-        emptySlotSub: "Yeni konuşma için hazır",
-        lockedSlotSub: "Kilitli konuşma • Şifre gerekli",
-        msgCountSuffix: "mesaj",
-        lockSetTitle: "Şifre belirle ve kilitle",
-        unlockTitle: "Kilidi aç",
-        modalSetTitle: "Konuşmayı Kilitle",
-        modalSetDesc: "Bu konuşma için en fazla 6 haneli şifre belirleyin.",
-        modalEnterTitle: "Şifre Doğrulama",
-        modalEnterDesc: "Kilitli konuşma için şifrenizi girin (en fazla 6 hane).",
-        modalCancel: "İptal",
-        modalConfirm: "Onayla",
-        warningTitle: "Uyarı",
-        confirmTitle: "Onay Gerekiyor",
-        okBtn: "Tamam",
-        deleteBtn: "Sil",
-        pinLimitExceeded: "Hane sınırı aşıldı! Şifre en fazla 6 haneli olabilir.",
-        pinEmptyWarning: "Şifre boş bırakılamaz.",
-        wrongPinWarning: "Şifre hatalı!",
-        deleteConfirm: "Konuşmanız siliniyor, emin misiniz?",
-        renameTitle: "Yuva adını değiştir",
-        renamePlaceholder: "Yeni yuva adı...",
-        deleteTitle: "Bu sohbeti sil",
-        sidebarFoot: "Tarayıcı hafızasında otomatik saklanır",
-        sendTitle: "Gönder",
-        stopTitle: "Durdur",
-        stoppedMsg: "Yanıt durduruldu.",
-        timeoutMsg: "Yanıt süresi uzadı, tekrar deneyebilirsin.",
-        langName: "Turkish",
-        langLockRule: "MANDATORY LANGUAGE LOCK: Understand the user's message even if it contains heavy typos, slang, or foreign words, and write 100% of your reply strictly in natural, fluent Turkish (Türkçe). Never cut off a sentence early.",
-        thinkLabels: { fast: "Hızlı", logical: "Mantıklı", planned: "Planlı" },
-        thinkInstructions: {
-          fast: "Hızlı, net ve doğrudan sonuca ulaşan ama cümleyi asla yarıda kesmeyen tam bir yanıt ver.",
-          logical: "Akıllı, mantıklı, gerekçeli ve hiçbir noktayı yarıda bırakmayan eksiksiz bir açıklama yap.",
-          planned: "Adım adım uygulanabilir, düzenli ve sonuna kadar tamamlanmış eksiksiz bir plan sun."
-        },
-        welcome: "Selam! Ben VYN AI. Sohbet edebilir, işlem yaptırabilir veya merak ettiğin konuları sorabilirsin.",
-        placeholder: "VYN AI'a bir şey sor...",
-        thinking: "Düşünüyorum...",
-        error: "Cevap alınamadı.",
-        netErr: "Bağlantı hatası oldu, tekrar deneyebilirsin.",
-        copy: "Kopyala",
-        copied: "Kopyalandı!",
-        regenerate: "Yeniden Oluştur",
-        cards: [
-          {
-            title: "Serbest Sohbet",
-            desc: "Günün nasıl geçiyor? Bana bir fikir anlat.",
-            prompt: "Selam VYN AI! Bugün aklımdaki bir fikri seninle paylaşmak ve üzerine konuşmak istiyorum."
-          },
-          {
-            title: "Hızlı Bilgi",
-            desc: "Karmaşık bir konuyu sade şekilde açıkla.",
-            prompt: "Bana yapay zekanın nasıl çalıştığını kısa, net ve sade örneklerle açıklar mısın?"
-          },
-          {
-            title: "Strateji & Plan",
-            desc: "Hedefin için net bir strateji ve yol haritası çıkar.",
-            prompt: "Bir hedefe ulaşmak için adım adım uygulanabilir bir strateji ve yol haritası oluştur."
-          }
-        ]
-      },
-      en: {
-        subtitle: "Chat, Actions & Knowledge Assistant",
-        themes: "Themes:",
-        pcMode: "PC Mode",
-        mobileMode: "Mobile Mode",
-        downloadChat: "Save",
-        worldBtn: "Map",
-        worldTitle: "VYN World Explorer",
-        worldPlaceholder: "Type a place you're curious about...",
-        worldSearchBtn: "Search",
-        worldSat: "Satellite",
-        worldStreet: "Map",
-        worldHint: "Drag or pinch to explore the world, or click any location",
-        worldGmaps: "Open in Google Maps",
-        worldSearching: "Locating place and gathering details...",
-        worldNotFound: "Could not find that place, please try a clearer city or country name.",
-        newChat: "New Chat",
-        savedChats: "Saved Chats",
-        emptySlot: "Empty Slot",
-        emptySlotSub: "Ready for a new chat",
-        lockedSlotSub: "Locked chat • Password required",
-        msgCountSuffix: "msgs",
-        lockSetTitle: "Set password and lock",
-        unlockTitle: "Unlock chat",
-        modalSetTitle: "Lock Conversation",
-        modalSetDesc: "Set a password up to 6 characters for this conversation.",
-        modalEnterTitle: "Password Verification",
-        modalEnterDesc: "Enter the password for this locked chat (max 6 characters).",
-        modalCancel: "Cancel",
-        modalConfirm: "Confirm",
-        warningTitle: "Warning",
-        confirmTitle: "Confirmation Required",
-        okBtn: "OK",
-        deleteBtn: "Delete",
-        pinLimitExceeded: "Character limit exceeded! Password can be at most 6 characters.",
-        pinEmptyWarning: "Password cannot be empty.",
-        wrongPinWarning: "Incorrect password!",
-        deleteConfirm: "Your chat is being deleted, are you sure?",
-        renameTitle: "Rename slot",
-        renamePlaceholder: "New slot title...",
-        deleteTitle: "Delete this chat",
-        sidebarFoot: "Saved automatically in browser storage",
-        sendTitle: "Send",
-        stopTitle: "Stop",
-        stoppedMsg: "Response stopped.",
-        timeoutMsg: "The response took too long, please try again.",
-        langName: "English",
-        langLockRule: "MANDATORY LANGUAGE LOCK: Understand the user's message even if written with typos or in another language, and write 100% of your reply strictly in English without ever cutting off mid-sentence.",
-        thinkLabels: { fast: "Fast", logical: "Logical", planned: "Planned" },
-        thinkInstructions: {
-          fast: "Give a fast, clear, direct, and complete answer without cutting off.",
-          logical: "Explain logically with clear reasoning and complete every thought cleanly.",
-          planned: "Provide a complete, well-structured step-by-step action plan."
-        },
-        welcome: "Hi! I'm VYN AI. You can chat with me, get things done, or ask about anything you're curious about.",
-        placeholder: "Ask VYN AI anything...",
-        thinking: "Thinking...",
-        error: "Could not get a response.",
-        netErr: "Network error occurred, please try again.",
-        copy: "Copy",
-        copied: "Copied!",
-        regenerate: "Regenerate",
-        cards: [
-          {
-            title: "Open Chat",
-            desc: "How's your day going? Share an idea.",
-            prompt: "Hey VYN AI! I want to share an idea with you and brainstorm together."
-          },
-          {
-            title: "Quick Explain",
-            desc: "Break down a topic simply and clearly.",
-            prompt: "Can you explain how artificial intelligence works in simple terms with clear examples?"
-          },
-          {
-            title: "Strategy & Plan",
-            desc: "Build a clear strategy and roadmap for a goal.",
-            prompt: "Create a step-by-step practical strategy and roadmap to achieve a goal."
-          }
-        ]
-      },
-      fr: {
-        subtitle: "Assistant de Chat, d'Actions & d'Informations",
-        themes: "Thèmes :",
-        pcMode: "Mode PC",
-        mobileMode: "Mode Mobile",
-        downloadChat: "Enregistrer",
-        worldBtn: "Carte",
-        worldTitle: "VYN Exploration du Monde",
-        worldPlaceholder: "Écrivez un lieu qui vous intrigue...",
-        worldSearchBtn: "Rechercher",
-        worldSat: "Satellite",
-        worldStreet: "Carte",
-        worldHint: "Faites glisser ou zoomez pour explorer le monde",
-        worldGmaps: "Ouvrir dans Google Maps",
-        worldSearching: "Recherche du lieu et des informations...",
-        worldNotFound: "Lieu introuvable, essayez un nom de ville ou de pays plus précis.",
-        newChat: "Nouveau Chat",
-        savedChats: "Chats Enregistrés",
-        emptySlot: "Emplacement Vide",
-        emptySlotSub: "Prêt pour un nouveau chat",
-        lockedSlotSub: "Chat verrouillé • Mot de passe requis",
-        msgCountSuffix: "msgs",
-        lockSetTitle: "Définir un mot de passe et verrouiller",
-        unlockTitle: "Déverrouiller le chat",
-        modalSetTitle: "Verrouiller la Conversation",
-        modalSetDesc: "Définissez un mot de passe de 6 caractères maximum.",
-        modalEnterTitle: "Vérification du Mot de Passe",
-        modalEnterDesc: "Entrez le mot de passe de ce chat verrouillé (6 caractères max).",
-        modalCancel: "Annuler",
-        modalConfirm: "Valider",
-        warningTitle: "Avertissement",
-        confirmTitle: "Confirmation Requise",
-        okBtn: "OK",
-        deleteBtn: "Supprimer",
-        pinLimitExceeded: "Limite de caractères dépassée ! Maximum 6 caractères.",
-        pinEmptyWarning: "Le mot de passe ne peut pas être vide.",
-        wrongPinWarning: "Mot de passe incorrect !",
-        deleteConfirm: "Votre conversation va être supprimée, êtes-vous sûr ?",
-        renameTitle: "Renommer l'emplacement",
-        renamePlaceholder: "Nouveau titre...",
-        deleteTitle: "Supprimer ce chat",
-        sidebarFoot: "Sauvegardé automatiquement dans le navigateur",
-        sendTitle: "Envoyer",
-        stopTitle: "Arrêter",
-        stoppedMsg: "Réponse arrêtée.",
-        timeoutMsg: "La réponse a pris trop de temps, veuillez réessayer.",
-        langName: "French",
-        langLockRule: "MANDATORY LANGUAGE LOCK: Understand the user's message even with typos, and write 100% of your reply strictly in French without cutting off.",
-        thinkLabels: { fast: "Rapide", logical: "Logique", planned: "Planifié" },
-        thinkInstructions: {
-          fast: "Donne une réponse rapide, claire, directe et complète.",
-          logical: "Explique de manière logique, claire et complète.",
-          planned: "Propose un plan d'action complet étape par étape."
-        },
-        welcome: "Salut ! Je suis VYN AI. Tu peux discuter avec moi, effectuer des tâches ou me poser toutes tes questions.",
-        placeholder: "Demande n'importe quoi à VYN AI...",
-        thinking: "Réflexion en cours...",
-        error: "Impossible d'obtenir une réponse.",
-        netErr: "Erreur de connexion, veuillez réessayer.",
-        copy: "Copier",
-        copied: "Copié !",
-        regenerate: "Régénérer",
-        cards: [
-          {
-            title: "Discussion Libre",
-            desc: "Comment ça va ? Partage une idée.",
-            prompt: "Salut VYN AI ! J'aimerais partager une idée avec toi et en discuter."
-          },
-          {
-            title: "Explication Rapide",
-            desc: "Explique un sujet simplement et clairement.",
-            prompt: "Peux-tu m'expliquer simplement comment fonctionne l'intelligence artificielle avec des exemples ?"
-          },
-          {
-            title: "Stratégie & Plan",
-            desc: "Établis une stratégie claire et une feuille de route.",
-            prompt: "Élabore une stratégie concrète étape par étape et une feuille de route pour atteindre un objectif."
-          }
-        ]
-      },
-      es: {
-        subtitle: "Asistente de Chat, Acciones e Información",
-        themes: "Temas:",
-        pcMode: "Modo PC",
-        mobileMode: "Modo Móvil",
-        downloadChat: "Guardar",
-        worldBtn: "Mapa",
-        worldTitle: "VYN Explorador Mundial",
-        worldPlaceholder: "Escribe el lugar que te interesa...",
-        worldSearchBtn: "Buscar",
-        worldSat: "Satélite",
-        worldStreet: "Mapa",
-        worldHint: "Arrastra o haz zoom para explorar el mundo",
-        worldGmaps: "Abrir en Google Maps",
-        worldSearching: "Buscando ubicación y características...",
-        worldNotFound: "No se encontró ese lugar, intenta con un nombre más claro.",
-        newChat: "Nuevo Chat",
-        savedChats: "Chats Guardados",
-        emptySlot: "Espacio Vacío",
-        emptySlotSub: "Listo para un nuevo chat",
-        lockedSlotSub: "Chat bloqueado • Contraseña requerida",
-        msgCountSuffix: "msgs",
-        lockSetTitle: "Establecer contraseña y bloquear",
-        unlockTitle: "Desbloquear chat",
-        modalSetTitle: "Bloquear Conversación",
-        modalSetDesc: "Establece una contraseña de máximo 6 caracteres.",
-        modalEnterTitle: "Verificar Contraseña",
-        modalEnterDesc: "Ingresa la contraseña de este chat bloqueado (máx. 6 caracteres).",
-        modalCancel: "Cancelar",
-        modalConfirm: "Confirmar",
-        warningTitle: "Aviso",
-        confirmTitle: "Confirmación Requerida",
-        okBtn: "Aceptar",
-        deleteBtn: "Eliminar",
-        pinLimitExceeded: "¡Límite de caracteres excedido! Máximo 6 caracteres.",
-        pinEmptyWarning: "La contraseña no puede estar vacía.",
-        wrongPinWarning: "¡Contraseña incorrecta!",
-        deleteConfirm: "Tu conversación se va a eliminar, ¿estás seguro?",
-        renameTitle: "Renombrar espacio",
-        renamePlaceholder: "Nuevo nombre...",
-        deleteTitle: "Eliminar este chat",
-        sidebarFoot: "Guardado automáticamente en el navegador",
-        sendTitle: "Enviar",
-        stopTitle: "Detener",
-        stoppedMsg: "Respuesta detenida.",
-        timeoutMsg: "La respuesta tardó demasiado, inténtalo de nuevo.",
-        langName: "Spanish",
-        langLockRule: "MANDATORY LANGUAGE LOCK: Understand the user's message even with typos, and write 100% of your reply strictly in Spanish without cutting off.",
-        thinkLabels: { fast: "Rápido", logical: "Lógico", planned: "Planificado" },
-        thinkInstructions: {
-          fast: "Da una respuesta rápida, clara, directa y completa.",
-          logical: "Explica de forma lógica, razonada y completa.",
-          planned: "Presenta un plan paso a paso claro y completo."
-        },
-        welcome: "¡Hola! Soy VYN AI. Puedes chatear conmigo, realizar acciones o preguntarme lo que quieras.",
-        placeholder: "Pregúntale lo que sea a VYN AI...",
-        thinking: "Pensando...",
-        error: "No se pudo obtener respuesta.",
-        netErr: "Ocurrió un error de conexión, inténtalo de nuevo.",
-        copy: "Copiar",
-        copied: "¡Copiado!",
-        regenerate: "Regenerar",
-        cards: [
-          {
-            title: "Charla Libre",
-            desc: "¿Cómo va tu día? Comparte una idea.",
-            prompt: "¡Hola VYN AI! Quiero compartir una idea contigo y darle vueltas juntos."
-          },
-          {
-            title: "Explicación Rápida",
-            desc: "Explica un tema de forma simple y clara.",
-            prompt: "¿Puedes explicarme de forma sencilla cómo funciona la inteligencia artificial con ejemplos?"
-          },
-          {
-            title: "Estrategia y Plan",
-            desc: "Crea una estrategia clara y una hoja de ruta.",
-            prompt: "Crea una estrategia práctica paso a paso y una hoja de ruta para lograr un objetivo."
-          }
-        ]
-      },
-      all: {
-        subtitle: "Chat, Actions & Knowledge Assistant",
-        themes: "Themes:",
-        pcMode: "PC Mode",
-        mobileMode: "Mobile Mode",
-        downloadChat: "Save",
-        worldBtn: "Map",
-        worldTitle: "VYN World Explorer",
-        worldPlaceholder: "Type a place you're curious about...",
-        worldSearchBtn: "Search",
-        worldSat: "Satellite",
-        worldStreet: "Map",
-        worldHint: "Drag or pinch to explore the world, or click any location",
-        worldGmaps: "Open in Google Maps",
-        worldSearching: "Locating place and gathering details...",
-        worldNotFound: "Could not find that place, please try a clearer city or country name.",
-        newChat: "New Chat",
-        savedChats: "Saved Chats",
-        emptySlot: "Empty Slot",
-        emptySlotSub: "Ready for a new chat",
-        lockedSlotSub: "Locked chat • Password required",
-        msgCountSuffix: "msgs",
-        lockSetTitle: "Set password and lock",
-        unlockTitle: "Unlock chat",
-        modalSetTitle: "Lock Conversation",
-        modalSetDesc: "Set a password up to 6 characters for this conversation.",
-        modalEnterTitle: "Password Verification",
-        modalEnterDesc: "Enter the password for this locked chat (max 6 characters).",
-        modalCancel: "Cancel",
-        modalConfirm: "Confirm",
-        warningTitle: "Warning",
-        confirmTitle: "Confirmation Required",
-        okBtn: "OK",
-        deleteBtn: "Delete",
-        pinLimitExceeded: "Character limit exceeded! Password can be at most 6 characters.",
-        pinEmptyWarning: "Password cannot be empty.",
-        wrongPinWarning: "Incorrect password!",
-        deleteConfirm: "Your chat is being deleted, are you sure?",
-        renameTitle: "Rename slot",
-        renamePlaceholder: "New slot title...",
-        deleteTitle: "Delete this chat",
-        sidebarFoot: "Saved automatically in browser storage",
-        sendTitle: "Send",
-        stopTitle: "Stop",
-        stoppedMsg: "Response stopped.",
-        timeoutMsg: "The response took too long, please try again.",
-        langName: "Auto-Detect (User Language)",
-        langLockRule: "AUTO-DETECT LANGUAGE MODE: Understand the user's message even with typos and reply 100% in that same language without cutting off mid-sentence.",
-        thinkLabels: { fast: "Fast", logical: "Logical", planned: "Planned" },
-        thinkInstructions: {
-          fast: "Give a fast, clear, direct, and complete answer in the user's language.",
-          logical: "Explain logically and completely in the user's language.",
-          planned: "Provide a complete step-by-step plan in the user's language."
-        },
-        welcome: "Hi! I'm VYN AI. Speak or write in any language you want and I will reply in your exact language.",
-        placeholder: "Ask VYN AI in any language...",
-        thinking: "Thinking...",
-        error: "Could not get a response.",
-        netErr: "Network error occurred, please try again.",
-        copy: "Copy",
-        copied: "Copied!",
-        regenerate: "Regenerate",
-        cards: [
-          {
-            title: "Open Chat",
-            desc: "How's your day going? Share an idea.",
-            prompt: "Hey VYN AI! I want to share an idea with you and brainstorm together."
-          },
-          {
-            title: "Quick Explain",
-            desc: "Break down a topic simply and clearly.",
-            prompt: "Can you explain how artificial intelligence works in simple terms with clear examples?"
-          },
-          {
-            title: "Strategy & Plan",
-            desc: "Build a clear strategy and roadmap for a goal.",
-            prompt: "Create a step-by-step practical strategy and roadmap to achieve a goal."
-          }
-        ]
-      }
-    };
-
-    /* Dünya Haritası ve Keşif Fonksiyonları */
-    function initWorldMapIfNeeded() {
-      if (worldMapInstance || typeof L === 'undefined') return;
-
-      worldMapInstance = L.map('worldLeafletMap', {
-        center: [24, 15],
-        zoom: 2,
-        minZoom: 2,
-        maxZoom: 18,
-        worldCopyJump: true
-      });
-
-      worldSatLayer = L.tileLayer(
-        'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',
-        { attribution: 'Esri World Imagery' }
-      );
-
-      worldLabelLayer = L.tileLayer(
-        'https://services.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}',
-        { attribution: 'Labels' }
-      );
-
-      worldStreetLayer = L.tileLayer(
-        'https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',
-        { attribution: 'OpenStreetMap' }
-      );
-
-      worldSatLayer.addTo(worldMapInstance);
-      worldLabelLayer.addTo(worldMapInstance);
-
-      worldMapInstance.on('click', async (e) => {
-        const { lat, lng } = e.latlng;
-        await inspectWorldCoordinates(lat, lng, null);
-      });
-    }
-
-    function setWorldMapLayer(mode) {
-      activeWorldLayer = mode === 'street' ? 'street' : 'satellite';
-      layerSatBtn.classList.toggle('active', activeWorldLayer === 'satellite');
-      layerStreetBtn.classList.toggle('active', activeWorldLayer === 'street');
-
-      if (!worldMapInstance) return;
-      if (activeWorldLayer === 'satellite') {
-        if (worldMapInstance.hasLayer(worldStreetLayer)) worldMapInstance.removeLayer(worldStreetLayer);
-        if (!worldMapInstance.hasLayer(worldSatLayer)) worldSatLayer.addTo(worldMapInstance);
-        if (!worldMapInstance.hasLayer(worldLabelLayer)) worldLabelLayer.addTo(worldMapInstance);
-      } else {
-        if (worldMapInstance.hasLayer(worldSatLayer)) worldMapInstance.removeLayer(worldSatLayer);
-        if (worldMapInstance.hasLayer(worldLabelLayer)) worldMapInstance.removeLayer(worldLabelLayer);
-        if (!worldMapInstance.hasLayer(worldStreetLayer)) worldStreetLayer.addTo(worldMapInstance);
-      }
-    }
-
-    function openWorldModal() {
-      worldModalOverlay.classList.add('open');
-      initWorldMapIfNeeded();
-      setTimeout(() => {
-        if (worldMapInstance) {
-          worldMapInstance.invalidateSize();
-        }
-        worldSearchInput.focus();
-      }, 60);
-    }
-
-    function closeWorldModal() {
-      worldModalOverlay.classList.remove('open');
-    }
-
-    worldModalOverlay.addEventListener('click', (e) => {
-      if (e.target === worldModalOverlay) {
-        closeWorldModal();
-      }
-    });
-
-    function handleWorldSearchKey(e) {
-      if (e.key === 'Enter') {
-        e.preventDefault();
-        searchWorldPlace();
-      } else if (e.key === 'Escape') {
-        e.preventDefault();
-        closeWorldModal();
-      }
-    }
-
-    function quickWorldSearch(placeName) {
-      worldSearchInput.value = placeName;
-      searchWorldPlace();
-    }
-
-    async function fetchPlacePhotoFromWiki(placeQuery) {
-      try {
-        const cleanTitle = placeQuery.split(',')[0].trim();
-        const langCode = currentLang === 'all' ? 'tr' : currentLang;
-        const url = `https://${langCode}.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(cleanTitle)}`;
-        const res = await fetch(url);
-        if (!res.ok) return null;
-        const data = await res.json();
-        return data?.thumbnail?.source || data?.originalimage?.source || null;
-      } catch {
-        return null;
-      }
-    }
-
-    async function askAiAboutPlace(placeName, lat, lng) {
-      const ui = langUI[currentLang] || langUI.tr;
-      const langRule = ui.langLockRule || '';
-      const prompt = [
-        langRule,
-        `Provide a vivid, concise, and informative summary about "${placeName}" (coordinates: ${lat.toFixed(4)}, ${lng.toFixed(4)}).`,
-        `Include: 1) Where it is & what makes it famous, 2) Key geographical/cultural features, 3) Must-see landmarks or atmosphere. Keep it clean, well-structured, and complete.`
-      ].join('\n\n');
-
-      try {
-        const res = await fetch('/api/chat', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            message: prompt,
-            rawMessage: placeName,
-            history: [],
-            lang: currentLang,
-            forceLang: currentLang === 'all' ? 'auto' : currentLang,
-            targetLanguage: ui.langName,
-            thinkingMode: 'logical'
-          })
-        });
-        const data = await res.json();
-        if (res.ok && data.reply) {
-          worldPlaceDesc.textContent = data.reply;
-        }
-      } catch {}
-    }
-
-    async function inspectWorldCoordinates(lat, lng, explicitLabel) {
-      const ui = langUI[currentLang] || langUI.tr;
-      let resolvedName = explicitLabel || `${lat.toFixed(4)}, ${lng.toFixed(4)}`;
-
-      worldPlaceTitle.textContent = resolvedName;
-      worldPlaceCoords.textContent = `${lat.toFixed(4)}°, ${lng.toFixed(4)}°`;
-      worldPlaceDesc.textContent = ui.worldSearching;
-      worldPhotoCard.classList.remove('visible');
-
-      const gmapsDirect = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(lat + ',' + lng)}`;
-      worldGmapsLink.href = gmapsDirect;
-      worldGoogleEmbed.src = `https://maps.google.com/maps?q=${lat},${lng}&t=k&z=13&output=embed`;
-
-      if (worldMapInstance) {
-        worldMapInstance.flyTo([lat, lng], explicitLabel ? 11 : Math.max(worldMapInstance.getZoom(), 6), {
-          duration: 1.1
-        });
-        if (worldMarker) {
-          worldMarker.setLatLng([lat, lng]);
-        } else {
-          worldMarker = L.marker([lat, lng]).addTo(worldMapInstance);
-        }
-      }
-
-      if (!explicitLabel) {
-        try {
-          const revRes = await fetch(
-            `https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat=${lat}&lon=${lng}&accept-language=${currentLang === 'all' ? 'tr' : currentLang}`
-          );
-          if (revRes.ok) {
-            const revData = await revRes.json();
-            if (revData && revData.display_name) {
-              resolvedName = revData.display_name.split(',').slice(0, 3).join(', ');
-              worldPlaceTitle.textContent = resolvedName;
-            }
-          }
-        } catch {}
-      }
-
-      if (worldMarker) {
-        worldMarker.bindPopup(`<b>${resolvedName}</b>`).openPopup();
-      }
-
-      const photoUrl = await fetchPlacePhotoFromWiki(resolvedName);
-      if (photoUrl) {
-        worldPlacePhoto.src = photoUrl;
-        worldPhotoCard.classList.add('visible');
-      }
-
-      await askAiAboutPlace(resolvedName, lat, lng);
-    }
-
-    async function searchWorldPlace() {
-      const q = worldSearchInput.value.trim();
-      if (!q) return;
-      const ui = langUI[currentLang] || langUI.tr;
-
-      worldPlaceTitle.textContent = q;
-      worldPlaceDesc.textContent = ui.worldSearching;
-      worldPhotoCard.classList.remove('visible');
-
-      try {
-        const langParam = currentLang === 'all' ? 'tr' : currentLang;
-        const geoRes = await fetch(
-          `https://nominatim.openstreetmap.org/search?format=jsonv2&limit=1&q=${encodeURIComponent(q)}&accept-language=${langParam}`
-        );
-        const results = await geoRes.json();
-
-        if (Array.isArray(results) && results.length > 0) {
-          const top = results[0];
-          const lat = parseFloat(top.lat);
-          const lng = parseFloat(top.lon);
-          const cleanName = (top.display_name || q).split(',').slice(0, 3).join(', ');
-          await inspectWorldCoordinates(lat, lng, cleanName);
-          return;
-        }
-      } catch {}
-
-      worldGoogleEmbed.src = `https://maps.google.com/maps?q=${encodeURIComponent(q)}&t=k&z=11&output=embed`;
-      worldGmapsLink.href = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(q)}`;
-      worldPlaceDesc.textContent = ui.worldNotFound;
-    }
-
-    function showThemedAlert(message, titleOverride = null) {
-      const ui = langUI[currentLang] || langUI.tr;
+    function openDialogModal({ title, desc, confirmText, showCancel = true, danger = true }) {
+      const strings = t();
       return new Promise((resolve) => {
-        pendingDialogAction = { type: 'alert', resolve };
-        dialogModalTitle.textContent = titleOverride || ui.warningTitle;
-        dialogModalDesc.textContent = message;
-        dialogBadgeIcon.className = 'pin-badge-icon danger';
-        dialogBadgeIcon.innerHTML = `
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
-            <path d="M12 9v4m0 4h.01M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-          </svg>
-        `;
-        dialogCancelBtn.style.display = 'none';
-        dialogConfirmBtn.textContent = ui.okBtn;
-        dialogConfirmBtn.className = 'pin-btn-confirm';
+        pendingDialogAction = resolve;
+        dialogModalTitle.textContent = title || strings.dialogWarnTitle;
+        dialogModalDesc.textContent = desc || '';
+        dialogConfirmBtn.textContent = confirmText || strings.ok;
+        dialogCancelBtn.textContent = strings.cancel;
+        dialogCancelBtn.style.display = showCancel ? 'inline-flex' : 'none';
+        dialogConfirmBtn.className = danger ? 'pin-btn-confirm danger' : 'pin-btn-confirm';
+        dialogBadgeIcon.className = danger ? 'pin-badge-icon danger' : 'pin-badge-icon';
         dialogModalOverlay.classList.add('open');
-        setTimeout(() => dialogConfirmBtn.focus(), 20);
-      });
-    }
-
-    function showThemedConfirm(message, titleOverride = null, confirmLabelOverride = null) {
-      const ui = langUI[currentLang] || langUI.tr;
-      return new Promise((resolve) => {
-        pendingDialogAction = { type: 'confirm', resolve };
-        dialogModalTitle.textContent = titleOverride || ui.confirmTitle;
-        dialogModalDesc.textContent = message;
-        dialogBadgeIcon.className = 'pin-badge-icon danger';
-        dialogBadgeIcon.innerHTML = `
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
-            <path d="M4 7h16M9 7V4.5A1.5 1.5 0 0 1 10.5 3h3A1.5 1.5 0 0 1 15 4.5V7m-8 0 1 12.5A1.5 1.5 0 0 0 9.5 21h5a1.5 1.5 0 0 0 1.5-1.5L17 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-          </svg>
-        `;
-        dialogCancelBtn.style.display = 'inline-flex';
-        dialogCancelBtn.textContent = ui.modalCancel;
-        dialogConfirmBtn.textContent = confirmLabelOverride || ui.deleteBtn;
-        dialogConfirmBtn.className = 'pin-btn-confirm danger';
-        dialogModalOverlay.classList.add('open');
-        setTimeout(() => dialogConfirmBtn.focus(), 20);
+        setTimeout(() => dialogConfirmBtn.focus(), 30);
       });
     }
 
     function resolveDialogModal(result) {
-      if (!pendingDialogAction) return;
-      const { type, resolve } = pendingDialogAction;
-      pendingDialogAction = null;
+      if (!dialogModalOverlay.classList.contains('open')) return;
       dialogModalOverlay.classList.remove('open');
-      resolve(type === 'alert' ? true : Boolean(result));
+      const cb = pendingDialogAction;
+      pendingDialogAction = null;
+      if (cb) cb(Boolean(result));
     }
 
-    dialogModalOverlay.addEventListener('click', (e) => {
-      if (e.target === dialogModalOverlay) {
-        resolveDialogModal(false);
-      }
-    });
-
-    document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && adminModalOverlay.classList.contains('open')) {
-        e.preventDefault();
-        closeAdminModal();
-        return;
-      }
-      if (e.key === 'Escape' && worldModalOverlay.classList.contains('open')) {
-        e.preventDefault();
-        closeWorldModal();
-        return;
-      }
-      if (!pendingDialogAction) return;
-      if (e.key === 'Escape') {
-        e.preventDefault();
-        resolveDialogModal(false);
-      } else if (e.key === 'Enter' && pendingDialogAction.type === 'alert') {
-        e.preventDefault();
-        resolveDialogModal(true);
-      }
-    });
-
-    function openPinModal({ isSettingPin, slot, onSuccess }) {
-      const ui = langUI[currentLang] || langUI.tr;
-      pendingPinAction = { isSettingPin, slot, onSuccess };
-
-      pinModalTitle.textContent = isSettingPin ? ui.modalSetTitle : ui.modalEnterTitle;
-      pinModalDesc.textContent = isSettingPin ? ui.modalSetDesc : ui.modalEnterDesc;
-      pinCancelBtn.textContent = ui.modalCancel;
-      pinConfirmBtn.textContent = ui.modalConfirm;
-
+    function openPinModal({ mode, slotIndex, onSuccess }) {
+      const strings = t();
+      pendingPinAction = { mode, slotIndex, onSuccess };
       pinModalInput.value = '';
       pinModalInput.classList.remove('error');
-      pinModalError.textContent = '';
       pinLenHint.textContent = `0 / ${MAX_PIN_LENGTH}`;
+      pinModalError.textContent = '';
+      pinCancelBtn.textContent = strings.cancel;
+      pinConfirmBtn.textContent = strings.confirm;
+
+      if (mode === 'set') {
+        pinModalTitle.textContent = strings.pinSetTitle;
+        pinModalDesc.textContent = strings.pinSetDesc;
+      } else if (mode === 'remove') {
+        pinModalTitle.textContent = strings.pinRemoveTitle;
+        pinModalDesc.textContent = strings.pinRemoveDesc;
+      } else {
+        pinModalTitle.textContent = strings.pinUnlockTitle;
+        pinModalDesc.textContent = strings.pinUnlockDesc;
+      }
 
       pinModalOverlay.classList.add('open');
-      setTimeout(() => {
-        pinModalInput.focus();
-      }, 20);
+      setTimeout(() => pinModalInput.focus(), 35);
     }
 
     function closePinModal() {
-      pendingPinAction = null;
       pinModalOverlay.classList.remove('open');
+      pendingPinAction = null;
       pinModalInput.value = '';
-      pinModalInput.classList.remove('error');
       pinModalError.textContent = '';
     }
 
     function handlePinInputChange() {
-      const ui = langUI[currentLang] || langUI.tr;
-      const val = pinModalInput.value;
-      pinLenHint.textContent = `${val.length} / ${MAX_PIN_LENGTH}`;
-
+      const strings = t();
+      let val = pinModalInput.value || '';
       if (val.length > MAX_PIN_LENGTH) {
-        pinModalInput.classList.add('error');
-        pinModalError.textContent = ui.pinLimitExceeded;
+        val = val.slice(0, MAX_PIN_LENGTH);
+        pinModalInput.value = val;
+        pinModalError.textContent = strings.pinErrMax;
       } else {
-        pinModalInput.classList.remove('error');
         pinModalError.textContent = '';
       }
-    }
-
-    async function submitPinModal() {
-      if (!pendingPinAction) return;
-      const ui = langUI[currentLang] || langUI.tr;
-      const { isSettingPin, slot, onSuccess } = pendingPinAction;
-      const trimmed = pinModalInput.value.trim();
-
-      if (!trimmed) {
-        pinModalInput.classList.add('error');
-        pinModalError.textContent = ui.pinEmptyWarning;
-        pinModalInput.focus();
-        await showThemedAlert(ui.pinEmptyWarning);
-        return;
-      }
-
-      if (trimmed.length > MAX_PIN_LENGTH) {
-        pinModalInput.classList.add('error');
-        pinModalError.textContent = ui.pinLimitExceeded;
-        pinModalInput.focus();
-        await showThemedAlert(ui.pinLimitExceeded);
-        return;
-      }
-
-      if (!isSettingPin && trimmed !== (slot.pin || '')) {
-        pinModalInput.classList.add('error');
-        pinModalError.textContent = ui.wrongPinWarning;
-        pinModalInput.focus();
-        await showThemedAlert(ui.wrongPinWarning);
-        return;
-      }
-
-      const callback = onSuccess;
-      closePinModal();
-      if (typeof callback === 'function') {
-        callback(trimmed);
-      }
+      pinModalInput.classList.remove('error');
+      pinLenHint.textContent = `${val.length} / ${MAX_PIN_LENGTH}`;
     }
 
     function handlePinInputKey(e) {
@@ -3652,304 +3430,486 @@
       }
     }
 
-    pinModalOverlay.addEventListener('click', (e) => {
-      if (e.target === pinModalOverlay) {
-        closePinModal();
+    function submitPinModal() {
+      if (!pendingPinAction) return;
+      const strings = t();
+      const entered = (pinModalInput.value || '').trim();
+      const { mode, slotIndex, onSuccess } = pendingPinAction;
+      const slot = slots[slotIndex];
+
+      if (!entered) {
+        pinModalInput.classList.add('error');
+        pinModalError.textContent = strings.pinErrEmpty;
+        pinModalInput.focus();
+        return;
       }
-    });
-
-    function toggleSlotLock(idx, event) {
-      if (event) event.stopPropagation();
-      const slot = slots[idx];
-      if (!slot) return;
-
-      if (!slot.locked) {
-        openPinModal({
-          isSettingPin: true,
-          slot,
-          onSuccess: (pin) => {
-            slot.pin = pin;
-            slot.locked = true;
-            slot.updatedAt = Date.now();
-            if (editingSlotIndex === idx) editingSlotIndex = null;
-            saveState();
-            renderSlotList();
-            if (idx === activeSlotIndex) {
-              renderActiveSlotMessages();
-            }
-          }
-        });
-      } else {
-        openPinModal({
-          isSettingPin: false,
-          slot,
-          onSuccess: () => {
-            slot.locked = false;
-            slot.pin = '';
-            slot.updatedAt = Date.now();
-            saveState();
-            renderSlotList();
-            if (idx === activeSlotIndex) {
-              renderActiveSlotMessages();
-            }
-          }
-        });
-      }
-    }
-
-    function buildCreatorIdentityRule(userText) {
-      const normalized = normalizeTypos(userText);
-      const asksCreator =
-        /\b(kim\s+(yapti|kodladi|gelistirdi|uretti|tasarladi|kurdu|olusturdu))\b/i.test(normalized) ||
-        /\b(yapimcin|gelistiricin|sahibin|yaraticin|kimin\s+urunu)\b/i.test(normalized) ||
-        /\b(who\s+(made|created|built|coded|developed)\s+you|who\s+is\s+your\s+(creator|developer|maker))\b/i.test(normalized);
-
-      const statesNameUmut =
-        /\b(adim|ismim)\s+(umut(\s+ozgur)?)\b/i.test(normalized) ||
-        /\bben\s+(umut(\s+ozgur)?)\b/i.test(normalized) ||
-        /\b(my\s+name\s+is|i\s+am|i'm)\s+(umut(\s+ozgur)?)\b/i.test(normalized);
-
-      const rules = [
-        "CREATOR IDENTITY RULE: Whenever the user asks who made, created, coded, or developed VYN AI, state clearly that VYN AI was made/coded by Umut Özgür."
-      ];
-
-      if (statesNameUmut && !asksCreator) {
-        rules.push(
-          "NAME DISAMBIGUATION RULE: The user just mentioned their name is Umut or Umut Özgür. Many people share this name. Do NOT assume or claim that this user is the person who coded or created VYN AI, and do NOT say things like 'you are my developer/creator'. Greet and reply normally."
-        );
-      }
-
-      return rules.join('\n');
-    }
-
-    function buildCrossSlotContext() {
-      const otherSlotsSummary = [];
-
-      slots.forEach((slot, idx) => {
-        if (idx === activeSlotIndex) return;
-        const hasTitle = Boolean(slot.title && slot.title.trim());
-        if (!hasTitle && slot.messages.length === 0) return;
-
-        const slotTitle = slot.locked
-          ? '******'
-          : (hasTitle ? slot.title.trim() : formatSlotTitle(slot.messages[0]?.text || ''));
-
-        const recentSnippets = slot.locked
-          ? ''
-          : slot.messages
-              .slice(-4)
-              .map(m => {
-                const speaker = m.role === 'user' ? 'User' : 'VYN AI';
-                const clean = (m.text || '').replace(/\s+/g, ' ').trim();
-                const shortText = clean.length > 120 ? clean.slice(0, 120) + '...' : clean;
-                return `${speaker}: ${shortText}`;
-              })
-              .join(' | ');
-
-        otherSlotsSummary.push(
-          `- Slot ${idx + 1} ("${slotTitle}")${recentSnippets ? `: ${recentSnippets}` : ''}`
-        );
-      });
-
-      if (otherSlotsSummary.length === 0) {
-        return `ACTIVE SLOT MEMORY: You are currently in Slot ${activeSlotIndex + 1}. Remember every message in this active conversation and stay consistent with it.`;
-      }
-
-      return [
-        `CROSS-SLOT & ACTIVE MEMORY: You are currently in Slot ${activeSlotIndex + 1}. Keep full continuity with all messages in the current active slot, and also be aware of what was discussed in other slots so you understand the user's full context.`,
-        `When the user asks open-ended/continuation questions (like "napalım", "what next", or refers to past topics), you may naturally reference relevant topics from other slots if helpful, while keeping your answer focused, complete, and not randomly derailing the current thread.`,
-        `Other slots overview:\n${otherSlotsSummary.join('\n')}`
-      ].join('\n');
-    }
-
-    function saveState() {
-      try {
-        const payload = {
-          slots,
-          activeSlotIndex,
-          currentLang,
-          currentDevice,
-          currentTheme,
-          currentThinkingMode,
-          activeCustomConcept,
-          savedCustomConcepts
-        };
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
-      } catch (e) {
-        console.warn('Kayıt yapılamadı:', e);
-      }
-    }
-
-    function loadState() {
-      try {
-        let raw = localStorage.getItem(STORAGE_KEY);
-        if (!raw) {
-          for (const key of LEGACY_STORAGE_KEYS) {
-            const candidate = localStorage.getItem(key);
-            if (candidate) {
-              raw = candidate;
-              break;
-            }
-          }
-        }
-        if (!raw) return;
-        const parsed = JSON.parse(raw);
-        if (Array.isArray(parsed.slots)) {
-          slots = Array.from({ length: MAX_SLOTS }, (_, i) => {
-            const s = parsed.slots[i];
-            if (!s) {
-              return { id: i, title: '', customTitle: false, pin: '', locked: false, messages: [], updatedAt: null };
-            }
-            const pin = typeof s.pin === 'string' ? s.pin.slice(0, MAX_PIN_LENGTH) : '';
-            const locked = Boolean(s.locked && pin);
-            return {
-              id: i,
-              title: typeof s.title === 'string' ? s.title : '',
-              customTitle: Boolean(s.customTitle),
-              pin,
-              locked,
-              messages: Array.isArray(s.messages) ? s.messages : [],
-              updatedAt: s.updatedAt || null
-            };
-          });
-        }
-        if (typeof parsed.activeSlotIndex === 'number' && parsed.activeSlotIndex >= 0 && parsed.activeSlotIndex < MAX_SLOTS) {
-          activeSlotIndex = parsed.activeSlotIndex;
-        }
-        if (parsed.currentLang && langUI[parsed.currentLang]) currentLang = parsed.currentLang;
-        if (parsed.currentDevice === 'mobile' || parsed.currentDevice === 'pc') currentDevice = parsed.currentDevice;
-        if (parsed.currentTheme) currentTheme = parsed.currentTheme;
-        if (parsed.currentThinkingMode) currentThinkingMode = parsed.currentThinkingMode;
-        if (Array.isArray(parsed.savedCustomConcepts)) savedCustomConcepts = parsed.savedCustomConcepts;
-        if (parsed.activeCustomConcept && parsed.activeCustomConcept.rawLabel) {
-          activeCustomConcept = buildConceptConfig(parsed.activeCustomConcept.rawLabel);
-        }
-      } catch (e) {
-        console.warn('Kayıt yüklenemedi:', e);
-      }
-    }
-
-    function toggleSidebar(forceState) {
-      if (typeof forceState === 'boolean') {
-        document.body.classList.toggle('sidebar-collapsed', !forceState);
-      } else {
-        document.body.classList.toggle('sidebar-collapsed');
-      }
-    }
-
-    function formatSlotTitle(text) {
-      const clean = (text || '').replace(/\s+/g, ' ').trim();
-      if (!clean) return '';
-      return clean.length > 26 ? clean.slice(0, 26) + '...' : clean;
-    }
-
-    function openRenameInputForSlot(idx) {
-      editingSlotIndex = idx;
-      renderSlotList();
-      const input = slotList.querySelector(`input[data-rename-idx="${idx}"]`);
-      if (input) {
-        input.focus();
-        input.select();
-      }
-    }
-
-    function startRenameSlot(idx, event) {
-      if (event) event.stopPropagation();
-      const slot = slots[idx];
-      if (!slot) return;
-
-      if (slot.locked) {
-        openPinModal({
-          isSettingPin: false,
-          slot,
-          onSuccess: () => openRenameInputForSlot(idx)
-        });
+      if (entered.length > MAX_PIN_LENGTH) {
+        pinModalInput.classList.add('error');
+        pinModalError.textContent = strings.pinErrMax;
+        pinModalInput.focus();
         return;
       }
 
-      openRenameInputForSlot(idx);
+      if (mode === 'set') {
+        slot.pin = entered;
+        slot.locked = true;
+        closePinModal();
+        renderSlotList();
+        saveAllState();
+        if (onSuccess) onSuccess();
+        return;
+      }
+
+      if (entered !== slot.pin) {
+        pinModalInput.classList.add('error');
+        pinModalError.textContent = strings.pinErrWrong;
+        pinModalInput.focus();
+        return;
+      }
+
+      if (mode === 'remove') {
+        slot.pin = '';
+        slot.locked = false;
+        closePinModal();
+        renderSlotList();
+        saveAllState();
+        if (onSuccess) onSuccess();
+      } else if (mode === 'unlock') {
+        slot.locked = false;
+        closePinModal();
+        renderSlotList();
+        saveAllState();
+        if (onSuccess) onSuccess();
+      }
     }
 
-    function commitRenameSlot(idx, newTitleRaw) {
-      if (editingSlotIndex !== idx) return;
-      editingSlotIndex = null;
-      const clean = (newTitleRaw || '').replace(/\s+/g, ' ').trim();
-      const slot = slots[idx];
-      if (slot) {
-        if (clean) {
-          slot.title = clean.length > 32 ? clean.slice(0, 32) : clean;
-          slot.customTitle = true;
-          slot.updatedAt = Date.now();
+    function updateGoogleEmbed(lat, lon, queryText, zoom = 6) {
+      const mode = activeWorldLayer === 'satellite' ? 'k' : 'm';
+      const qParam = queryText ? encodeURIComponent(queryText) : `${lat.toFixed(5)},${lon.toFixed(5)}`;
+      worldGoogleEmbed.src = `https://maps.google.com/maps?q=${qParam}&t=${mode}&z=${zoom}&output=embed`;
+      worldGmapsLink.href = `https://www.google.com/maps/search/?api=1&query=${qParam}`;
+    }
+
+    function initWorldLeafletMap() {
+      if (worldMapInstance || typeof L === 'undefined') return;
+      worldMapInstance = L.map('worldLeafletMap', {
+        center: [20, 0],
+        zoom: 2,
+        minZoom: 2,
+        maxZoom: 18,
+        worldCopyJump: true
+      });
+
+      worldSatLayer = L.tileLayer(
+        'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',
+        { attribution: 'Esri World Imagery', maxZoom: 18 }
+      );
+      worldLabelLayer = L.tileLayer(
+        'https://services.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}',
+        { attribution: 'Esri Boundaries & Places', maxZoom: 18 }
+      );
+      worldStreetLayer = L.tileLayer(
+        'https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',
+        { attribution: '© OpenStreetMap', maxZoom: 19 }
+      );
+
+      worldSatLayer.addTo(worldMapInstance);
+      worldLabelLayer.addTo(worldMapInstance);
+
+      worldMapInstance.on('click', async (e) => {
+        const { lat, lng } = e.latlng;
+        placeWorldMarker(lat, lng, null, false);
+        updateGoogleEmbed(lat, lng, null, 7);
+        await reverseGeocodeAndDescribe(lat, lng);
+      });
+    }
+
+    function setWorldMapLayer(layerType) {
+      activeWorldLayer = layerType;
+      layerSatBtn.classList.toggle('active', layerType === 'satellite');
+      layerStreetBtn.classList.toggle('active', layerType === 'street');
+
+      if (worldMapInstance && worldSatLayer && worldStreetLayer && worldLabelLayer) {
+        if (layerType === 'satellite') {
+          if (worldMapInstance.hasLayer(worldStreetLayer)) worldMapInstance.removeLayer(worldStreetLayer);
+          if (!worldMapInstance.hasLayer(worldSatLayer)) worldSatLayer.addTo(worldMapInstance);
+          if (!worldMapInstance.hasLayer(worldLabelLayer)) worldLabelLayer.addTo(worldMapInstance);
         } else {
-          slot.customTitle = false;
-          slot.title = slot.messages.length > 0 ? formatSlotTitle(slot.messages[0]?.text) : '';
+          if (worldMapInstance.hasLayer(worldSatLayer)) worldMapInstance.removeLayer(worldSatLayer);
+          if (worldMapInstance.hasLayer(worldLabelLayer)) worldMapInstance.removeLayer(worldLabelLayer);
+          if (!worldMapInstance.hasLayer(worldStreetLayer)) worldStreetLayer.addTo(worldMapInstance);
         }
-        saveState();
       }
+
+      const coordsText = worldPlaceCoords.textContent || '20.0000°, 0.0000°';
+      const parts = coordsText.replace(/°/g, '').split(',').map((n) => parseFloat(n.trim()));
+      const lat = Number.isFinite(parts[0]) ? parts[0] : 20;
+      const lon = Number.isFinite(parts[1]) ? parts[1] : 0;
+      const title = worldPlaceTitle.textContent || '';
+      const isDefault = title === I18N.tr.worldDefaultTitle || title === I18N.en.worldDefaultTitle || title === I18N.fr.worldDefaultTitle || title === I18N.es.worldDefaultTitle;
+      updateGoogleEmbed(lat, lon, isDefault ? null : title, isDefault ? 2 : 8);
+    }
+
+    function placeWorldMarker(lat, lon, label, flyTo = true) {
+      worldPlaceCoords.textContent = `${lat.toFixed(4)}°, ${lon.toFixed(4)}°`;
+      if (!worldMapInstance || typeof L === 'undefined') return;
+      if (!worldMarker) {
+        worldMarker = L.circleMarker([lat, lon], {
+          radius: 8,
+          color: '#38bdf8',
+          weight: 3,
+          fillColor: '#a855f7',
+          fillOpacity: 0.85
+        }).addTo(worldMapInstance);
+      } else {
+        worldMarker.setLatLng([lat, lon]);
+      }
+      if (label) {
+        worldMarker.bindPopup(label).openPopup();
+      }
+      if (flyTo) {
+        worldMapInstance.flyTo([lat, lon], 8, { duration: 1.1 });
+      }
+    }
+
+    async function fetchPlaceSummary(placeName, lat, lon) {
+      const langCode = currentLang === 'all' ? 'en' : currentLang;
+      let photoUrl = '';
+      let summaryText = '';
+
+      try {
+        const searchTitle = encodeURIComponent(placeName);
+        const wikiSearchUrl = `https://${langCode}.wikipedia.org/w/api.php?action=query&list=search&srsearch=${searchTitle}&format=json&origin=*`;
+        const sRes = await fetch(wikiSearchUrl);
+        if (sRes.ok) {
+          const sData = await sRes.json();
+          const topHit = sData?.query?.search?.[0]?.title;
+          if (topHit) {
+            const sumUrl = `https://${langCode}.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(topHit)}`;
+            const pRes = await fetch(sumUrl);
+            if (pRes.ok) {
+              const pData = await pRes.json();
+              if (pData.extract) summaryText = pData.extract;
+              if (pData.thumbnail?.source) photoUrl = pData.thumbnail.source;
+            }
+          }
+        }
+      } catch {}
+
+      if (!summaryText && langCode !== 'en') {
+        try {
+          const sumUrlEn = `https://en.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(placeName)}`;
+          const pResEn = await fetch(sumUrlEn);
+          if (pResEn.ok) {
+            const pDataEn = await pResEn.json();
+            if (pDataEn.extract) summaryText = pDataEn.extract;
+            if (!photoUrl && pDataEn.thumbnail?.source) photoUrl = pDataEn.thumbnail.source;
+          }
+        } catch {}
+      }
+
+      if (photoUrl) {
+        worldPlacePhoto.src = photoUrl;
+        worldPhotoCard.classList.add('visible');
+      } else {
+        worldPlacePhoto.src = '';
+        worldPhotoCard.classList.remove('visible');
+      }
+
+      if (summaryText) {
+        worldPlaceDesc.textContent = summaryText;
+      } else {
+        worldPlaceDesc.textContent = `${placeName} (${lat.toFixed(4)}°, ${lon.toFixed(4)}°)`;
+      }
+    }
+
+    async function reverseGeocodeAndDescribe(lat, lon) {
+      const strings = t();
+      worldPlaceTitle.textContent = strings.worldSearching;
+      worldPlaceDesc.textContent = strings.worldSearching;
+      try {
+        const url = `https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat=${encodeURIComponent(lat)}&lon=${encodeURIComponent(lon)}&zoom=10&addressdetails=1`;
+        const res = await fetch(url, { headers: { Accept: 'application/json' } });
+        if (res.ok) {
+          const data = await res.json();
+          const name = data.name || data.address?.city || data.address?.town || data.address?.state || data.address?.country || `${lat.toFixed(3)}°, ${lon.toFixed(3)}°`;
+          const fullLabel = data.display_name || name;
+          worldPlaceTitle.textContent = name;
+          if (worldMarker) worldMarker.bindPopup(fullLabel).openPopup();
+          await fetchPlaceSummary(name, lat, lon);
+          return;
+        }
+      } catch {}
+      worldPlaceTitle.textContent = `${lat.toFixed(4)}°, ${lon.toFixed(4)}°`;
+      worldPlaceDesc.textContent = `${lat.toFixed(4)}°, ${lon.toFixed(4)}°`;
+    }
+
+    async function searchWorldPlace(customQuery) {
+      const strings = t();
+      const query = (typeof customQuery === 'string' ? customQuery : worldSearchInput.value).trim();
+      if (!query) {
+        worldSearchInput.focus();
+        return;
+      }
+      worldSearchInput.value = query;
+      worldPlaceTitle.textContent = query;
+      worldPlaceDesc.textContent = strings.worldSearching;
+
+      try {
+        const url = `https://nominatim.openstreetmap.org/search?format=jsonv2&q=${encodeURIComponent(query)}&limit=1`;
+        const res = await fetch(url, { headers: { Accept: 'application/json' } });
+        if (res.ok) {
+          const list = await res.json();
+          if (Array.isArray(list) && list.length > 0) {
+            const item = list[0];
+            const lat = parseFloat(item.lat);
+            const lon = parseFloat(item.lon);
+            const shortName = item.name || item.display_name.split(',')[0] || query;
+            worldPlaceTitle.textContent = item.display_name || shortName;
+            placeWorldMarker(lat, lon, item.display_name || shortName, true);
+            updateGoogleEmbed(lat, lon, item.display_name || shortName, 10);
+            await fetchPlaceSummary(shortName, lat, lon);
+            return;
+          }
+        }
+      } catch {}
+
+      updateGoogleEmbed(20, 0, query, 8);
+      await fetchPlaceSummary(query, 20, 0);
+    }
+
+    function quickWorldSearch(place) {
+      searchWorldPlace(place);
+    }
+
+    function handleWorldSearchKey(e) {
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        searchWorldPlace();
+      } else if (e.key === 'Escape') {
+        e.preventDefault();
+        closeWorldModal();
+      }
+    }
+
+    function openWorldModal() {
+      worldModalOverlay.classList.add('open');
+      initWorldLeafletMap();
+      setTimeout(() => {
+        if (worldMapInstance) worldMapInstance.invalidateSize();
+        worldSearchInput.focus();
+      }, 60);
+    }
+
+    function closeWorldModal() {
+      worldModalOverlay.classList.remove('open');
+    }
+
+    function syncViewportHeight() {
+      const vv = window.visualViewport;
+      const vh = vv ? Math.round(vv.height) : window.innerHeight;
+      const vw = vv ? Math.round(vv.width) : window.innerWidth;
+      document.documentElement.style.setProperty('--app-height', `${vh}px`);
+      document.body.style.height = `${vh}px`;
+      document.body.style.maxHeight = `${vh}px`;
+
+      const keyboardLikelyOpen =
+        document.activeElement === inp &&
+        (vh < window.innerHeight * 0.78 || vw < 680);
+      document.body.classList.toggle('keyboard-open', keyboardLikelyOpen);
+
+      if (vw !== lastViewportWidth || vh !== lastViewportHeight) {
+        lastViewportWidth = vw;
+        lastViewportHeight = vh;
+        initAtmosphereParticles(true);
+      }
+      if (worldMapInstance) {
+        worldMapInstance.invalidateSize();
+      }
+    }
+
+    function toggleSidebar(forceOpen) {
+      const isCollapsed = document.body.classList.contains('sidebar-collapsed');
+      const nextCollapsed = typeof forceOpen === 'boolean' ? !forceOpen : !isCollapsed;
+      document.body.classList.toggle('sidebar-collapsed', nextCollapsed);
+      if (worldMapInstance) {
+        setTimeout(() => worldMapInstance.invalidateSize(), 260);
+      }
+    }
+
+    function setDeviceMode(mode) {
+      currentDevice = mode === 'mobile' ? 'mobile' : 'pc';
+      document.body.classList.remove('mode-pc', 'mode-mobile');
+      document.body.classList.add(currentDevice === 'mobile' ? 'mode-mobile' : 'mode-pc');
+      pcModeBtn.classList.toggle('active', currentDevice === 'pc');
+      mobileModeBtn.classList.toggle('active', currentDevice === 'mobile');
+      if (currentDevice === 'mobile') {
+        document.body.classList.add('sidebar-collapsed');
+      }
+      initAtmosphereParticles(true);
+      saveAllState();
+    }
+
+    function setTheme(themeName) {
+      const valid = ['cosmic', 'cyber', 'nova', 'emerald'];
+      currentTheme = valid.includes(themeName) ? themeName : 'cosmic';
+      document.body.setAttribute('data-theme', currentTheme);
+      themeSwatches.forEach((sw) => {
+        sw.classList.toggle('active', sw.dataset.theme === currentTheme);
+      });
+      saveAllState();
+    }
+
+    function setThinkingMode(mode) {
+      const valid = ['fast', 'logical', 'planned'];
+      currentThinkingMode = valid.includes(mode) ? mode : 'logical';
+      thinkButtons.forEach((btn) => {
+        btn.classList.toggle('active', btn.dataset.think === currentThinkingMode);
+      });
+      saveAllState();
+    }
+
+    function setLang(lang) {
+      currentLang = I18N[lang] ? lang : 'tr';
+      document.documentElement.lang = currentLang === 'all' ? 'en' : currentLang;
+      langButtons.forEach((btn) => {
+        btn.classList.toggle('active', btn.dataset.lang === currentLang);
+      });
+      applyLocalizedUI();
+      saveAllState();
+    }
+
+    function applyLocalizedUI() {
+      const strings = t();
+      headerSub.textContent = strings.sub;
+      langGroupLabel.textContent = strings.langLabel;
+      themesLabel.textContent = strings.themesLabel;
+      pcModeLabel.textContent = strings.pcMode;
+      mobileModeLabel.textContent = strings.mobileMode;
+      downloadChatBtn.textContent = strings.download;
+      worldBtnLabel.textContent = strings.worldBtn;
+      adminBtnLabel.textContent = strings.adminBtn;
+      inp.placeholder = strings.placeholder;
+      sidebarNewLabel.textContent = strings.newChat;
+      sidebarTitle.textContent = strings.savedChats;
+      sidebarFoot.textContent = strings.sidebarFoot;
+
+      thinkButtons.forEach((btn) => {
+        if (btn.dataset.think === 'fast') btn.textContent = strings.thinkFastBtn;
+        else if (btn.dataset.think === 'logical') btn.textContent = strings.thinkLogicalBtn;
+        else if (btn.dataset.think === 'planned') btn.textContent = strings.thinkPlannedBtn;
+      });
+
+      strings.cards.forEach((card, idx) => {
+        const titleEl = document.getElementById(`cardTitle${idx}`);
+        const descEl = document.getElementById(`cardDesc${idx}`);
+        if (titleEl) titleEl.textContent = card.title;
+        if (descEl) descEl.textContent = card.desc;
+      });
+
+      worldModalTitle.textContent = strings.worldTitle;
+      worldSearchInput.placeholder = strings.worldSearchPh;
+      worldSearchBtnLabel.textContent = strings.worldSearchBtn;
+      layerSatBtn.textContent = strings.worldSat;
+      layerStreetBtn.textContent = strings.worldStreet;
+      worldMapHint.textContent = strings.worldHint;
+      worldGmapsLabel.textContent = strings.worldGmaps;
+      if (worldPlaceTitle.textContent === 'Dünya Genel Görünümü' || worldPlaceTitle.textContent === 'Global Overview' || worldPlaceTitle.textContent === 'Aperçu Mondial' || worldPlaceTitle.textContent === 'Vista Global') {
+        worldPlaceTitle.textContent = strings.worldDefaultTitle;
+        worldPlaceDesc.textContent = strings.worldDefaultDesc;
+      }
+
+      updateAdminPanelUI();
+      updateSendButtonState();
       renderSlotList();
+      renderCurrentSlot();
+    }
+
+    function createEmptySlot(index) {
+      return {
+        id: index,
+        title: '',
+        customTitle: false,
+        pin: '',
+        locked: false,
+        messages: [],
+        updatedAt: null
+      };
+    }
+
+    function deriveSlotTitle(slot) {
+      const strings = t();
+      if (slot.locked) return '••••••';
+      if (slot.customTitle && slot.title && slot.title.trim()) {
+        return slot.title.trim();
+      }
+      const firstUser = slot.messages.find((m) => m.role === 'user' && m.text && m.text.trim());
+      if (firstUser) {
+        const clean = firstUser.text.trim().replace(/\s+/g, ' ');
+        return clean.length > 28 ? `${clean.slice(0, 28)}…` : clean;
+      }
+      if (slot.title && slot.title.trim()) {
+        return slot.title.trim();
+      }
+      return `${strings.emptySlot} ${slot.id + 1}`;
     }
 
     function renderSlotList() {
-      const ui = langUI[currentLang] || langUI.tr;
-      const usedCount = slots.filter(s => s.messages.length > 0 || (s.customTitle && s.title) || s.locked).length;
-      slotCounter.textContent = `${usedCount} / ${MAX_SLOTS}`;
+      const strings = t();
+      const nonEmptyCount = slots.filter((s) => s.messages.length > 0 || s.customTitle || s.pin).length;
+      slotCounter.textContent = `${nonEmptyCount} / ${MAX_SLOTS}`;
       slotList.innerHTML = '';
 
       slots.forEach((slot, idx) => {
-        const hasTitle = Boolean(slot.title && slot.title.trim());
-        const isEmpty = slot.messages.length === 0 && !hasTitle && !slot.locked;
+        const isActive = idx === activeSlotIndex;
+        const isEmpty = slot.messages.length === 0 && !slot.customTitle && !slot.pin;
+        const hasPin = Boolean(slot.pin && slot.pin.length > 0);
         const item = document.createElement('div');
-        item.className =
-          'slot-item' +
-          (idx === activeSlotIndex ? ' active' : '') +
-          (slot.locked ? ' locked' : '') +
-          (isEmpty ? ' empty' : '');
+        item.className = `slot-item${isActive ? ' active' : ''}${isEmpty ? ' empty' : ''}${slot.locked ? ' locked' : ''}`;
 
-        if (editingSlotIndex === idx) {
-          const renameInput = document.createElement('input');
-          renameInput.type = 'text';
-          renameInput.className = 'slot-rename-input';
-          renameInput.dataset.renameIdx = String(idx);
-          renameInput.value = slot.title || '';
-          renameInput.placeholder = ui.renamePlaceholder;
-          renameInput.maxLength = 32;
-          renameInput.onclick = (e) => e.stopPropagation();
-          renameInput.onkeydown = (e) => {
+        if (editingSlotIndex === idx && !slot.locked) {
+          const input = document.createElement('input');
+          input.type = 'text';
+          input.className = 'slot-rename-input';
+          input.value = slot.title || '';
+          input.maxLength = 40;
+          input.placeholder = `${strings.emptySlot} ${idx + 1}`;
+          input.onclick = (e) => e.stopPropagation();
+          input.onkeydown = (e) => {
             if (e.key === 'Enter') {
               e.preventDefault();
-              commitRenameSlot(idx, renameInput.value);
+              commitSlotRename(idx, input.value);
             } else if (e.key === 'Escape') {
               e.preventDefault();
               editingSlotIndex = null;
               renderSlotList();
             }
           };
-          renameInput.onblur = () => {
-            commitRenameSlot(idx, renameInput.value);
-          };
-          item.appendChild(renameInput);
+          input.onblur = () => commitSlotRename(idx, input.value);
+          item.appendChild(input);
+          setTimeout(() => {
+            input.focus();
+            input.select();
+          }, 0);
         } else {
           const openBtn = document.createElement('button');
           openBtn.type = 'button';
           openBtn.className = 'slot-open-btn';
           openBtn.onclick = () => selectSlot(idx);
 
-          const titleEl = document.createElement('div');
+          const titleEl = document.createElement('span');
           titleEl.className = 'slot-title';
-          const displayTitle = slot.locked
-            ? '******'
-            : (hasTitle
-                ? slot.title
-                : (slot.messages.length > 0 ? formatSlotTitle(slot.messages[0]?.text) : ui.emptySlot));
-          titleEl.textContent = `${idx + 1}. ${displayTitle}`;
+          titleEl.textContent = deriveSlotTitle(slot);
 
-          const subEl = document.createElement('div');
+          const subEl = document.createElement('span');
           subEl.className = 'slot-sub';
-          subEl.textContent = slot.locked
-            ? ui.lockedSlotSub
-            : (slot.messages.length > 0
-                ? `${slot.messages.length} ${ui.msgCountSuffix}`
-                : ui.emptySlotSub);
+          if (slot.locked) {
+            subEl.textContent = strings.lockedSub;
+          } else if (slot.messages.length > 0) {
+            subEl.textContent = `${slot.messages.length} ${strings.msgsCount}`;
+          } else {
+            subEl.textContent = strings.noMsgYet;
+          }
 
           openBtn.appendChild(titleEl);
           openBtn.appendChild(subEl);
@@ -3961,52 +3921,42 @@
 
         const lockBtn = document.createElement('button');
         lockBtn.type = 'button';
-        lockBtn.className = 'slot-icon-btn slot-lock-btn' + (slot.locked ? ' is-locked' : '');
-        const lockLabel = slot.locked ? ui.unlockTitle : ui.lockSetTitle;
-        lockBtn.title = lockLabel;
-        lockBtn.setAttribute('aria-label', lockLabel);
-        lockBtn.onclick = (e) => toggleSlotLock(idx, e);
-        lockBtn.innerHTML = slot.locked
-          ? `
-            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-              <rect x="5" y="11" width="14" height="10" rx="2.2" stroke="currentColor" stroke-width="1.9"/>
-              <path d="M8 11V7.5a4 4 0 0 1 8 0V11" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/>
-            </svg>
-          `
-          : `
-            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-              <rect x="5" y="11" width="14" height="10" rx="2.2" stroke="currentColor" stroke-width="1.9"/>
-              <path d="M8 11V7.5a4 4 0 0 1 7.4-2.1" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/>
-            </svg>
-          `;
+        lockBtn.className = `slot-icon-btn slot-lock-btn${slot.locked ? ' is-locked' : ''}`;
+        lockBtn.title = slot.locked ? strings.pinUnlockTitle : (hasPin ? strings.pinRemoveTitle : strings.pinSetTitle);
+        lockBtn.setAttribute('aria-label', lockBtn.title);
+        lockBtn.onclick = (e) => {
+          e.stopPropagation();
+          onSlotLockButtonClick(idx);
+        };
+        lockBtn.innerHTML = (slot.locked || hasPin)
+          ? '<svg width="13" height="13" viewBox="0 0 24 24" fill="none"><rect x="5" y="11" width="14" height="10" rx="2" stroke="currentColor" stroke-width="2"/><path d="M8 11V7.5a4 4 0 0 1 8 0V11" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>'
+          : '<svg width="13" height="13" viewBox="0 0 24 24" fill="none"><rect x="5" y="11" width="14" height="10" rx="2" stroke="currentColor" stroke-width="2"/><path d="M8 11V7.5a4 4 0 0 1 7.6-1.7" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
 
         const editBtn = document.createElement('button');
         editBtn.type = 'button';
         editBtn.className = 'slot-icon-btn slot-edit-btn';
-        editBtn.title = ui.renameTitle;
-        editBtn.setAttribute('aria-label', ui.renameTitle);
-        editBtn.onclick = (e) => startRenameSlot(idx, e);
-        editBtn.innerHTML = `
-          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-            <path d="M16.862 4.487l1.687-1.688a1.875 1.875 0 1 1 2.652 2.652L6.832 19.82a4.5 4.5 0 0 1-1.897 1.13l-2.685.8.8-2.685a4.5 4.5 0 0 1 1.13-1.897L16.863 4.487Zm0 0L19.5 7.125" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"/>
-          </svg>
-        `;
+        editBtn.disabled = slot.locked;
+        editBtn.title = 'Adını Değiştir';
+        editBtn.setAttribute('aria-label', 'Adını Değiştir');
+        editBtn.onclick = (e) => {
+          e.stopPropagation();
+          if (slot.locked) return;
+          editingSlotIndex = idx;
+          renderSlotList();
+        };
+        editBtn.innerHTML = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none"><path d="M4 20h4l10.5-10.5a2.12 2.12 0 0 0-3-3L4.5 17V20Z" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/></svg>';
 
         const delBtn = document.createElement('button');
         delBtn.type = 'button';
         delBtn.className = 'slot-icon-btn slot-del-btn';
-        delBtn.title = ui.deleteTitle;
-        delBtn.setAttribute('aria-label', ui.deleteTitle);
-        delBtn.disabled = isEmpty;
+        delBtn.disabled = slot.locked || isEmpty;
+        delBtn.title = 'Sil';
+        delBtn.setAttribute('aria-label', 'Sil');
         delBtn.onclick = (e) => {
           e.stopPropagation();
           deleteSlot(idx);
         };
-        delBtn.innerHTML = `
-          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-            <path d="M4 7h16M9 7V4.5A1.5 1.5 0 0 1 10.5 3h3A1.5 1.5 0 0 1 15 4.5V7m-8 0 1 12.5A1.5 1.5 0 0 0 9.5 21h5a1.5 1.5 0 0 0 1.5-1.5L17 7" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"/>
-          </svg>
-        `;
+        delBtn.innerHTML = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none"><path d="M6 7h12M9 7V5h6v2m-7 3v7m4-7v7m4-7v7M7 7l1 13h8l1-13" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 
         actions.appendChild(lockBtn);
         actions.appendChild(editBtn);
@@ -4016,712 +3966,629 @@
       });
     }
 
-    function syncRegenerateButtonsState() {
-      const ui = langUI[currentLang] || langUI.tr;
-      const aiBubbles = chat.querySelectorAll('.msg.ai');
-      const lastAiBubble = aiBubbles.length > 0 ? aiBubbles[aiBubbles.length - 1] : null;
-      const messages = slots[activeSlotIndex]?.messages || [];
-      const hasAssistantHistory = messages.some(m => m.role === 'assistant');
-
-      aiBubbles.forEach(bubble => {
-        const actions = bubble.querySelector('.msg-actions');
-        if (!actions) return;
-        const existingRegen = actions.querySelector('.regen-btn');
-        if (bubble === lastAiBubble && hasAssistantHistory) {
-          if (!existingRegen) {
-            const btn = document.createElement('button');
-            btn.type = 'button';
-            btn.className = 'regen-btn';
-            btn.onclick = () => regenerateLastReply();
-            actions.appendChild(btn);
-          }
-          const activeRegen = actions.querySelector('.regen-btn');
-          activeRegen.textContent = ui.regenerate;
-          activeRegen.disabled = isGeneratingReply;
-        } else if (existingRegen) {
-          existingRegen.remove();
-        }
-      });
-    }
-
-    function renderActiveSlotMessages() {
-      const slot = slots[activeSlotIndex];
-      renderWelcomeBubble();
-      if (!slot || slot.locked || slot.messages.length === 0) {
-        syncRegenerateButtonsState();
-        return;
-      }
-
-      for (const msg of slot.messages) {
-        addBubble(msg.text, msg.role === 'user' ? 'user' : 'ai', msg.role !== 'user');
-      }
-      syncRegenerateButtonsState();
-    }
-
-    function activateSlotNow(idx) {
-      if (editingSlotIndex !== null) editingSlotIndex = null;
-      if (isGeneratingReply && activeAbortController) {
-        activeAbortController.abort();
-      }
-      activeSlotIndex = idx;
-      saveState();
-      renderSlotList();
-      renderActiveSlotMessages();
-      if (window.innerWidth <= 820) {
-        toggleSidebar(false);
-      }
-    }
-
-    function selectSlot(idx) {
-      const targetSlot = slots[idx];
-      if (!targetSlot) return;
-
-      if (targetSlot.locked) {
+    function onSlotLockButtonClick(index) {
+      const slot = slots[index];
+      if (!slot) return;
+      if (slot.locked) {
         openPinModal({
-          isSettingPin: false,
-          slot: targetSlot,
-          onSuccess: () => activateSlotNow(idx)
+          mode: 'unlock',
+          slotIndex: index,
+          onSuccess: () => {
+            activeSlotIndex = index;
+            renderSlotList();
+            renderCurrentSlot();
+          }
+        });
+      } else if (slot.pin) {
+        openPinModal({
+          mode: 'remove',
+          slotIndex: index
+        });
+      } else {
+        openPinModal({
+          mode: 'set',
+          slotIndex: index,
+          onSuccess: () => {
+            if (activeSlotIndex === index) {
+              const fallbackIdx = slots.findIndex((s, i) => i !== index && !s.locked);
+              if (fallbackIdx !== -1) {
+                activeSlotIndex = fallbackIdx;
+                renderSlotList();
+                renderCurrentSlot();
+              }
+            }
+          }
+        });
+      }
+    }
+
+    function commitSlotRename(index, rawValue) {
+      if (editingSlotIndex !== index) return;
+      editingSlotIndex = null;
+      const slot = slots[index];
+      if (!slot || slot.locked) {
+        renderSlotList();
+        return;
+      }
+      const trimmed = (rawValue || '').trim().slice(0, 40);
+      if (trimmed) {
+        slot.title = trimmed;
+        slot.customTitle = true;
+      } else {
+        slot.title = '';
+        slot.customTitle = false;
+      }
+      slot.updatedAt = Date.now();
+      renderSlotList();
+      saveAllState();
+    }
+
+    function selectSlot(index) {
+      if (index < 0 || index >= MAX_SLOTS) return;
+      if (isGeneratingReply) stopGenerating();
+      const target = slots[index];
+      if (target.locked) {
+        openPinModal({
+          mode: 'unlock',
+          slotIndex: index,
+          onSuccess: () => {
+            activeSlotIndex = index;
+            editingSlotIndex = null;
+            renderSlotList();
+            renderCurrentSlot();
+            saveAllState();
+            if (window.innerWidth <= 820) toggleSidebar(false);
+          }
         });
         return;
       }
-
-      activateSlotNow(idx);
+      activeSlotIndex = index;
+      editingSlotIndex = null;
+      renderSlotList();
+      renderCurrentSlot();
+      saveAllState();
+      if (window.innerWidth <= 820) toggleSidebar(false);
     }
 
-    function startNewSlotChat() {
-      if (editingSlotIndex !== null) editingSlotIndex = null;
-      if (isGeneratingReply && activeAbortController) {
-        activeAbortController.abort();
+    async function startNewSlotChat() {
+      const strings = t();
+      if (isGeneratingReply) stopGenerating();
+      const current = slots[activeSlotIndex];
+      if (current && current.messages.length === 0 && !current.customTitle && !current.locked) {
+        inp.focus();
+        return;
       }
-      const emptyIdx = slots.findIndex(s => s.messages.length === 0 && !s.customTitle && !s.locked);
-      if (emptyIdx !== -1) {
-        activeSlotIndex = emptyIdx;
-      } else {
-        let oldestIdx = 0;
-        let oldestTime = Infinity;
-        slots.forEach((s, i) => {
-          if (s.locked) return;
-          const t = s.updatedAt || 0;
-          if (t < oldestTime) {
-            oldestTime = t;
-            oldestIdx = i;
-          }
+      const freeIndex = slots.findIndex((s) => s.messages.length === 0 && !s.customTitle && !s.pin && !s.locked);
+      if (freeIndex === -1) {
+        await openDialogModal({
+          title: strings.dialogWarnTitle,
+          desc: strings.allSlotsFull,
+          confirmText: strings.ok,
+          showCancel: false,
+          danger: true
         });
-        slots[oldestIdx] = {
-          id: oldestIdx,
-          title: '',
-          customTitle: false,
-          pin: '',
-          locked: false,
-          messages: [],
-          updatedAt: null
-        };
-        activeSlotIndex = oldestIdx;
+        return;
       }
-
-      inp.value = '';
-      inp.style.height = 'auto';
-      saveState();
+      activeSlotIndex = freeIndex;
+      editingSlotIndex = null;
       renderSlotList();
-      renderActiveSlotMessages();
+      renderCurrentSlot();
+      saveAllState();
+      if (window.innerWidth <= 820) toggleSidebar(false);
       inp.focus();
     }
 
-    function performSlotDeletion(idx) {
-      if (editingSlotIndex === idx) editingSlotIndex = null;
-      if (idx === activeSlotIndex && isGeneratingReply && activeAbortController) {
-        activeAbortController.abort();
-      }
-      slots[idx] = {
-        id: idx,
-        title: '',
-        customTitle: false,
-        pin: '',
-        locked: false,
-        messages: [],
-        updatedAt: null
-      };
-      saveState();
-      renderSlotList();
-      if (idx === activeSlotIndex) {
-        renderActiveSlotMessages();
-      }
-    }
+    async function deleteSlot(index) {
+      const strings = t();
+      const target = slots[index];
+      if (!target || target.locked) return;
+      const isEmpty = target.messages.length === 0 && !target.customTitle && !target.pin;
+      if (isEmpty) return;
 
-    async function deleteSlot(idx) {
-      const ui = langUI[currentLang] || langUI.tr;
-      const slot = slots[idx];
-      if (!slot) return;
-
-      const confirmed = await showThemedConfirm(ui.deleteConfirm, ui.confirmTitle, ui.deleteBtn);
+      const confirmed = await openDialogModal({
+        title: strings.dialogConfirmTitle,
+        desc: strings.deleteSlotConfirm,
+        confirmText: strings.confirm,
+        showCancel: true,
+        danger: true
+      });
       if (!confirmed) return;
 
-      if (slot.locked) {
-        openPinModal({
-          isSettingPin: false,
-          slot,
-          onSuccess: () => performSlotDeletion(idx)
-        });
-        return;
+      if (isGeneratingReply && index === activeSlotIndex) {
+        stopGenerating();
+      }
+      slots[index] = createEmptySlot(index);
+      if (editingSlotIndex === index) editingSlotIndex = null;
+
+      if (slots[activeSlotIndex].locked) {
+        const unlockedIdx = slots.findIndex((s) => !s.locked);
+        activeSlotIndex = unlockedIdx !== -1 ? unlockedIdx : index;
       }
 
-      performSlotDeletion(idx);
+      renderSlotList();
+      renderCurrentSlot();
+      saveAllState();
     }
 
-    function buildLockedHistory(lang, customMessages = null) {
-      const ui = langUI[lang] || langUI.tr;
-      const currentMessages = Array.isArray(customMessages)
-        ? customMessages
-        : (slots[activeSlotIndex]?.messages || []);
-      if (lang === 'all') {
-        return currentMessages.map(item => ({
-          role: item.role,
-          text: item.text
-        }));
-      }
-      const lockPrefix = `[Reply ONLY in ${ui.langName}] `;
-      return currentMessages.map(item => ({
-        role: item.role,
-        text: item.role === 'user' ? `${lockPrefix}${item.text}` : item.text
-      }));
-    }
+    function appendMessageBubble(role, text, msgIndexInSlot = null) {
+      const strings = t();
+      const div = document.createElement('div');
+      div.className = `msg ${role}`;
 
-    function updateThinkingButtonsUI() {
-      const ui = langUI[currentLang] || langUI.tr;
-      thinkButtons.forEach(btn => {
-        const mode = btn.dataset.think;
-        btn.classList.toggle('active', mode === currentThinkingMode);
-        if (ui.thinkLabels && ui.thinkLabels[mode]) {
-          btn.textContent = ui.thinkLabels[mode];
-        }
-      });
-    }
+      const textEl = document.createElement('div');
+      textEl.className = 'msg-text';
+      textEl.textContent = text;
+      div.appendChild(textEl);
 
-    function setThinkingMode(mode) {
-      const allowed = ['fast', 'logical', 'planned'];
-      currentThinkingMode = allowed.includes(mode) ? mode : 'logical';
-      updateThinkingButtonsUI();
-      saveState();
-    }
-
-    function syncSendButtonState() {
-      const ui = langUI[currentLang] || langUI.tr;
-      if (isGeneratingReply) {
-        sendBtn.classList.add('is-generating');
-        sendBtn.title = ui.stopTitle;
-        sendBtn.setAttribute('aria-label', ui.stopTitle);
-        sendBtnIcon.innerHTML = '<rect x="6" y="6" width="12" height="12" rx="2.2"/>';
-      } else {
-        sendBtn.classList.remove('is-generating');
-        sendBtn.title = ui.sendTitle;
-        sendBtn.setAttribute('aria-label', ui.sendTitle);
-        sendBtnIcon.innerHTML = '<path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/>';
-      }
-      syncRegenerateButtonsState();
-    }
-
-    function setTheme(themeName) {
-      const allowed = ['cosmic', 'cyber', 'nova', 'emerald'];
-      currentTheme = allowed.includes(themeName) ? themeName : 'cosmic';
-      document.body.setAttribute('data-theme', currentTheme);
-      themeSwatches.forEach(btn => {
-        btn.classList.toggle('active', btn.dataset.theme === currentTheme);
-      });
-      if (activeCustomConcept) {
-        applyCustomConcept(activeCustomConcept, false, false);
-      }
-      saveState();
-    }
-
-    function setDeviceMode(mode) {
-      currentDevice = mode === 'mobile' ? 'mobile' : 'pc';
-      document.body.classList.toggle('mode-pc', currentDevice === 'pc');
-      document.body.classList.toggle('mode-mobile', currentDevice === 'mobile');
-      pcModeBtn.classList.toggle('active', currentDevice === 'pc');
-      mobileModeBtn.classList.toggle('active', currentDevice === 'mobile');
-      saveState();
-    }
-
-    function updateStarterCardsUI() {
-      const ui = langUI[currentLang] || langUI.tr;
-      ui.cards.forEach((card, idx) => {
-        const titleEl = document.getElementById('cardTitle' + idx);
-        const descEl = document.getElementById('cardDesc' + idx);
-        if (titleEl) titleEl.textContent = card.title;
-        if (descEl) descEl.textContent = card.desc;
-      });
-    }
-
-    function refreshCopyButtons() {
-      const ui = langUI[currentLang] || langUI.tr;
-      document.querySelectorAll('.copy-btn').forEach(btn => {
-        if (!btn.classList.contains('copied')) {
-          btn.textContent = ui.copy;
-        }
-      });
-    }
-
-    function renderWelcomeBubble() {
-      const ui = langUI[currentLang] || langUI.tr;
-      chat.innerHTML = '';
-      const d = document.createElement('div');
-      d.id = 'welcomeMsg';
-      d.className = 'msg ai';
-
-      const textDiv = document.createElement('div');
-      textDiv.className = 'msg-text';
-      textDiv.textContent = ui.welcome;
-      d.appendChild(textDiv);
-
-      const actionsDiv = document.createElement('div');
-      actionsDiv.className = 'msg-actions';
+      const actions = document.createElement('div');
+      actions.className = 'msg-actions';
 
       const copyBtn = document.createElement('button');
       copyBtn.type = 'button';
       copyBtn.className = 'copy-btn';
-      copyBtn.textContent = ui.copy;
-      copyBtn.onclick = function () { copyBubbleText(this); };
-      actionsDiv.appendChild(copyBtn);
+      copyBtn.textContent = strings.copy;
+      copyBtn.onclick = () => copyBubbleText(copyBtn);
+      actions.appendChild(copyBtn);
 
-      d.appendChild(actionsDiv);
-      chat.appendChild(d);
+      if (role === 'ai' && typeof msgIndexInSlot === 'number') {
+        const regenBtn = document.createElement('button');
+        regenBtn.type = 'button';
+        regenBtn.className = 'regen-btn';
+        regenBtn.textContent = strings.regen;
+        regenBtn.disabled = isGeneratingReply;
+        regenBtn.onclick = () => regenerateAt(msgIndexInSlot);
+        actions.appendChild(regenBtn);
+      }
+
+      div.appendChild(actions);
+      chat.appendChild(div);
+      return div;
+    }
+
+    function renderCurrentSlot() {
+      const strings = t();
+      const slot = slots[activeSlotIndex] || slots[0];
+      chat.innerHTML = '';
+
+      if (slot.locked) {
+        const lockDiv = document.createElement('div');
+        lockDiv.className = 'msg ai';
+        const txt = document.createElement('div');
+        txt.className = 'msg-text';
+        txt.textContent = `🔒 ${strings.lockedSub}`;
+        lockDiv.appendChild(txt);
+        chat.appendChild(lockDiv);
+        return;
+      }
+
+      if (!slot.messages || slot.messages.length === 0) {
+        const welcomeDiv = document.createElement('div');
+        welcomeDiv.id = 'welcomeMsg';
+        welcomeDiv.className = 'msg ai';
+
+        const textEl = document.createElement('div');
+        textEl.className = 'msg-text';
+        textEl.textContent = strings.welcome;
+
+        const actions = document.createElement('div');
+        actions.className = 'msg-actions';
+        const copyBtn = document.createElement('button');
+        copyBtn.type = 'button';
+        copyBtn.className = 'copy-btn';
+        copyBtn.textContent = strings.copy;
+        copyBtn.onclick = () => copyBubbleText(copyBtn);
+        actions.appendChild(copyBtn);
+
+        welcomeDiv.appendChild(textEl);
+        welcomeDiv.appendChild(actions);
+        chat.appendChild(welcomeDiv);
+      } else {
+        slot.messages.forEach((m, idx) => {
+          appendMessageBubble(m.role, m.text, idx);
+        });
+      }
+
+      chat.scrollTop = chat.scrollHeight;
+    }
+
+    function saveAllState() {
+      try {
+        const payload = {
+          slots,
+          activeSlotIndex,
+          currentLang,
+          currentDevice,
+          currentTheme,
+          currentThinkingMode,
+          activeCustomConceptLabel: activeCustomConcept ? activeCustomConcept.rawLabel : null,
+          savedCustomConcepts
+        };
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
+      } catch {}
+    }
+
+    function loadAllState() {
+      let parsed = null;
+      const keysToTry = [STORAGE_KEY, ...LEGACY_STORAGE_KEYS];
+      for (const k of keysToTry) {
+        try {
+          const raw = localStorage.getItem(k);
+          if (raw) {
+            parsed = JSON.parse(raw);
+            if (parsed) break;
+          }
+        } catch {}
+      }
+
+      if (parsed && Array.isArray(parsed.slots)) {
+        slots = Array.from({ length: MAX_SLOTS }, (_, i) => {
+          const src = parsed.slots[i];
+          if (!src) return createEmptySlot(i);
+          const pinStr = typeof src.pin === 'string' ? src.pin.slice(0, MAX_PIN_LENGTH) : '';
+          return {
+            id: i,
+            title: typeof src.title === 'string' ? src.title : '',
+            customTitle: Boolean(src.customTitle),
+            pin: pinStr,
+            locked: Boolean(pinStr) && (src.locked !== undefined ? Boolean(src.locked) : true),
+            messages: Array.isArray(src.messages)
+              ? src.messages.filter((m) => m && (m.role === 'user' || m.role === 'ai') && typeof m.text === 'string')
+              : [],
+            updatedAt: src.updatedAt || null
+          };
+        });
+        if (typeof parsed.activeSlotIndex === 'number' && parsed.activeSlotIndex >= 0 && parsed.activeSlotIndex < MAX_SLOTS) {
+          activeSlotIndex = parsed.activeSlotIndex;
+        }
+        if (parsed.currentLang && I18N[parsed.currentLang]) {
+          currentLang = parsed.currentLang;
+        }
+        if (parsed.currentDevice === 'mobile' || parsed.currentDevice === 'pc') {
+          currentDevice = parsed.currentDevice;
+        }
+        if (parsed.currentTheme) {
+          currentTheme = parsed.currentTheme;
+        }
+        if (parsed.currentThinkingMode) {
+          currentThinkingMode = parsed.currentThinkingMode;
+        }
+        if (Array.isArray(parsed.savedCustomConcepts)) {
+          savedCustomConcepts = parsed.savedCustomConcepts.filter((x) => typeof x === 'string' && x.trim()).slice(0, 12);
+        }
+        if (typeof parsed.activeCustomConceptLabel === 'string' && parsed.activeCustomConceptLabel.trim()) {
+          activeCustomConcept = buildConceptConfig(parsed.activeCustomConceptLabel.trim());
+        }
+      }
+    }
+
+    function autoResize(el) {
+      el.style.height = 'auto';
+      el.style.height = `${Math.min(el.scrollHeight, 120)}px`;
+    }
+
+    function handleKey(e) {
+      if (e.key === 'Enter' && !e.shiftKey) {
+        e.preventDefault();
+        if (!isGeneratingReply) sendMsg();
+      }
+    }
+
+    function useStarter(idx) {
+      const strings = t();
+      const card = strings.cards[idx];
+      if (!card || isGeneratingReply) return;
+      inp.value = card.prompt;
+      autoResize(inp);
+      sendMsg();
+    }
+
+    function updateSendButtonState() {
+      const strings = t();
+      if (isGeneratingReply) {
+        sendBtn.classList.add('is-generating');
+        sendBtn.title = strings.stopTitle;
+        sendBtn.setAttribute('aria-label', strings.stopTitle);
+        sendBtnIcon.innerHTML = '<rect x="6" y="6" width="12" height="12" rx="2"/>';
+      } else {
+        sendBtn.classList.remove('is-generating');
+        sendBtn.title = strings.sendTitle;
+        sendBtn.setAttribute('aria-label', strings.sendTitle);
+        sendBtnIcon.innerHTML = '<path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/>';
+      }
+      document.querySelectorAll('.regen-btn').forEach((btn) => {
+        btn.disabled = isGeneratingReply;
+      });
+    }
+
+    function stopGenerating() {
+      if (activeAbortController) {
+        activeAbortController.abort();
+        activeAbortController = null;
+      }
+      isGeneratingReply = false;
+      updateSendButtonState();
+    }
+
+    function onPrimaryAction() {
+      if (isGeneratingReply) {
+        stopGenerating();
+      } else {
+        sendMsg();
+      }
+    }
+
+    function createTypingIndicatorElement() {
+      const strings = t();
+      let label = strings.thinkingLogical;
+      if (currentThinkingMode === 'fast') label = strings.thinkingFast;
+      else if (currentThinkingMode === 'planned') label = strings.thinkingPlanned;
+
+      const wrap = document.createElement('div');
+      wrap.className = 'typing-wrap';
+
+      const textSpan = document.createElement('span');
+      textSpan.className = 'typing-label';
+      textSpan.textContent = label;
+
+      const dotsSpan = document.createElement('span');
+      dotsSpan.className = 'typing-dots';
+      dotsSpan.innerHTML = '<span class="typing-dot"></span><span class="typing-dot"></span><span class="typing-dot"></span>';
+
+      wrap.appendChild(textSpan);
+      wrap.appendChild(dotsSpan);
+      return wrap;
+    }
+
+    function buildConversationPayload(messagesUpTo) {
+      const langInstruction =
+        currentLang === 'en'
+          ? 'Respond in English.'
+          : currentLang === 'fr'
+            ? 'Réponds en français.'
+            : currentLang === 'es'
+              ? 'Responde en español.'
+              : currentLang === 'all'
+                ? 'Respond clearly in English.'
+                : 'Türkçe yanıt ver.';
+
+      const modeInstruction =
+        currentThinkingMode === 'fast'
+          ? 'Keep your answer concise, direct, and fast.'
+          : currentThinkingMode === 'planned'
+            ? 'Structure your answer clearly with step-by-step points or a plan.'
+            : 'Provide a clear, logical, and well-reasoned response.';
+
+      const conceptInstruction = activeCustomConcept
+        ? `Active visual concept: ${activeCustomConcept.rawLabel}.`
+        : '';
+
+      const systemPrompt = `You are VYN AI, a helpful conversational, action, and knowledge assistant. ${langInstruction} ${modeInstruction} ${conceptInstruction}`.trim();
+
+      const contents = messagesUpTo.map((m) => ({
+        role: m.role === 'user' ? 'user' : 'model',
+        parts: [{ text: m.text }]
+      }));
+
+      return { systemPrompt, contents };
+    }
+
+    async function requestAIReply(messagesUpTo, signal) {
+      const { systemPrompt, contents } = buildConversationPayload(messagesUpTo);
+      const res = await fetch('/api/chat', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        signal,
+        body: JSON.stringify({
+          systemInstruction: systemPrompt,
+          thinkingMode: currentThinkingMode,
+          lang: currentLang,
+          contents
+        })
+      });
+
+      if (!res.ok) {
+        let errDetail = `HTTP ${res.status}`;
+        try {
+          const errJson = await res.json();
+          if (errJson?.error) errDetail = errJson.error;
+        } catch {}
+        throw new Error(errDetail);
+      }
+
+      const data = await res.json();
+      const replyText = (data && typeof data.reply === 'string' && data.reply.trim())
+        ? data.reply.trim()
+        : '...';
+      return replyText;
+    }
+
+    async function runReplyGeneration(slotIndex, targetAiIndex = null) {
+      const slot = slots[slotIndex];
+      if (!slot || slot.locked) return;
+
+      const strings = t();
+      isGeneratingReply = true;
+      updateSendButtonState();
+
+      const controller = new AbortController();
+      activeAbortController = controller;
+      const timeoutId = setTimeout(() => controller.abort(), REQUEST_TIMEOUT_MS);
+
+      const typingDiv = document.createElement('div');
+      typingDiv.className = 'msg ai';
+      typingDiv.appendChild(createTypingIndicatorElement());
+      chat.appendChild(typingDiv);
+      chat.scrollTop = chat.scrollHeight;
+
+      try {
+        const historySlice = typeof targetAiIndex === 'number'
+          ? slot.messages.slice(0, targetAiIndex)
+          : slot.messages.slice();
+
+        const reply = await requestAIReply(historySlice, controller.signal);
+        clearTimeout(timeoutId);
+
+        if (typeof targetAiIndex === 'number') {
+          slot.messages[targetAiIndex] = { role: 'ai', text: reply };
+        } else {
+          slot.messages.push({ role: 'ai', text: reply });
+        }
+        slot.updatedAt = Date.now();
+        saveAllState();
+
+        if (activeSlotIndex === slotIndex) {
+          renderCurrentSlot();
+        }
+        renderSlotList();
+      } catch (err) {
+        clearTimeout(timeoutId);
+        const aborted = err && err.name === 'AbortError';
+        const fallbackMsg = aborted
+          ? (currentLang === 'en' ? 'Response stopped or timed out.' : 'Yanıt durduruldu veya zaman aşımına uğradı.')
+          : `${strings.dialogWarnTitle}: ${err.message || 'Bağlantı hatası'}`;
+
+        if (typeof targetAiIndex === 'number') {
+          slot.messages[targetAiIndex] = { role: 'ai', text: fallbackMsg };
+        } else {
+          slot.messages.push({ role: 'ai', text: fallbackMsg });
+        }
+        slot.updatedAt = Date.now();
+        saveAllState();
+
+        if (activeSlotIndex === slotIndex) {
+          renderCurrentSlot();
+        }
+        renderSlotList();
+      } finally {
+        isGeneratingReply = false;
+        activeAbortController = null;
+        updateSendButtonState();
+      }
+    }
+
+    async function sendMsg() {
+      const strings = t();
+      const text = inp.value.trim();
+      if (!text || isGeneratingReply) return;
+
+      const slot = slots[activeSlotIndex];
+      if (slot.locked) {
+        await openDialogModal({
+          title: strings.dialogWarnTitle,
+          desc: strings.slotLockedMsg,
+          confirmText: strings.ok,
+          showCancel: false,
+          danger: true
+        });
+        return;
+      }
+
+      inp.value = '';
+      inp.style.height = 'auto';
+
+      slot.messages.push({ role: 'user', text });
+      slot.updatedAt = Date.now();
+      if (!slot.customTitle) {
+        slot.title = deriveSlotTitle(slot);
+      }
+      renderSlotList();
+      renderCurrentSlot();
+      saveAllState();
+
+      await runReplyGeneration(activeSlotIndex, null);
+    }
+
+    async function regenerateAt(aiMsgIndex) {
+      if (isGeneratingReply) return;
+      const slot = slots[activeSlotIndex];
+      if (!slot || slot.locked) return;
+      if (aiMsgIndex < 0 || aiMsgIndex >= slot.messages.length) return;
+      if (slot.messages[aiMsgIndex].role !== 'ai') return;
+
+      await runReplyGeneration(activeSlotIndex, aiMsgIndex);
+    }
+
+    function copyBubbleText(btn) {
+      const strings = t();
+      const bubble = btn.closest('.msg');
+      const textEl = bubble ? bubble.querySelector('.msg-text') : null;
+      const content = textEl ? textEl.textContent : '';
+      if (!content) return;
+
+      const markCopied = () => {
+        btn.textContent = strings.copied;
+        btn.classList.add('copied');
+        setTimeout(() => {
+          btn.textContent = t().copy;
+          btn.classList.remove('copied');
+        }, 1400);
+      };
+
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(content).then(markCopied).catch(() => fallbackCopy(content, markCopied));
+      } else {
+        fallbackCopy(content, markCopied);
+      }
+    }
+
+    function fallbackCopy(text, cb) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        if (cb) cb();
+      } catch {}
+      document.body.removeChild(ta);
     }
 
     function downloadChatTxt() {
-      const activeSlot = slots[activeSlotIndex];
-      const activeMessages = activeSlot?.messages || [];
-      const slotLabel = activeSlot?.locked
-        ? `${activeSlotIndex + 1} (******)`
-        : (activeSlot?.title ? `${activeSlotIndex + 1} (${activeSlot.title})` : `${activeSlotIndex + 1}`);
-      const lines = [`VYN AI - Yuva ${slotLabel} Sohbet Kaydı`, '====================================', ''];
-      const welcomeEl = document.querySelector('#welcomeMsg .msg-text');
-      if (welcomeEl && welcomeEl.textContent) {
-        lines.push(`VYN AI: ${welcomeEl.textContent}`, '');
+      const strings = t();
+      const slot = slots[activeSlotIndex];
+      if (!slot || slot.locked) return;
+
+      const lines = [`VYN AI - ${deriveSlotTitle(slot)}`, '====================================', ''];
+      if (slot.messages.length === 0) {
+        lines.push(`AI: ${strings.welcome}`);
+      } else {
+        slot.messages.forEach((m) => {
+          const speaker = m.role === 'user' ? 'User' : 'VYN AI';
+          lines.push(`${speaker}: ${m.text}`);
+          lines.push('');
+        });
       }
-      for (const item of activeMessages) {
-        const who = item.role === 'user' ? 'Sen' : 'VYN AI';
-        lines.push(`${who}: ${item.text}`, '');
-      }
+
       const blob = new Blob([lines.join('\n')], { type: 'text/plain;charset=utf-8' });
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
-      a.download = `vyn-ai-yuva-${activeSlotIndex + 1}-${new Date().toISOString().slice(0, 10)}.txt`;
+      a.download = `vyn-ai-chat-${activeSlotIndex + 1}.txt`;
       document.body.appendChild(a);
       a.click();
       document.body.removeChild(a);
       URL.revokeObjectURL(url);
     }
 
-    function setLang(lang) {
-      currentLang = lang;
-      document.documentElement.lang = lang === 'all' ? 'en' : lang;
-      const ui = langUI[lang] || langUI.tr;
-
-      langButtons.forEach(btn => {
-        btn.classList.toggle('active', btn.dataset.lang === lang);
-      });
-
-      headerSub.textContent = ui.subtitle;
-      themesLabel.textContent = ui.themes;
-      pcModeLabel.textContent = ui.pcMode;
-      mobileModeLabel.textContent = ui.mobileMode;
-      downloadChatBtn.textContent = ui.downloadChat;
-      worldBtnLabel.textContent = ui.worldBtn;
-      worldModalTitle.textContent = ui.worldTitle;
-      worldSearchInput.placeholder = ui.worldPlaceholder;
-      worldSearchBtnLabel.textContent = ui.worldSearchBtn;
-      layerSatBtn.textContent = ui.worldSat;
-      layerStreetBtn.textContent = ui.worldStreet;
-      worldMapHint.textContent = ui.worldHint;
-      worldGmapsLabel.textContent = ui.worldGmaps;
-      sidebarNewLabel.textContent = ui.newChat;
-      sidebarTitle.textContent = ui.savedChats;
-      sidebarFoot.textContent = ui.sidebarFoot;
-      inp.placeholder = ui.placeholder;
-
-      const welcomeText = document.querySelector('#welcomeMsg .msg-text');
-      if (welcomeText) {
-        welcomeText.textContent = ui.welcome;
-      }
-      updateStarterCardsUI();
-      updateThinkingButtonsUI();
-      refreshCopyButtons();
-      syncSendButtonState();
-      renderSlotList();
-      saveState();
+    loadAllState();
+    setTheme(currentTheme);
+    setDeviceMode(currentDevice);
+    setThinkingMode(currentThinkingMode);
+    setLang(currentLang);
+    if (activeCustomConcept) {
+      applyCustomConceptVisuals(activeCustomConcept.rawLabel, false);
     }
+    syncViewportHeight();
 
-    function autoResize(el) {
-      el.style.height = 'auto';
-      el.style.height = Math.min(el.scrollHeight, 120) + 'px';
-      chat.scrollTop = chat.scrollHeight;
+    window.addEventListener('resize', syncViewportHeight);
+    if (window.visualViewport) {
+      window.visualViewport.addEventListener('resize', syncViewportHeight);
+      window.visualViewport.addEventListener('scroll', syncViewportHeight);
     }
-
-    function handleKey(e) {
-      if (e.key === 'Enter' && !e.shiftKey) {
-        e.preventDefault();
-        onPrimaryAction();
-      }
-    }
-
-    function onPrimaryAction() {
-      if (isGeneratingReply && activeAbortController) {
-        activeAbortController.abort();
-        return;
-      }
-      sendMsg();
-    }
-
-    async function copyBubbleText(btn) {
-      const ui = langUI[currentLang] || langUI.tr;
-      const bubble = btn.closest('.msg');
-      const textEl = bubble ? bubble.querySelector('.msg-text') : null;
-      const text = textEl ? textEl.textContent : '';
-      if (!text) return;
-
-      try {
-        await navigator.clipboard.writeText(text);
-        btn.textContent = ui.copied;
-        btn.classList.add('copied');
-        setTimeout(() => {
-          btn.classList.remove('copied');
-          btn.textContent = (langUI[currentLang] || langUI.tr).copy;
-        }, 1500);
-      } catch {
-        const area = document.createElement('textarea');
-        area.value = text;
-        document.body.appendChild(area);
-        area.select();
-        document.execCommand('copy');
-        document.body.removeChild(area);
-        btn.textContent = ui.copied;
-        btn.classList.add('copied');
-        setTimeout(() => {
-          btn.classList.remove('copied');
-          btn.textContent = (langUI[currentLang] || langUI.tr).copy;
-        }, 1500);
-      }
-    }
-
-    function createTypingContent(labelText) {
-      const wrap = document.createElement('span');
-      wrap.className = 'typing-wrap';
-
-      const dots = document.createElement('span');
-      dots.className = 'typing-dots';
-      dots.setAttribute('aria-hidden', 'true');
-      for (let i = 0; i < 3; i++) {
-        const dot = document.createElement('span');
-        dot.className = 'typing-dot';
-        dots.appendChild(dot);
-      }
-
-      const lbl = document.createElement('span');
-      lbl.className = 'typing-label';
-      lbl.textContent = labelText;
-
-      wrap.appendChild(dots);
-      wrap.appendChild(lbl);
-      return wrap;
-    }
-
-    function addBubble(text, cls, withCopy = false) {
-      const ui = langUI[currentLang] || langUI.tr;
-      const d = document.createElement('div');
-      d.className = 'msg ' + cls;
-
-      const textDiv = document.createElement('div');
-      textDiv.className = 'msg-text';
-      textDiv.textContent = text;
-      d.appendChild(textDiv);
-
-      if (withCopy) {
-        const actionsDiv = document.createElement('div');
-        actionsDiv.className = 'msg-actions';
-
-        const copyBtn = document.createElement('button');
-        copyBtn.type = 'button';
-        copyBtn.className = 'copy-btn';
-        copyBtn.textContent = ui.copy;
-        copyBtn.onclick = function () { copyBubbleText(this); };
-        actionsDiv.appendChild(copyBtn);
-
-        d.appendChild(actionsDiv);
-      }
-
-      chat.appendChild(d);
-      chat.scrollTop = chat.scrollHeight;
-      return textDiv;
-    }
-
-    function addTypingBubble(labelText) {
-      const ui = langUI[currentLang] || langUI.tr;
-      const d = document.createElement('div');
-      d.className = 'msg ai';
-
-      const textDiv = document.createElement('div');
-      textDiv.className = 'msg-text';
-      textDiv.appendChild(createTypingContent(labelText));
-      d.appendChild(textDiv);
-
-      const actionsDiv = document.createElement('div');
-      actionsDiv.className = 'msg-actions';
-
-      const copyBtn = document.createElement('button');
-      copyBtn.type = 'button';
-      copyBtn.className = 'copy-btn';
-      copyBtn.textContent = ui.copy;
-      copyBtn.onclick = function () { copyBubbleText(this); };
-      actionsDiv.appendChild(copyBtn);
-
-      d.appendChild(actionsDiv);
-      chat.appendChild(d);
-      chat.scrollTop = chat.scrollHeight;
-      return textDiv;
-    }
-
-    async function fetchChatWithTimeout(payload, controller) {
-      let timedOut = false;
-      const timerId = setTimeout(() => {
-        timedOut = true;
-        controller.abort();
-      }, REQUEST_TIMEOUT_MS);
-
-      try {
-        const response = await fetch('/api/chat', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          signal: controller.signal,
-          body: JSON.stringify(payload)
-        });
-        const data = await response.json();
-        return { response, data, timedOut };
-      } finally {
-        clearTimeout(timerId);
-      }
-    }
-
-    function buildConceptPromptRule() {
-      if (!activeCustomConcept) return '';
-      return `ACTIVE ADMIN CONCEPT: The user enabled the "${activeCustomConcept.rawLabel}" theme in Admin Panel. Answer every question intelligently, accurately, and completely while naturally reflecting the "${activeCustomConcept.rawLabel}" vibe.`;
-    }
-
-    async function regenerateLastReply() {
-      if (isGeneratingReply) return;
-      const slot = slots[activeSlotIndex];
-      if (!slot || slot.messages.length === 0) return;
-
-      const lastMsg = slot.messages[slot.messages.length - 1];
-      if (!lastMsg || lastMsg.role !== 'assistant') return;
-
-      let lastUserIdx = -1;
-      for (let i = slot.messages.length - 2; i >= 0; i--) {
-        if (slot.messages[i].role === 'user') {
-          lastUserIdx = i;
-          break;
-        }
-      }
-      if (lastUserIdx === -1) return;
-
-      const previousReply = lastMsg.text;
-      const promptText = slot.messages[lastUserIdx].text;
-      const priorMessages = slot.messages.slice(0, lastUserIdx);
-
-      const ui = langUI[currentLang] || langUI.tr;
-      const modeInstruction =
-        (ui.thinkInstructions && ui.thinkInstructions[currentThinkingMode]) || '';
-      const langRule = ui.langLockRule || '';
-      const creatorRule = buildCreatorIdentityRule(promptText);
-      const conceptRule = buildConceptPromptRule();
-      const crossSlotContext = buildCrossSlotContext();
-      const lockedHistory = buildLockedHistory(currentLang, priorMessages);
-      const outboundMessage = [
-        langRule,
-        creatorRule,
-        conceptRule,
-        RESPONSE_STYLE_RULE,
-        crossSlotContext,
-        `User message: ${promptText}`,
-        modeInstruction
-      ]
-        .filter(Boolean)
-        .join('\n\n');
-
-      const aiBubbles = chat.querySelectorAll('.msg.ai');
-      const lastBubble = aiBubbles.length > 0 ? aiBubbles[aiBubbles.length - 1] : null;
-      const targetTextEl = lastBubble ? lastBubble.querySelector('.msg-text') : null;
-      if (!targetTextEl) return;
-
-      targetTextEl.innerHTML = '';
-      targetTextEl.appendChild(createTypingContent(ui.thinking));
-      chat.scrollTop = chat.scrollHeight;
-
-      activeAbortController = new AbortController();
-      isGeneratingReply = true;
-      syncSendButtonState();
-
-      try {
-        const { response: r, data } = await fetchChatWithTimeout(
-          {
-            message: outboundMessage,
-            rawMessage: promptText,
-            history: lockedHistory,
-            lang: currentLang,
-            forceLang: currentLang === 'all' ? 'auto' : currentLang,
-            targetLanguage: ui.langName,
-            thinkingMode: currentThinkingMode,
-            activeSlotIndex: activeSlotIndex + 1,
-            allSlotsContext: slots.map((s, idx) => ({
-              slot: idx + 1,
-              title: s.locked ? '******' : (s.title || ''),
-              locked: s.locked,
-              messages: s.locked ? [] : (idx === activeSlotIndex ? priorMessages : s.messages)
-            }))
-          },
-          activeAbortController
-        );
-
-        if (r.ok && data.reply) {
-          targetTextEl.textContent = data.reply;
-          slot.messages[slot.messages.length - 1] = { role: 'assistant', text: data.reply };
-          slot.updatedAt = Date.now();
-          saveState();
-          renderSlotList();
-        } else {
-          targetTextEl.textContent = previousReply;
-        }
-      } catch (err) {
-        targetTextEl.textContent = previousReply;
-      } finally {
-        activeAbortController = null;
-        isGeneratingReply = false;
-        syncSendButtonState();
-        chat.scrollTop = chat.scrollHeight;
-      }
-    }
-
-    function useStarter(index) {
-      const ui = langUI[currentLang] || langUI.tr;
-      const card = ui.cards[index];
-      if (!card) return;
-      inp.value = card.prompt;
-      autoResize(inp);
-      inp.focus();
-    }
-
-    async function sendMsg() {
-      const q = inp.value.trim();
-      if (!q || isGeneratingReply) return;
-
-      const ui = langUI[currentLang] || langUI.tr;
-      const modeInstruction =
-        (ui.thinkInstructions && ui.thinkInstructions[currentThinkingMode]) || '';
-      const langRule = ui.langLockRule || '';
-      const creatorRule = buildCreatorIdentityRule(q);
-      const conceptRule = buildConceptPromptRule();
-      const crossSlotContext = buildCrossSlotContext();
-      const lockedHistory = buildLockedHistory(currentLang);
-      const outboundMessage = [
-        langRule,
-        creatorRule,
-        conceptRule,
-        RESPONSE_STYLE_RULE,
-        crossSlotContext,
-        `User message: ${q}`,
-        modeInstruction
-      ]
-        .filter(Boolean)
-        .join('\n\n');
-
-      const activeSlot = slots[activeSlotIndex];
-      if (!activeSlot.title && !activeSlot.customTitle) {
-        activeSlot.title = formatSlotTitle(q);
-      }
-      activeSlot.messages.push({ role: 'user', text: q });
-      activeSlot.updatedAt = Date.now();
-      saveState();
-      renderSlotList();
-
-      addBubble(q, 'user', false);
-      inp.value = '';
-      inp.style.height = 'auto';
-
-      const waitText = addTypingBubble(ui.thinking);
-      activeAbortController = new AbortController();
-      isGeneratingReply = true;
-      syncSendButtonState();
-
-      try {
-        const { response: r, data, timedOut } = await fetchChatWithTimeout(
-          {
-            message: outboundMessage,
-            rawMessage: q,
-            history: lockedHistory,
-            lang: currentLang,
-            forceLang: currentLang === 'all' ? 'auto' : currentLang,
-            targetLanguage: ui.langName,
-            thinkingMode: currentThinkingMode,
-            activeSlotIndex: activeSlotIndex + 1,
-            allSlotsContext: slots.map((s, idx) => ({
-              slot: idx + 1,
-              title: s.locked ? '******' : (s.title || ''),
-              locked: s.locked,
-              messages: s.locked ? [] : s.messages
-            }))
-          },
-          activeAbortController
-        );
-
-        if (r.ok && data.reply) {
-          waitText.textContent = data.reply;
-          activeSlot.messages.push({ role: 'assistant', text: data.reply });
-          activeSlot.updatedAt = Date.now();
-          saveState();
-          renderSlotList();
-        } else {
-          waitText.textContent = data.error || ui.error;
-          activeSlot.messages.pop();
-          if (activeSlot.messages.length === 0 && !activeSlot.customTitle) activeSlot.title = '';
-          saveState();
-          renderSlotList();
-        }
-      } catch (err) {
-        if (err && err.name === 'AbortError') {
-          waitText.textContent = timedOut ? ui.timeoutMsg : ui.stoppedMsg;
-        } else {
-          waitText.textContent = ui.netErr;
-        }
-        activeSlot.messages.pop();
-        if (activeSlot.messages.length === 0 && !activeSlot.customTitle) activeSlot.title = '';
-        saveState();
-        renderSlotList();
-      } finally {
-        activeAbortController = null;
-        isGeneratingReply = false;
-        syncSendButtonState();
-        chat.scrollTop = chat.scrollHeight;
-      }
-    }
-
-    (function initApp() {
-      loadState();
-      setTheme(currentTheme);
-      if (activeCustomConcept) {
-        applyCustomConcept(activeCustomConcept, false, true);
-      } else {
-        refreshAdminStatusUI();
-      }
-      setDeviceMode(currentDevice);
-      setThinkingMode(currentThinkingMode);
-      setLang(currentLang);
-      syncViewportHeight();
-      renderActiveSlotMessages();
-      renderSlotList();
-      if (window.innerWidth <= 820) {
-        toggleSidebar(false);
-      }
-    })();
+    inp.addEventListener('focus', () => setTimeout(syncViewportHeight, 120));
+    inp.addEventListener('blur', () => setTimeout(syncViewportHeight, 120));
   </script>
 </body>
 </html>
