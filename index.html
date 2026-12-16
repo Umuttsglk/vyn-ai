@@ -65,6 +65,10 @@
       --send-grad: linear-gradient(135deg, #38bdf8, #2563eb);
       --active-grad: linear-gradient(135deg, #2563eb, #7c3aed);
       --user-grad: linear-gradient(135deg, #2563eb, #1d4ed8);
+      --bubble-ai-bg: rgba(30, 41, 59, 0.78);
+      --bubble-ai-border: rgba(148, 163, 184, 0.16);
+      --bubble-ai-text: #f8fafc;
+      --bubble-user-text: #ffffff;
     }
 
     body[data-theme="cosmic"] {
@@ -123,6 +127,51 @@
       --user-grad: linear-gradient(135deg, #059669, #047857);
     }
 
+    /* Özel Admin Konsept Katmanı (Tema Renginden Bağımsız Sahne ve Yazı Stili) */
+    body[data-custom-concept="halloween"] {
+      --bg-glow-1: rgba(249, 115, 22, 0.34);
+      --bg-glow-2: rgba(147, 51, 234, 0.28);
+      --bg-base: linear-gradient(160deg, #0d0714 0%, #1d0e28 52%, #170b06 100%);
+      --bubble-ai-bg: rgba(34, 17, 45, 0.84);
+      --bubble-ai-border: rgba(251, 146, 60, 0.36);
+      --bubble-ai-text: #ffedd5;
+      --bubble-user-text: #fff7ed;
+    }
+    body[data-custom-concept="halloween"] .msg.user {
+      background: linear-gradient(135deg, #ea580c, #7e22ce);
+    }
+
+    body[data-custom-concept="newyear"] {
+      --bg-glow-1: rgba(250, 204, 21, 0.28);
+      --bg-glow-2: rgba(56, 189, 248, 0.28);
+      --bg-base: linear-gradient(160deg, #071326 0%, #0b2242 52%, #09152b 100%);
+      --bubble-ai-bg: rgba(12, 34, 64, 0.84);
+      --bubble-ai-border: rgba(250, 204, 21, 0.36);
+      --bubble-ai-text: #fef9c3;
+      --bubble-user-text: #ffffff;
+    }
+    body[data-custom-concept="newyear"] .msg.user {
+      background: linear-gradient(135deg, #0284c7, #ca8a04);
+    }
+
+    body[data-custom-concept="space"] {
+      --bg-glow-1: rgba(99, 102, 241, 0.34);
+      --bg-glow-2: rgba(56, 189, 248, 0.24);
+      --bg-base: linear-gradient(160deg, #040612 0%, #0b1029 55%, #060918 100%);
+      --bubble-ai-bg: rgba(15, 23, 52, 0.84);
+      --bubble-ai-border: rgba(129, 140, 248, 0.34);
+      --bubble-ai-text: #e0e7ff;
+    }
+
+    body[data-custom-concept="custom"] {
+      --bg-glow-1: var(--concept-glow-1, rgba(56, 189, 248, 0.3));
+      --bg-glow-2: var(--concept-glow-2, rgba(168, 85, 247, 0.25));
+      --bg-base: var(--concept-bg, linear-gradient(160deg, #071326 0%, #0f2547 55%, #09172e 100%));
+      --bubble-ai-bg: var(--concept-bubble-bg, rgba(15, 34, 66, 0.84));
+      --bubble-ai-border: var(--concept-bubble-border, rgba(125, 211, 252, 0.34));
+      --bubble-ai-text: var(--concept-text, #f0f9ff);
+    }
+
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
     html {
       width: 100%;
@@ -154,6 +203,190 @@
       transition: background 0.35s ease;
     }
 
+    /* Özel Konsept Atmosfer Efekti (Arka Plan Katmanı) */
+    #conceptAtmosphereLayer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 2;
+      opacity: 0;
+      transition: opacity 0.35s ease;
+      overflow: hidden;
+    }
+    body[data-custom-concept]:not([data-custom-concept="none"]) #conceptAtmosphereLayer {
+      opacity: 1;
+    }
+    .concept-banner-tag {
+      position: fixed;
+      top: 62px;
+      right: 16px;
+      z-index: 22;
+      display: none;
+      align-items: center;
+      gap: 7px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      background: rgba(9, 15, 30, 0.82);
+      border: 1px solid rgba(125, 211, 252, 0.35);
+      color: #e0f2fe;
+      backdrop-filter: blur(10px);
+      pointer-events: none;
+    }
+    body[data-custom-concept]:not([data-custom-concept="none"]) .concept-banner-tag {
+      display: inline-flex;
+    }
+
+    /* Admin Panel Overlay (Full Mavi + Akan Hacker/Kod Yazıları + Lacivert Metinler) */
+    #adminModalOverlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 78;
+      padding: 16px;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(165deg, #0284c7 0%, #0369a1 45%, #075985 100%);
+      overflow: hidden;
+    }
+    #adminModalOverlay.open {
+      display: flex;
+    }
+    #adminMatrixCanvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 1;
+      opacity: 0.72;
+      pointer-events: none;
+    }
+    .admin-panel-card {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      max-width: 720px;
+      background: rgba(186, 230, 253, 0.9);
+      backdrop-filter: blur(14px);
+      border: 2px solid #0c4a6e;
+      box-shadow: 0 24px 64px rgba(3, 105, 161, 0.55), inset 0 0 0 1px rgba(255, 255, 255, 0.5);
+      border-radius: 22px;
+      padding: 22px;
+      color: #082f49;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      animation: modalPop 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .admin-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      border-bottom: 1px solid rgba(12, 74, 110, 0.28);
+      padding-bottom: 10px;
+    }
+    .admin-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: #0c4a6e;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+    .admin-sub {
+      font-size: 0.83rem;
+      font-weight: 600;
+      color: #0e4a6e;
+      line-height: 1.45;
+    }
+    .admin-input-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    #adminConceptInput {
+      flex: 1;
+      min-width: 210px;
+      background: rgba(240, 249, 255, 0.95);
+      border: 1.8px solid #0369a1;
+      border-radius: 13px;
+      padding: 11px 14px;
+      color: #082f49;
+      font-size: 0.94rem;
+      font-weight: 700;
+      outline: none;
+    }
+    #adminConceptInput::placeholder {
+      color: #0369a1;
+      opacity: 0.65;
+    }
+    .admin-btn {
+      border: 1.5px solid #0c4a6e;
+      border-radius: 12px;
+      padding: 10px 15px;
+      font-size: 0.84rem;
+      font-weight: 800;
+      cursor: pointer;
+      color: #082f49;
+      background: #7dd3fc;
+      transition: all 0.15s ease;
+    }
+    .admin-btn:hover {
+      background: #38bdf8;
+      transform: translateY(-1px);
+    }
+    .admin-btn.primary {
+      background: #0c4a6e;
+      color: #e0f2fe;
+    }
+    .admin-btn.primary:hover {
+      background: #082f49;
+    }
+    .admin-btn.danger {
+      background: #bae6fd;
+      color: #1e3a8a;
+      border-color: #1e3a8a;
+    }
+    .admin-btn.danger:hover {
+      background: #93c5fd;
+    }
+    .admin-active-box {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      background: rgba(125, 211, 252, 0.55);
+      border: 1px solid rgba(12, 74, 110, 0.3);
+      border-radius: 13px;
+      padding: 10px 13px;
+      font-size: 0.83rem;
+      font-weight: 700;
+      color: #082f49;
+    }
+    .admin-presets {
+      display: flex;
+      gap: 7px;
+      flex-wrap: wrap;
+    }
+    .admin-chip {
+      border: 1px solid #0369a1;
+      background: rgba(224, 242, 254, 0.85);
+      color: #0c4a6e;
+      font-size: 0.77rem;
+      font-weight: 700;
+      padding: 5px 11px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .admin-chip:hover {
+      background: #38bdf8;
+      color: #082f49;
+    }
+
     /* Şık Kilit & Uyarı/Onay Modal Ekranları */
     .themed-modal-overlay {
       display: none;
@@ -170,10 +403,10 @@
       transition: background 0.35s ease;
     }
     #pinModalOverlay {
-      z-index: 80;
+      z-index: 85;
     }
     #dialogModalOverlay {
-      z-index: 90;
+      z-index: 95;
     }
     .themed-modal-overlay.open {
       display: flex;
@@ -827,6 +1060,8 @@
 
     /* Sağ Ana Alan */
     .main-shell {
+      position: relative;
+      z-index: 5;
       flex: 1;
       min-width: 0;
       display: flex;
@@ -1008,6 +1243,16 @@
       border-color: transparent;
       box-shadow: 0 4px 14px rgba(37, 99, 235, 0.35);
     }
+    .admin-trigger-btn {
+      border-color: rgba(56, 189, 248, 0.55);
+      background: linear-gradient(135deg, rgba(14, 165, 233, 0.28), rgba(30, 64, 175, 0.35));
+      color: #e0f2fe;
+    }
+    .admin-trigger-btn:hover {
+      background: linear-gradient(135deg, #0284c7, #1d4ed8);
+      border-color: #7dd3fc;
+      color: #ffffff;
+    }
 
     #chat {
       flex: 1;
@@ -1048,14 +1293,16 @@
     }
     .user {
       background: var(--user-grad);
+      color: var(--bubble-user-text);
       align-self: flex-end;
       border-bottom-right-radius: 5px;
       box-shadow: 0 6px 18px rgba(15, 23, 42, 0.35);
     }
     .ai {
-      background: rgba(30, 41, 59, 0.78);
+      background: var(--bubble-ai-bg);
+      color: var(--bubble-ai-text);
       backdrop-filter: blur(10px);
-      border: 1px solid rgba(148, 163, 184, 0.16);
+      border: 1px solid var(--bubble-ai-border);
       align-self: flex-start;
       border-bottom-left-radius: 5px;
     }
@@ -1515,7 +1762,55 @@
     }
   </style>
 </head>
-<body class="mode-pc" data-theme="cosmic">
+<body class="mode-pc" data-theme="cosmic" data-custom-concept="none">
+  <canvas id="conceptAtmosphereLayer"></canvas>
+  <div id="conceptBannerTag" class="concept-banner-tag"></div>
+
+  <!-- Admin Panel Modal (Mavi Arka Plan + Akan Kodlar + Lacivert Yazılar) -->
+  <div id="adminModalOverlay" role="dialog" aria-modal="true" aria-labelledby="adminModalTitle">
+    <canvas id="adminMatrixCanvas"></canvas>
+    <div class="admin-panel-card">
+      <div class="admin-header">
+        <div class="admin-title-wrap">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M4 17l6-6-6-6M12 19h8" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <span id="adminModalTitle">VYN ADMIN PANEL</span>
+        </div>
+        <button type="button" class="admin-btn" onclick="closeAdminModal()">Kapat</button>
+      </div>
+
+      <div class="admin-sub">
+        İstediğin konsepti veya temayı yaz (örneğin <b>halloween</b>, <b>yılbaşı</b>, <b>noel</b>, <b>uzay</b>). Tüm konuşmalar ve arka plan o atmosfere dönüşür; üstteki tema rengini değiştirirsen sadece renk değişir, yazdığın özel konsept korunur.
+      </div>
+
+      <div class="admin-input-row">
+        <input
+          type="text"
+          id="adminConceptInput"
+          placeholder="Örn: halloween, yılbaşı, noel veya dilediğin tema..."
+          onkeydown="handleAdminInputKey(event)"
+        />
+        <button type="button" class="admin-btn primary" onclick="applyAdminConcept()">Uygula</button>
+        <button type="button" class="admin-btn danger" onclick="deleteActiveConcept()">Temayı Sil</button>
+        <button type="button" class="admin-btn" onclick="resetAdminPanel()">Sıfırla</button>
+      </div>
+
+      <div class="admin-presets">
+        <button type="button" class="admin-chip" onclick="quickAdminConcept('halloween')">🎃 Halloween</button>
+        <button type="button" class="admin-chip" onclick="quickAdminConcept('yılbaşı')">🎆 Yılbaşı</button>
+        <button type="button" class="admin-chip" onclick="quickAdminConcept('noel')">❄️ Noel</button>
+        <button type="button" class="admin-chip" onclick="quickAdminConcept('uzay')">🌌 Uzay</button>
+        <button type="button" class="admin-chip" onclick="quickAdminConcept('okyanus')">🌊 Okyanus</button>
+      </div>
+
+      <div class="admin-active-box">
+        <span id="adminActiveStatus">Aktif Özel Tema: Yok (Standart)</span>
+        <span id="adminSavedListText">Kayıtlı Özel Tema: Yok</span>
+      </div>
+    </div>
+  </div>
+
   <!-- İnteraktif Dünya Haritası & Yer Keşif Ekranı -->
   <div id="worldModalOverlay" role="dialog" aria-modal="true" aria-labelledby="worldModalTitle">
     <div class="world-modal-shell">
@@ -1751,6 +2046,12 @@
           </svg>
           <span id="worldBtnLabel">Harita</span>
         </button>
+        <button id="adminPanelBtn" type="button" class="action-pill-btn admin-trigger-btn" onclick="openAdminModal()" title="Admin Panel">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M4 17l6-6-6-6M12 19h8" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <span>Admin Panel</span>
+        </button>
         <div id="headerSub" class="header-sub">Sohbet, İşlem & Bilgi Asistanı</div>
       </div>
     </header>
@@ -1828,8 +2129,8 @@
   </div>
 
   <script>
-    const STORAGE_KEY = 'vyn_ai_persistent_state_v2';
-    const LEGACY_STORAGE_KEY = 'vyn_ai_persistent_state_v1';
+    const STORAGE_KEY = 'vyn_ai_persistent_state_v3';
+    const LEGACY_STORAGE_KEYS = ['vyn_ai_persistent_state_v2', 'vyn_ai_persistent_state_v1'];
     const MAX_SLOTS = 12;
     const MAX_PIN_LENGTH = 6;
     const REQUEST_TIMEOUT_MS = 45000;
@@ -1855,6 +2156,13 @@
     const worldPhotoCard = document.getElementById('worldPhotoCard');
     const worldPlacePhoto = document.getElementById('worldPlacePhoto');
     const worldPlaceDesc = document.getElementById('worldPlaceDesc');
+    const adminModalOverlay = document.getElementById('adminModalOverlay');
+    const adminConceptInput = document.getElementById('adminConceptInput');
+    const adminActiveStatus = document.getElementById('adminActiveStatus');
+    const adminSavedListText = document.getElementById('adminSavedListText');
+    const conceptBannerTag = document.getElementById('conceptBannerTag');
+    const conceptAtmosphereCanvas = document.getElementById('conceptAtmosphereLayer');
+    const adminMatrixCanvas = document.getElementById('adminMatrixCanvas');
     const sidebarNewLabel = document.getElementById('sidebarNewLabel');
     const sidebarTitle = document.getElementById('sidebarTitle');
     const sidebarFoot = document.getElementById('sidebarFoot');
@@ -1899,6 +2207,8 @@
     let currentDevice = 'pc';
     let currentTheme = 'cosmic';
     let currentThinkingMode = 'logical';
+    let activeCustomConcept = null; // { rawLabel, modeKey, glow1, glow2, bg, bubbleBg, bubbleBorder, textColor, particles }
+    let savedCustomConcepts = [];
     let activeAbortController = null;
     let isGeneratingReply = false;
     let pendingPinAction = null;
@@ -1911,6 +2221,334 @@
     let worldLabelLayer = null;
     let activeWorldLayer = 'satellite';
 
+    let adminMatrixAnimId = null;
+    let atmosphereAnimId = null;
+    let atmosphereParticles = [];
+
+    /* Yazım Hatasına Dayanıklı Normalizasyon & Kavram Eşleştirme */
+    function normalizeTypos(input) {
+      return (input || '')
+        .toLocaleLowerCase('tr')
+        .replace(/ı/g, 'i')
+        .replace(/ğ/g, 'g')
+        .replace(/ü/g, 'u')
+        .replace(/ş/g, 's')
+        .replace(/ö/g, 'o')
+        .replace(/ç/g, 'c')
+        .replace(/[^a-z0-9\s]/g, ' ')
+        .replace(/(.)\1+/g, '$1')
+        .replace(/\s+/g, ' ')
+        .trim();
+    }
+
+    function levenshteinDistance(a, b) {
+      if (a === b) return 0;
+      if (!a.length) return b.length;
+      if (!b.length) return a.length;
+      const dp = Array.from({ length: a.length + 1 }, () => new Array(b.length + 1).fill(0));
+      for (let i = 0; i <= a.length; i++) dp[i][0] = i;
+      for (let j = 0; j <= b.length; j++) dp[0][j] = j;
+      for (let i = 1; i <= a.length; i++) {
+        for (let j = 1; j <= b.length; j++) {
+          const cost = a[i - 1] === b[j - 1] ? 0 : 1;
+          dp[i][j] = Math.min(
+            dp[i - 1][j] + 1,
+            dp[i][j - 1] + 1,
+            dp[i - 1][j - 1] + cost
+          );
+        }
+      }
+      return dp[a.length][b.length];
+    }
+
+    function fuzzyTokenMatch(text, keywords) {
+      const norm = normalizeTypos(text);
+      if (!norm) return false;
+      const tokens = norm.split(' ');
+      for (const kw of keywords) {
+        const kNorm = normalizeTypos(kw);
+        if (!kNorm) continue;
+        if (norm.includes(kNorm)) return true;
+        for (const tok of tokens) {
+          if (tok.length >= 3 && kNorm.length >= 3) {
+            const maxDist = Math.max(1, Math.floor(kNorm.length * 0.35));
+            if (levenshteinDistance(tok, kNorm) <= maxDist) return true;
+          }
+        }
+      }
+      return false;
+    }
+
+    function buildConceptConfig(rawText) {
+      const trimmed = (rawText || '').trim();
+      const norm = normalizeTypos(trimmed);
+
+      if (fuzzyTokenMatch(norm, ['halloween', 'halowen', 'cadilar', 'cadi', 'kabak', 'korku', 'hayalet'])) {
+        return {
+          rawLabel: trimmed,
+          modeKey: 'halloween',
+          glow1: 'rgba(249, 115, 22, 0.36)',
+          glow2: 'rgba(147, 51, 234, 0.3)',
+          bg: 'linear-gradient(160deg, #0d0714 0%, #1d0e28 52%, #170b06 100%)',
+          bubbleBg: 'rgba(34, 17, 45, 0.85)',
+          bubbleBorder: 'rgba(251, 146, 60, 0.38)',
+          textColor: '#ffedd5',
+          glyphs: ['🎃', '👻', '🦇', '🕸️']
+        };
+      }
+
+      if (fuzzyTokenMatch(norm, ['yilbasi', 'yil basi', 'yeni yil', 'yeniyil', 'noel', 'christmas', 'kar'])) {
+        return {
+          rawLabel: trimmed,
+          modeKey: 'newyear',
+          glow1: 'rgba(250, 204, 21, 0.3)',
+          glow2: 'rgba(56, 189, 248, 0.3)',
+          bg: 'linear-gradient(160deg, #071326 0%, #0b2242 52%, #09152b 100%)',
+          bubbleBg: 'rgba(12, 34, 64, 0.85)',
+          bubbleBorder: 'rgba(250, 204, 21, 0.38)',
+          textColor: '#fef9c3',
+          glyphs: ['❄️', '✨', '🎆', '🎄']
+        };
+      }
+
+      if (fuzzyTokenMatch(norm, ['uzay', 'galaksi', 'yildiz', 'gezegen', 'nasa', 'evren'])) {
+        return {
+          rawLabel: trimmed,
+          modeKey: 'space',
+          glow1: 'rgba(99, 102, 241, 0.35)',
+          glow2: 'rgba(56, 189, 248, 0.25)',
+          bg: 'linear-gradient(160deg, #040612 0%, #0b1029 55%, #060918 100%)',
+          bubbleBg: 'rgba(15, 23, 52, 0.85)',
+          bubbleBorder: 'rgba(129, 140, 248, 0.36)',
+          textColor: '#e0e7ff',
+          glyphs: ['✦', '🪐', '✨', '·']
+        };
+      }
+
+      let hash = 0;
+      for (let i = 0; i < norm.length; i++) {
+        hash = (hash * 31 + norm.charCodeAt(i)) % 360;
+      }
+      const hue1 = hash;
+      const hue2 = (hash + 55) % 360;
+
+      return {
+        rawLabel: trimmed,
+        modeKey: 'custom',
+        glow1: `hsla(${hue1}, 88%, 58%, 0.32)`,
+        glow2: `hsla(${hue2}, 86%, 55%, 0.26)`,
+        bg: `linear-gradient(160deg, hsl(${hue1}, 45%, 8%) 0%, hsl(${hue2}, 42%, 14%) 55%, hsl(${hue1}, 40%, 9%) 100%)`,
+        bubbleBg: `hsla(${hue1}, 42%, 16%, 0.85)`,
+        bubbleBorder: `hsla(${hue2}, 82%, 68%, 0.38)`,
+        textColor: `hsl(${hue2}, 95%, 94%)`,
+        glyphs: ['◆', '✦', '●', '◈']
+      };
+    }
+
+    function initAtmosphereParticles() {
+      const w = window.innerWidth;
+      const h = window.innerHeight;
+      conceptAtmosphereCanvas.width = w;
+      conceptAtmosphereCanvas.height = h;
+      if (!activeCustomConcept) {
+        atmosphereParticles = [];
+        return;
+      }
+      const glyphs = activeCustomConcept.glyphs || ['✦'];
+      atmosphereParticles = Array.from({ length: 24 }, (_, idx) => ({
+        x: Math.random() * w,
+        y: Math.random() * h,
+        vy: 0.45 + Math.random() * 1.15,
+        vx: (Math.random() - 0.5) * 0.6,
+        size: 13 + Math.random() * 10,
+        glyph: glyphs[idx % glyphs.length],
+        alpha: 0.25 + Math.random() * 0.45
+      }));
+    }
+
+    function startAtmosphereLoop() {
+      if (atmosphereAnimId) {
+        cancelAnimationFrame(atmosphereAnimId);
+        atmosphereAnimId = null;
+      }
+      if (!activeCustomConcept) return;
+      initAtmosphereParticles();
+      const ctx = conceptAtmosphereCanvas.getContext('2d');
+      if (!ctx) return;
+
+      function step() {
+        if (!activeCustomConcept) return;
+        ctx.clearRect(0, 0, conceptAtmosphereCanvas.width, conceptAtmosphereCanvas.height);
+        for (const p of atmosphereParticles) {
+          p.y += p.vy;
+          p.x += p.vx;
+          if (p.y > conceptAtmosphereCanvas.height + 24) {
+            p.y = -24;
+            p.x = Math.random() * conceptAtmosphereCanvas.width;
+          }
+          if (p.x < -24) p.x = conceptAtmosphereCanvas.width + 24;
+          if (p.x > conceptAtmosphereCanvas.width + 24) p.x = -24;
+
+          ctx.save();
+          ctx.globalAlpha = p.alpha;
+          ctx.font = `${Math.round(p.size)}px system-ui, sans-serif`;
+          ctx.fillStyle = '#f8fafc';
+          ctx.fillText(p.glyph, p.x, p.y);
+          ctx.restore();
+        }
+        atmosphereAnimId = requestAnimationFrame(step);
+      }
+      atmosphereAnimId = requestAnimationFrame(step);
+    }
+
+    function applyCustomConcept(conceptCfg, persist = true) {
+      if (!conceptCfg || !conceptCfg.rawLabel) {
+        activeCustomConcept = null;
+        document.body.setAttribute('data-custom-concept', 'none');
+        document.body.style.removeProperty('--concept-glow-1');
+        document.body.style.removeProperty('--concept-glow-2');
+        document.body.style.removeProperty('--concept-bg');
+        document.body.style.removeProperty('--concept-bubble-bg');
+        document.body.style.removeProperty('--concept-bubble-border');
+        document.body.style.removeProperty('--concept-text');
+        conceptBannerTag.textContent = '';
+        if (atmosphereAnimId) {
+          cancelAnimationFrame(atmosphereAnimId);
+          atmosphereAnimId = null;
+        }
+        const actx = conceptAtmosphereCanvas.getContext('2d');
+        if (actx) actx.clearRect(0, 0, conceptAtmosphereCanvas.width, conceptAtmosphereCanvas.height);
+      } else {
+        activeCustomConcept = conceptCfg;
+        document.body.setAttribute('data-custom-concept', conceptCfg.modeKey || 'custom');
+        document.body.style.setProperty('--concept-glow-1', conceptCfg.glow1);
+        document.body.style.setProperty('--concept-glow-2', conceptCfg.glow2);
+        document.body.style.setProperty('--concept-bg', conceptCfg.bg);
+        document.body.style.setProperty('--concept-bubble-bg', conceptCfg.bubbleBg);
+        document.body.style.setProperty('--concept-bubble-border', conceptCfg.bubbleBorder);
+        document.body.style.setProperty('--concept-text', conceptCfg.textColor);
+        conceptBannerTag.textContent = `${conceptCfg.glyphs?.[0] || '✦'} ${conceptCfg.rawLabel}`;
+        startAtmosphereLoop();
+      }
+      refreshAdminStatusUI();
+      if (persist) saveState();
+    }
+
+    function refreshAdminStatusUI() {
+      if (activeCustomConcept) {
+        adminActiveStatus.textContent = `Aktif Özel Tema: ${activeCustomConcept.rawLabel}`;
+      } else {
+        adminActiveStatus.textContent = 'Aktif Özel Tema: Yok (Standart)';
+      }
+
+      if (savedCustomConcepts.length > 0) {
+        adminSavedListText.textContent = `Kayıtlı Özel Temalar: ${savedCustomConcepts.map(c => c.rawLabel).join(', ')}`;
+      } else {
+        adminSavedListText.textContent = 'Kayıtlı Özel Tema: Yok';
+      }
+    }
+
+    function startAdminMatrixRain() {
+      stopAdminMatrixRain();
+      const ctx = adminMatrixCanvas.getContext('2d');
+      if (!ctx) return;
+
+      function resizeCanvas() {
+        adminMatrixCanvas.width = adminModalOverlay.clientWidth || window.innerWidth;
+        adminMatrixCanvas.height = adminModalOverlay.clientHeight || window.innerHeight;
+      }
+      resizeCanvas();
+
+      const fontSize = 15;
+      const columns = Math.max(12, Math.floor(adminMatrixCanvas.width / fontSize));
+      const drops = Array.from({ length: columns }, () => Math.random() * 40);
+      const snippets = [
+        '01', '10', 'VYN', 'ROOT', 'SYS', 'NET', 'HEX', '0xFF', 'SSH', 'NODE', 'TLS', 'AI'
+      ];
+
+      function drawFrame() {
+        if (!adminModalOverlay.classList.contains('open')) return;
+        ctx.fillStyle = 'rgba(2, 132, 199, 0.14)';
+        ctx.fillRect(0, 0, adminMatrixCanvas.width, adminMatrixCanvas.height);
+
+        ctx.font = `700 ${fontSize}px ui-monospace, SFMono-Regular, Menlo, monospace`;
+        for (let i = 0; i < drops.length; i++) {
+          const text = snippets[(i + Math.floor(drops[i])) % snippets.length];
+          const x = i * fontSize;
+          const y = drops[i] * fontSize;
+
+          ctx.fillStyle = i % 3 === 0 ? '#1e3a8a' : '#0c4a6e';
+          ctx.fillText(text, x, y);
+
+          if (y > adminMatrixCanvas.height && Math.random() > 0.975) {
+            drops[i] = 0;
+          }
+          drops[i] += 0.55;
+        }
+        adminMatrixAnimId = requestAnimationFrame(drawFrame);
+      }
+
+      adminMatrixAnimId = requestAnimationFrame(drawFrame);
+    }
+
+    function stopAdminMatrixRain() {
+      if (adminMatrixAnimId) {
+        cancelAnimationFrame(adminMatrixAnimId);
+        adminMatrixAnimId = null;
+      }
+    }
+
+    function openAdminModal() {
+      adminModalOverlay.classList.add('open');
+      refreshAdminStatusUI();
+      startAdminMatrixRain();
+      setTimeout(() => adminConceptInput.focus(), 40);
+    }
+
+    function closeAdminModal() {
+      stopAdminMatrixRain();
+      adminModalOverlay.classList.remove('open');
+    }
+
+    function handleAdminInputKey(e) {
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        applyAdminConcept();
+      } else if (e.key === 'Escape') {
+        e.preventDefault();
+        closeAdminModal();
+      }
+    }
+
+    function quickAdminConcept(label) {
+      adminConceptInput.value = label;
+      applyAdminConcept();
+    }
+
+    function applyAdminConcept() {
+      const val = adminConceptInput.value.trim();
+      if (!val) return;
+      const cfg = buildConceptConfig(val);
+      savedCustomConcepts = [
+        cfg,
+        ...savedCustomConcepts.filter(item => normalizeTypos(item.rawLabel) !== normalizeTypos(cfg.rawLabel))
+      ].slice(0, 8);
+      applyCustomConcept(cfg, true);
+    }
+
+    function deleteActiveConcept() {
+      if (!activeCustomConcept) return;
+      const targetNorm = normalizeTypos(activeCustomConcept.rawLabel);
+      savedCustomConcepts = savedCustomConcepts.filter(item => normalizeTypos(item.rawLabel) !== targetNorm);
+      applyCustomConcept(savedCustomConcepts[0] || null, true);
+    }
+
+    function resetAdminPanel() {
+      adminConceptInput.value = '';
+      savedCustomConcepts = [];
+      applyCustomConcept(null, true);
+    }
+
     function syncViewportHeight() {
       const vv = window.visualViewport;
       const heightPx = vv ? Math.round(vv.height) : window.innerHeight;
@@ -1918,6 +2556,10 @@
       document.body.style.top = '0px';
       document.body.style.height = `${heightPx}px`;
       document.body.style.maxHeight = `${heightPx}px`;
+
+      if (activeCustomConcept) {
+        initAtmosphereParticles();
+      }
 
       const keyboardLikelyOpen =
         document.activeElement === inp &&
@@ -1941,7 +2583,7 @@
     inp.addEventListener('blur', () => setTimeout(syncViewportHeight, 100));
 
     const RESPONSE_STYLE_RULE =
-      "RESPONSE STYLE & COMPLETENESS RULE: Reply fast, concisely, and directly without unnecessary fluff or overly long paragraphs. However, NEVER cut off or end a response prematurely mid-sentence or mid-thought unless the user explicitly stops it; always finish your point cleanly. Stay aligned with the active conversation topic and do not jump to random unrelated subjects unless relevant or asked.";
+      "INTELLIGENCE, TYPO TOLERANCE & COMPLETENESS RULE: You are an advanced, sharp, and helpful assistant. Tolerate typos, missing accents, keyboard slips, or informal phrasing effortlessly—always infer the user's true intent accurately without pointing out or mocking their spelling mistakes. Reply clearly, concisely, and thoroughly without cutting off mid-sentence or mid-thought unless stopped. Stay aligned with the active conversation topic.";
 
     const langUI = {
       tr: {
@@ -1991,7 +2633,7 @@
         stoppedMsg: "Yanıt durduruldu.",
         timeoutMsg: "Yanıt süresi uzadı, tekrar deneyebilirsin.",
         langName: "Turkish",
-        langLockRule: "MANDATORY LANGUAGE LOCK: Understand the user's message even if it is written in another language, but write 100% of your reply strictly in Turkish (Türkçe). Do NOT use any other language.",
+        langLockRule: "MANDATORY LANGUAGE LOCK: Understand the user's message even if it is written in another language or contains heavy typos, but write 100% of your reply strictly in Turkish (Türkçe). Do NOT use any other language.",
         thinkLabels: { fast: "Hızlı", logical: "Mantıklı", planned: "Planlı" },
         thinkInstructions: {
           fast: "Çok hızlı, kısa, net ve doğrudan sonuca odaklanan, eksiksiz bir yanıt ver.",
@@ -2071,7 +2713,7 @@
         stoppedMsg: "Response stopped.",
         timeoutMsg: "The response took too long, please try again.",
         langName: "English",
-        langLockRule: "MANDATORY LANGUAGE LOCK: Understand the user's message even if written in Turkish or any other language, but write 100% of your reply strictly in English. Never reply in Turkish or any other language.",
+        langLockRule: "MANDATORY LANGUAGE LOCK: Understand the user's message even if written with typos or in another language, but write 100% of your reply strictly in English.",
         thinkLabels: { fast: "Fast", logical: "Logical", planned: "Planned" },
         thinkInstructions: {
           fast: "Give a fast, short, clear, direct, and complete answer.",
@@ -2151,7 +2793,7 @@
         stoppedMsg: "Réponse arrêtée.",
         timeoutMsg: "La réponse a pris trop de temps, veuillez réessayer.",
         langName: "French",
-        langLockRule: "MANDATORY LANGUAGE LOCK: Understand the user's message even if written in Turkish, English, or another language, but write 100% of your reply strictly in French (Français). Never reply in Turkish, English, or any other language.",
+        langLockRule: "MANDATORY LANGUAGE LOCK: Understand the user's message even with typos, but write 100% of your reply strictly in French.",
         thinkLabels: { fast: "Rapide", logical: "Logique", planned: "Planifié" },
         thinkInstructions: {
           fast: "Donne une réponse rapide, courte, claire, directe et complète.",
@@ -2231,7 +2873,7 @@
         stoppedMsg: "Respuesta detenida.",
         timeoutMsg: "La respuesta tardó demasiado, inténtalo de nuevo.",
         langName: "Spanish",
-        langLockRule: "MANDATORY LANGUAGE LOCK: Understand the user's message even if written in Turkish, English, French, or another language, but write 100% of your reply strictly in Spanish (Español). Never reply in Turkish, English, or any other language.",
+        langLockRule: "MANDATORY LANGUAGE LOCK: Understand the user's message even with typos, but write 100% of your reply strictly in Spanish.",
         thinkLabels: { fast: "Rápido", logical: "Lógico", planned: "Planificado" },
         thinkInstructions: {
           fast: "Da una respuesta rápida, corta, clara, directa y completa.",
@@ -2311,7 +2953,7 @@
         stoppedMsg: "Response stopped.",
         timeoutMsg: "The response took too long, please try again.",
         langName: "Auto-Detect (User Language)",
-        langLockRule: "AUTO-DETECT LANGUAGE MODE: Detect the exact language of the user's message and reply 100% in that same language. Always respond in the language the user spoke or wrote, even when switching languages.",
+        langLockRule: "AUTO-DETECT LANGUAGE MODE: Understand the user's message even with typos and reply 100% in that same language.",
         thinkLabels: { fast: "Fast", logical: "Logical", planned: "Planned" },
         thinkInstructions: {
           fast: "Give a fast, short, clear, direct, and complete answer in the user's language.",
@@ -2360,23 +3002,17 @@
 
       worldSatLayer = L.tileLayer(
         'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',
-        {
-          attribution: 'Esri World Imagery'
-        }
+        { attribution: 'Esri World Imagery' }
       );
 
       worldLabelLayer = L.tileLayer(
         'https://services.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}',
-        {
-          attribution: 'Labels'
-        }
+        { attribution: 'Labels' }
       );
 
       worldStreetLayer = L.tileLayer(
         'https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',
-        {
-          attribution: 'OpenStreetMap'
-        }
+        { attribution: 'OpenStreetMap' }
       );
 
       worldSatLayer.addTo(worldMapInstance);
@@ -2482,9 +3118,7 @@
         if (res.ok && data.reply) {
           worldPlaceDesc.textContent = data.reply;
         }
-      } catch {
-        // Yapay zeka yanıtı alınamazsa mevcut konum özeti korunur
-      }
+      } catch {}
     }
 
     async function inspectWorldCoordinates(lat, lng, explicitLabel) {
@@ -2626,6 +3260,11 @@
     });
 
     document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && adminModalOverlay.classList.contains('open')) {
+        e.preventDefault();
+        closeAdminModal();
+        return;
+      }
       if (e.key === 'Escape' && worldModalOverlay.classList.contains('open')) {
         e.preventDefault();
         closeWorldModal();
@@ -2776,16 +3415,16 @@
     }
 
     function buildCreatorIdentityRule(userText) {
-      const normalized = (userText || '').toLocaleLowerCase('tr');
+      const normalized = normalizeTypos(userText);
       const asksCreator =
-        /\b(kim\s+(yaptı|yapti|kodladı|kodladi|geliştirdi|gelistirdi|üretti|uretti|tasarladı|tasarladi|kurdu|oluşturdu|olusturdu))\b/i.test(normalized) ||
-        /\b(yapımcın|yapimcin|geliştiricin|gelistiricin|sahibin|yaratıcın|yaraticin|kimin\s+ürünü|kimin\s+urunu)\b/i.test(normalized) ||
+        /\b(kim\s+(yapti|kodladi|gelistirdi|uretti|tasarladi|kurdu|olusturdu))\b/i.test(normalized) ||
+        /\b(yapimcin|gelistiricin|sahibin|yaraticin|kimin\s+urunu)\b/i.test(normalized) ||
         /\b(who\s+(made|created|built|coded|developed)\s+you|who\s+is\s+your\s+(creator|developer|maker))\b/i.test(normalized);
 
       const statesNameUmut =
-        /\b(adım|adim|ismim)\s+(umut(\s+özgür|\s+ozgur)?)\b/i.test(normalized) ||
-        /\bben\s+(umut(\s+özgür|\s+ozgur)?)\b/i.test(normalized) ||
-        /\b(my\s+name\s+is|i\s+am|i'm)\s+(umut(\s+özgür|\s+ozgur)?)\b/i.test(normalized);
+        /\b(adim|ismim)\s+(umut(\s+ozgur)?)\b/i.test(normalized) ||
+        /\bben\s+(umut(\s+ozgur)?)\b/i.test(normalized) ||
+        /\b(my\s+name\s+is|i\s+am|i'm)\s+(umut(\s+ozgur)?)\b/i.test(normalized);
 
       const rules = [
         "CREATOR IDENTITY RULE: Whenever the user asks who made, created, coded, or developed VYN AI, state clearly that VYN AI was made/coded by Umut Özgür."
@@ -2848,7 +3487,9 @@
           currentLang,
           currentDevice,
           currentTheme,
-          currentThinkingMode
+          currentThinkingMode,
+          activeCustomConcept,
+          savedCustomConcepts
         };
         localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
       } catch (e) {
@@ -2858,7 +3499,16 @@
 
     function loadState() {
       try {
-        const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem(LEGACY_STORAGE_KEY);
+        let raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) {
+          for (const key of LEGACY_STORAGE_KEYS) {
+            const candidate = localStorage.getItem(key);
+            if (candidate) {
+              raw = candidate;
+              break;
+            }
+          }
+        }
         if (!raw) return;
         const parsed = JSON.parse(raw);
         if (Array.isArray(parsed.slots)) {
@@ -2887,6 +3537,10 @@
         if (parsed.currentDevice === 'mobile' || parsed.currentDevice === 'pc') currentDevice = parsed.currentDevice;
         if (parsed.currentTheme) currentTheme = parsed.currentTheme;
         if (parsed.currentThinkingMode) currentThinkingMode = parsed.currentThinkingMode;
+        if (Array.isArray(parsed.savedCustomConcepts)) savedCustomConcepts = parsed.savedCustomConcepts;
+        if (parsed.activeCustomConcept && parsed.activeCustomConcept.rawLabel) {
+          activeCustomConcept = parsed.activeCustomConcept;
+        }
       } catch (e) {
         console.warn('Kayıt yüklenemedi:', e);
       }
@@ -3290,6 +3944,9 @@
       themeSwatches.forEach(btn => {
         btn.classList.toggle('active', btn.dataset.theme === currentTheme);
       });
+      if (activeCustomConcept) {
+        applyCustomConcept(activeCustomConcept, false);
+      }
       saveState();
     }
 
@@ -3562,6 +4219,11 @@
       }
     }
 
+    function buildConceptPromptRule() {
+      if (!activeCustomConcept) return '';
+      return `ACTIVE ADMIN CONCEPT: The user enabled the "${activeCustomConcept.rawLabel}" atmosphere in Admin Panel. Keep answers insightful, smart, and helpful while subtly matching the "${activeCustomConcept.rawLabel}" vibe when natural.`;
+    }
+
     async function regenerateLastReply() {
       if (isGeneratingReply) return;
       const slot = slots[activeSlotIndex];
@@ -3588,11 +4250,13 @@
         (ui.thinkInstructions && ui.thinkInstructions[currentThinkingMode]) || '';
       const langRule = ui.langLockRule || '';
       const creatorRule = buildCreatorIdentityRule(promptText);
+      const conceptRule = buildConceptPromptRule();
       const crossSlotContext = buildCrossSlotContext();
       const lockedHistory = buildLockedHistory(currentLang, priorMessages);
       const outboundMessage = [
         langRule,
         creatorRule,
+        conceptRule,
         RESPONSE_STYLE_RULE,
         crossSlotContext,
         `User message: ${promptText}`,
@@ -3672,11 +4336,13 @@
         (ui.thinkInstructions && ui.thinkInstructions[currentThinkingMode]) || '';
       const langRule = ui.langLockRule || '';
       const creatorRule = buildCreatorIdentityRule(q);
+      const conceptRule = buildConceptPromptRule();
       const crossSlotContext = buildCrossSlotContext();
       const lockedHistory = buildLockedHistory(currentLang);
       const outboundMessage = [
         langRule,
         creatorRule,
+        conceptRule,
         RESPONSE_STYLE_RULE,
         crossSlotContext,
         `User message: ${q}`,
@@ -3758,6 +4424,11 @@
     (function initApp() {
       loadState();
       setTheme(currentTheme);
+      if (activeCustomConcept) {
+        applyCustomConcept(activeCustomConcept, false);
+      } else {
+        refreshAdminStatusUI();
+      }
       setDeviceMode(currentDevice);
       setThinkingMode(currentThinkingMode);
       setLang(currentLang);
