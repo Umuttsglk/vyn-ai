@@ -6,6 +6,8 @@
   <meta name="theme-color" content="#091021" />
   <title>VYN AI</title>
   <link id="faviconLink" rel="icon" type="image/png" href="" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="" />
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
   <script>
     (function () {
       try {
@@ -323,6 +325,305 @@
     }
     .pin-btn-confirm.danger {
       background: linear-gradient(135deg, #f43f5e, #be123c);
+    }
+
+    /* İnteraktif Dünya Haritası & Yer Keşif Ekranı */
+    #worldModalOverlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 75;
+      padding: 14px;
+      align-items: center;
+      justify-content: center;
+      background:
+        radial-gradient(circle at 20% 20%, var(--lock-bg-1), transparent 50%),
+        radial-gradient(circle at 80% 80%, var(--lock-bg-2), transparent 50%),
+        rgba(3, 7, 18, 0.84);
+      backdrop-filter: blur(18px);
+    }
+    #worldModalOverlay.open {
+      display: flex;
+    }
+    .world-modal-shell {
+      width: 100%;
+      max-width: 1180px;
+      height: min(92vh, 820px);
+      background: var(--lock-surface);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 24px;
+      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.65), 0 0 40px var(--lock-bg-2);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      animation: modalPop 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .world-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px 16px;
+      background: rgba(7, 12, 26, 0.78);
+      border-bottom: 1px solid rgba(148, 163, 184, 0.18);
+      flex-wrap: wrap;
+    }
+    .world-brand {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      font-weight: 700;
+      font-size: 0.98rem;
+      color: var(--accent-1);
+      flex-shrink: 0;
+    }
+    .world-search-bar {
+      flex: 1;
+      min-width: 230px;
+      max-width: 560px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(15, 23, 42, 0.88);
+      border: 1px solid rgba(148, 163, 184, 0.28);
+      border-radius: 999px;
+      padding: 4px 5px 4px 14px;
+      transition: border-color 0.18s ease, box-shadow 0.18s ease;
+    }
+    .world-search-bar:focus-within {
+      border-color: var(--accent-1);
+      box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.18);
+    }
+    #worldSearchInput {
+      flex: 1;
+      min-width: 0;
+      background: transparent;
+      border: none;
+      color: #f8fafc;
+      font-size: 0.88rem;
+      outline: none;
+    }
+    #worldSearchInput::placeholder {
+      color: #94a3b8;
+    }
+    .world-search-btn {
+      border: none;
+      background: var(--active-grad);
+      color: #ffffff;
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 7px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      flex-shrink: 0;
+      transition: transform 0.15s ease, opacity 0.18s ease;
+    }
+    .world-search-btn:hover {
+      transform: scale(1.03);
+    }
+    .world-top-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .world-layer-btn {
+      border: 1px solid rgba(148, 163, 184, 0.28);
+      background: rgba(30, 41, 59, 0.72);
+      color: #cbd5e1;
+      font-size: 0.76rem;
+      font-weight: 600;
+      padding: 6px 11px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+    .world-layer-btn.active {
+      color: #ffffff;
+      background: var(--active-grad);
+      border-color: transparent;
+    }
+    .world-close-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 1px solid rgba(148, 163, 184, 0.28);
+      background: rgba(30, 41, 59, 0.78);
+      color: #e2e8f0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+    .world-close-btn:hover {
+      background: rgba(244, 63, 94, 0.24);
+      border-color: #fb7185;
+      color: #ffffff;
+    }
+    .world-body {
+      flex: 1;
+      min-height: 0;
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(300px, 0.95fr);
+    }
+    .world-map-pane {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      min-height: 260px;
+      background: #040914;
+    }
+    #worldLeafletMap {
+      width: 100%;
+      height: 100%;
+      z-index: 1;
+    }
+    .world-map-hint {
+      position: absolute;
+      bottom: 12px;
+      left: 12px;
+      z-index: 500;
+      background: rgba(9, 14, 28, 0.84);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(148, 163, 184, 0.24);
+      color: #cbd5e1;
+      font-size: 0.74rem;
+      padding: 6px 11px;
+      border-radius: 999px;
+      pointer-events: none;
+    }
+    .world-info-pane {
+      border-left: 1px solid rgba(148, 163, 184, 0.18);
+      background: rgba(9, 14, 28, 0.72);
+      padding: 16px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .world-place-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .world-place-title {
+      font-size: 1.08rem;
+      font-weight: 700;
+      color: #f8fafc;
+      line-height: 1.3;
+    }
+    .world-place-coords {
+      margin-top: 3px;
+      font-size: 0.75rem;
+      color: var(--accent-1);
+      font-weight: 600;
+    }
+    .gmaps-link-btn {
+      border: 1px solid rgba(56, 189, 248, 0.4);
+      background: rgba(56, 189, 248, 0.14);
+      color: #e0f2fe;
+      text-decoration: none;
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 6px 11px;
+      border-radius: 999px;
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      flex-shrink: 0;
+      transition: all 0.16s ease;
+    }
+    .gmaps-link-btn:hover {
+      background: var(--active-grad);
+      color: #ffffff;
+      border-color: transparent;
+    }
+    .world-gmaps-frame-wrap {
+      width: 100%;
+      height: 205px;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid rgba(148, 163, 184, 0.24);
+      background: rgba(15, 23, 42, 0.85);
+      position: relative;
+      flex-shrink: 0;
+    }
+    #worldGoogleEmbed {
+      width: 100%;
+      height: 100%;
+      border: 0;
+      display: block;
+    }
+    .world-photo-card {
+      display: none;
+      width: 100%;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid rgba(148, 163, 184, 0.22);
+      background: rgba(15, 23, 42, 0.75);
+      flex-shrink: 0;
+    }
+    .world-photo-card.visible {
+      display: block;
+    }
+    #worldPlacePhoto {
+      width: 100%;
+      height: 155px;
+      object-fit: cover;
+      display: block;
+    }
+    .world-desc-box {
+      background: rgba(30, 41, 59, 0.62);
+      border: 1px solid rgba(148, 163, 184, 0.18);
+      border-radius: 16px;
+      padding: 13px 14px;
+      font-size: 0.86rem;
+      line-height: 1.55;
+      color: #e2e8f0;
+      white-space: pre-wrap;
+    }
+    .world-quick-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .world-chip {
+      border: 1px solid rgba(148, 163, 184, 0.24);
+      background: rgba(30, 41, 59, 0.7);
+      color: #cbd5e1;
+      font-size: 0.74rem;
+      font-weight: 600;
+      padding: 5px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .world-chip:hover {
+      border-color: var(--accent-1);
+      color: #ffffff;
+      background: rgba(56, 189, 248, 0.16);
+    }
+
+    @media (max-width: 820px) {
+      .world-modal-shell {
+        height: 94vh;
+      }
+      .world-body {
+        grid-template-columns: 1fr;
+        grid-template-rows: 46% 54%;
+      }
+      .world-info-pane {
+        border-left: none;
+        border-top: 1px solid rgba(148, 163, 184, 0.18);
+      }
+      .world-gmaps-frame-wrap {
+        height: 165px;
+      }
     }
 
     /* Sol Kenar Çubuğu (12 Sohbet Yuvası) */
@@ -696,6 +997,16 @@
       color: #ffffff;
       background: rgba(148, 163, 184, 0.18);
       border-color: var(--accent-1);
+    }
+    .world-trigger-btn {
+      border-color: rgba(56, 189, 248, 0.42);
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.18), rgba(168, 85, 247, 0.18));
+      color: #f8fafc;
+    }
+    .world-trigger-btn:hover {
+      background: var(--active-grad);
+      border-color: transparent;
+      box-shadow: 0 4px 14px rgba(37, 99, 235, 0.35);
     }
 
     #chat {
@@ -1205,6 +1516,95 @@
   </style>
 </head>
 <body class="mode-pc" data-theme="cosmic">
+  <!-- İnteraktif Dünya Haritası & Yer Keşif Ekranı -->
+  <div id="worldModalOverlay" role="dialog" aria-modal="true" aria-labelledby="worldModalTitle">
+    <div class="world-modal-shell">
+      <div class="world-topbar">
+        <div class="world-brand">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="2"/>
+            <path d="M3.6 9h16.8M3.6 15h16.8M12 3a14.5 14.5 0 0 1 0 18M12 3a14.5 14.5 0 0 0 0 18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+          </svg>
+          <span id="worldModalTitle">VYN Dünya Keşfi</span>
+        </div>
+
+        <div class="world-search-bar">
+          <input
+            type="text"
+            id="worldSearchInput"
+            placeholder="Merak ettiğiniz yeri yazın..."
+            onkeydown="handleWorldSearchKey(event)"
+          />
+          <button type="button" id="worldSearchBtn" class="world-search-btn" onclick="searchWorldPlace()">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="2.2"/>
+              <path d="m20 20-3.5-3.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+            </svg>
+            <span id="worldSearchBtnLabel">Ara</span>
+          </button>
+        </div>
+
+        <div class="world-top-actions">
+          <button type="button" id="layerSatBtn" class="world-layer-btn active" onclick="setWorldMapLayer('satellite')">Uydu</button>
+          <button type="button" id="layerStreetBtn" class="world-layer-btn" onclick="setWorldMapLayer('street')">Harita</button>
+          <button type="button" class="world-close-btn" onclick="closeWorldModal()" title="Kapat" aria-label="Kapat">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="world-body">
+        <div class="world-map-pane">
+          <div id="worldLeafletMap"></div>
+          <div id="worldMapHint" class="world-map-hint">Fare veya parmakla dünyayı döndürün, yakınlaştırın ya da tıklayın</div>
+        </div>
+
+        <div class="world-info-pane">
+          <div class="world-place-header">
+            <div>
+              <div id="worldPlaceTitle" class="world-place-title">Dünya Genel Görünümü</div>
+              <div id="worldPlaceCoords" class="world-place-coords">20.0000°, 0.0000°</div>
+            </div>
+            <a id="worldGmapsLink" class="gmaps-link-btn" href="https://www.google.com/maps" target="_blank" rel="noopener noreferrer">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M12 21s-6-5.33-6-10a6 6 0 1 1 12 0c0 4.67-6 10-6 10Z" stroke="currentColor" stroke-width="2"/>
+                <circle cx="12" cy="11" r="2.2" stroke="currentColor" stroke-width="2"/>
+              </svg>
+              <span id="worldGmapsLabel">Google Maps'te Aç</span>
+            </a>
+          </div>
+
+          <div class="world-quick-chips">
+            <button type="button" class="world-chip" onclick="quickWorldSearch('İstanbul, Türkiye')">İstanbul</button>
+            <button type="button" class="world-chip" onclick="quickWorldSearch('Kapadokya, Nevşehir')">Kapadokya</button>
+            <button type="button" class="world-chip" onclick="quickWorldSearch('Tokyo, Japonya')">Tokyo</button>
+            <button type="button" class="world-chip" onclick="quickWorldSearch('Paris, Fransa')">Paris</button>
+            <button type="button" class="world-chip" onclick="quickWorldSearch('New York, ABD')">New York</button>
+            <button type="button" class="world-chip" onclick="quickWorldSearch('Piramitler, Giza, Mısır')">Giza Piramitleri</button>
+          </div>
+
+          <div class="world-gmaps-frame-wrap">
+            <iframe
+              id="worldGoogleEmbed"
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade"
+              src="https://maps.google.com/maps?q=20,0&t=k&z=2&output=embed"
+              title="Google Maps Bölge Görünümü"
+            ></iframe>
+          </div>
+
+          <div id="worldPhotoCard" class="world-photo-card">
+            <img id="worldPlacePhoto" src="" alt="Seçilen yerin görünümü" />
+          </div>
+
+          <div id="worldPlaceDesc" class="world-desc-box">Yukarıdaki arama kutusuna merak ettiğiniz herhangi bir şehir, ülke veya tarihi yeri yazıp "Ara" butonuna basın ya da dünya haritasında istediğiniz noktaya tıklayın; hem uydu/harita görüntüsünü hem de öne çıkan özelliklerini göstereyim.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <!-- Temaya Duyarlı Özel Kilit Ekranı -->
   <div id="pinModalOverlay" class="themed-modal-overlay" role="dialog" aria-modal="true" aria-labelledby="pinModalTitle">
     <div class="pin-modal-card">
@@ -1344,6 +1744,13 @@
         </div>
 
         <button id="downloadChatBtn" type="button" class="action-pill-btn" onclick="downloadChatTxt()">İndir</button>
+        <button id="worldExploreBtn" type="button" class="action-pill-btn world-trigger-btn" onclick="openWorldModal()" title="Dünya Haritası & Keşif">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="2"/>
+            <path d="M3.6 9h16.8M3.6 15h16.8M12 3a14.5 14.5 0 0 1 0 18M12 3a14.5 14.5 0 0 0 0 18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+          </svg>
+          <span id="worldBtnLabel">Harita</span>
+        </button>
         <div id="headerSub" class="header-sub">Sohbet, İşlem & Bilgi Asistanı</div>
       </div>
     </header>
@@ -1432,6 +1839,22 @@
     const headerSub = document.getElementById('headerSub');
     const themesLabel = document.getElementById('themesLabel');
     const downloadChatBtn = document.getElementById('downloadChatBtn');
+    const worldBtnLabel = document.getElementById('worldBtnLabel');
+    const worldModalOverlay = document.getElementById('worldModalOverlay');
+    const worldModalTitle = document.getElementById('worldModalTitle');
+    const worldSearchInput = document.getElementById('worldSearchInput');
+    const worldSearchBtnLabel = document.getElementById('worldSearchBtnLabel');
+    const layerSatBtn = document.getElementById('layerSatBtn');
+    const layerStreetBtn = document.getElementById('layerStreetBtn');
+    const worldMapHint = document.getElementById('worldMapHint');
+    const worldPlaceTitle = document.getElementById('worldPlaceTitle');
+    const worldPlaceCoords = document.getElementById('worldPlaceCoords');
+    const worldGmapsLink = document.getElementById('worldGmapsLink');
+    const worldGmapsLabel = document.getElementById('worldGmapsLabel');
+    const worldGoogleEmbed = document.getElementById('worldGoogleEmbed');
+    const worldPhotoCard = document.getElementById('worldPhotoCard');
+    const worldPlacePhoto = document.getElementById('worldPlacePhoto');
+    const worldPlaceDesc = document.getElementById('worldPlaceDesc');
     const sidebarNewLabel = document.getElementById('sidebarNewLabel');
     const sidebarTitle = document.getElementById('sidebarTitle');
     const sidebarFoot = document.getElementById('sidebarFoot');
@@ -1481,6 +1904,13 @@
     let pendingPinAction = null;
     let pendingDialogAction = null;
 
+    let worldMapInstance = null;
+    let worldMarker = null;
+    let worldSatLayer = null;
+    let worldStreetLayer = null;
+    let worldLabelLayer = null;
+    let activeWorldLayer = 'satellite';
+
     function syncViewportHeight() {
       const vv = window.visualViewport;
       const heightPx = vv ? Math.round(vv.height) : window.innerHeight;
@@ -1520,6 +1950,16 @@
         pcMode: "PC Mod",
         mobileMode: "Mobil Mod",
         downloadChat: "İndir",
+        worldBtn: "Harita",
+        worldTitle: "VYN Dünya Keşfi",
+        worldPlaceholder: "Merak ettiğiniz yeri yazın...",
+        worldSearchBtn: "Ara",
+        worldSat: "Uydu",
+        worldStreet: "Harita",
+        worldHint: "Fare veya parmakla dünyayı döndürün, yakınlaştırın ya da tıklayın",
+        worldGmaps: "Google Maps'te Aç",
+        worldSearching: "Konum aranıyor ve özellikleri hazırlanıyor...",
+        worldNotFound: "Bu isimde bir yer bulunamadı, lütfen şehir veya ülke adını biraz daha net yazın.",
         newChat: "Yeni Sohbet",
         savedChats: "Kayıtlı Sohbetler",
         emptySlot: "Boş Yuva",
@@ -1590,6 +2030,16 @@
         pcMode: "PC Mode",
         mobileMode: "Mobile Mode",
         downloadChat: "Save",
+        worldBtn: "Map",
+        worldTitle: "VYN World Explorer",
+        worldPlaceholder: "Type a place you're curious about...",
+        worldSearchBtn: "Search",
+        worldSat: "Satellite",
+        worldStreet: "Map",
+        worldHint: "Drag or pinch to explore the world, or click any location",
+        worldGmaps: "Open in Google Maps",
+        worldSearching: "Locating place and gathering details...",
+        worldNotFound: "Could not find that place, please try a clearer city or country name.",
         newChat: "New Chat",
         savedChats: "Saved Chats",
         emptySlot: "Empty Slot",
@@ -1660,6 +2110,16 @@
         pcMode: "Mode PC",
         mobileMode: "Mode Mobile",
         downloadChat: "Enregistrer",
+        worldBtn: "Carte",
+        worldTitle: "VYN Exploration du Monde",
+        worldPlaceholder: "Écrivez un lieu qui vous intrigue...",
+        worldSearchBtn: "Rechercher",
+        worldSat: "Satellite",
+        worldStreet: "Carte",
+        worldHint: "Faites glisser ou zoomez pour explorer le monde",
+        worldGmaps: "Ouvrir dans Google Maps",
+        worldSearching: "Recherche du lieu et des informations...",
+        worldNotFound: "Lieu introuvable, essayez un nom de ville ou de pays plus précis.",
         newChat: "Nouveau Chat",
         savedChats: "Chats Enregistrés",
         emptySlot: "Emplacement Vide",
@@ -1730,6 +2190,16 @@
         pcMode: "Modo PC",
         mobileMode: "Modo Móvil",
         downloadChat: "Guardar",
+        worldBtn: "Mapa",
+        worldTitle: "VYN Explorador Mundial",
+        worldPlaceholder: "Escribe el lugar que te interesa...",
+        worldSearchBtn: "Buscar",
+        worldSat: "Satélite",
+        worldStreet: "Mapa",
+        worldHint: "Arrastra o haz zoom para explorar el mundo",
+        worldGmaps: "Abrir en Google Maps",
+        worldSearching: "Buscando ubicación y características...",
+        worldNotFound: "No se encontró ese lugar, intenta con un nombre más claro.",
         newChat: "Nuevo Chat",
         savedChats: "Chats Guardados",
         emptySlot: "Espacio Vacío",
@@ -1800,6 +2270,16 @@
         pcMode: "PC Mode",
         mobileMode: "Mobile Mode",
         downloadChat: "Save",
+        worldBtn: "Map",
+        worldTitle: "VYN World Explorer",
+        worldPlaceholder: "Type a place you're curious about...",
+        worldSearchBtn: "Search",
+        worldSat: "Satellite",
+        worldStreet: "Map",
+        worldHint: "Drag or pinch to explore the world, or click any location",
+        worldGmaps: "Open in Google Maps",
+        worldSearching: "Locating place and gathering details...",
+        worldNotFound: "Could not find that place, please try a clearer city or country name.",
         newChat: "New Chat",
         savedChats: "Saved Chats",
         emptySlot: "Empty Slot",
@@ -1866,6 +2346,230 @@
       }
     };
 
+    /* Dünya Haritası ve Keşif Fonksiyonları */
+    function initWorldMapIfNeeded() {
+      if (worldMapInstance || typeof L === 'undefined') return;
+
+      worldMapInstance = L.map('worldLeafletMap', {
+        center: [24, 15],
+        zoom: 2,
+        minZoom: 2,
+        maxZoom: 18,
+        worldCopyJump: true
+      });
+
+      worldSatLayer = L.tileLayer(
+        'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',
+        {
+          attribution: 'Esri World Imagery'
+        }
+      );
+
+      worldLabelLayer = L.tileLayer(
+        'https://services.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}',
+        {
+          attribution: 'Labels'
+        }
+      );
+
+      worldStreetLayer = L.tileLayer(
+        'https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',
+        {
+          attribution: 'OpenStreetMap'
+        }
+      );
+
+      worldSatLayer.addTo(worldMapInstance);
+      worldLabelLayer.addTo(worldMapInstance);
+
+      worldMapInstance.on('click', async (e) => {
+        const { lat, lng } = e.latlng;
+        await inspectWorldCoordinates(lat, lng, null);
+      });
+    }
+
+    function setWorldMapLayer(mode) {
+      activeWorldLayer = mode === 'street' ? 'street' : 'satellite';
+      layerSatBtn.classList.toggle('active', activeWorldLayer === 'satellite');
+      layerStreetBtn.classList.toggle('active', activeWorldLayer === 'street');
+
+      if (!worldMapInstance) return;
+      if (activeWorldLayer === 'satellite') {
+        if (worldMapInstance.hasLayer(worldStreetLayer)) worldMapInstance.removeLayer(worldStreetLayer);
+        if (!worldMapInstance.hasLayer(worldSatLayer)) worldSatLayer.addTo(worldMapInstance);
+        if (!worldMapInstance.hasLayer(worldLabelLayer)) worldLabelLayer.addTo(worldMapInstance);
+      } else {
+        if (worldMapInstance.hasLayer(worldSatLayer)) worldMapInstance.removeLayer(worldSatLayer);
+        if (worldMapInstance.hasLayer(worldLabelLayer)) worldMapInstance.removeLayer(worldLabelLayer);
+        if (!worldMapInstance.hasLayer(worldStreetLayer)) worldStreetLayer.addTo(worldMapInstance);
+      }
+    }
+
+    function openWorldModal() {
+      worldModalOverlay.classList.add('open');
+      initWorldMapIfNeeded();
+      setTimeout(() => {
+        if (worldMapInstance) {
+          worldMapInstance.invalidateSize();
+        }
+        worldSearchInput.focus();
+      }, 60);
+    }
+
+    function closeWorldModal() {
+      worldModalOverlay.classList.remove('open');
+    }
+
+    worldModalOverlay.addEventListener('click', (e) => {
+      if (e.target === worldModalOverlay) {
+        closeWorldModal();
+      }
+    });
+
+    function handleWorldSearchKey(e) {
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        searchWorldPlace();
+      } else if (e.key === 'Escape') {
+        e.preventDefault();
+        closeWorldModal();
+      }
+    }
+
+    function quickWorldSearch(placeName) {
+      worldSearchInput.value = placeName;
+      searchWorldPlace();
+    }
+
+    async function fetchPlacePhotoFromWiki(placeQuery) {
+      try {
+        const cleanTitle = placeQuery.split(',')[0].trim();
+        const langCode = currentLang === 'all' ? 'tr' : currentLang;
+        const url = `https://${langCode}.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(cleanTitle)}`;
+        const res = await fetch(url);
+        if (!res.ok) return null;
+        const data = await res.json();
+        return data?.thumbnail?.source || data?.originalimage?.source || null;
+      } catch {
+        return null;
+      }
+    }
+
+    async function askAiAboutPlace(placeName, lat, lng) {
+      const ui = langUI[currentLang] || langUI.tr;
+      const langRule = ui.langLockRule || '';
+      const prompt = [
+        langRule,
+        `Provide a vivid, concise, and informative summary about "${placeName}" (coordinates: ${lat.toFixed(4)}, ${lng.toFixed(4)}).`,
+        `Include: 1) Where it is & what makes it famous, 2) Key geographical/cultural features, 3) Must-see landmarks or atmosphere. Keep it clean, well-structured, and engaging.`
+      ].join('\n\n');
+
+      try {
+        const res = await fetch('/api/chat', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            message: prompt,
+            rawMessage: placeName,
+            history: [],
+            lang: currentLang,
+            forceLang: currentLang === 'all' ? 'auto' : currentLang,
+            targetLanguage: ui.langName,
+            thinkingMode: 'logical'
+          })
+        });
+        const data = await res.json();
+        if (res.ok && data.reply) {
+          worldPlaceDesc.textContent = data.reply;
+        }
+      } catch {
+        // Yapay zeka yanıtı alınamazsa mevcut konum özeti korunur
+      }
+    }
+
+    async function inspectWorldCoordinates(lat, lng, explicitLabel) {
+      const ui = langUI[currentLang] || langUI.tr;
+      let resolvedName = explicitLabel || `${lat.toFixed(4)}, ${lng.toFixed(4)}`;
+
+      worldPlaceTitle.textContent = resolvedName;
+      worldPlaceCoords.textContent = `${lat.toFixed(4)}°, ${lng.toFixed(4)}°`;
+      worldPlaceDesc.textContent = ui.worldSearching;
+      worldPhotoCard.classList.remove('visible');
+
+      const gmapsDirect = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(lat + ',' + lng)}`;
+      worldGmapsLink.href = gmapsDirect;
+      worldGoogleEmbed.src = `https://maps.google.com/maps?q=${lat},${lng}&t=k&z=13&output=embed`;
+
+      if (worldMapInstance) {
+        worldMapInstance.flyTo([lat, lng], explicitLabel ? 11 : Math.max(worldMapInstance.getZoom(), 6), {
+          duration: 1.1
+        });
+        if (worldMarker) {
+          worldMarker.setLatLng([lat, lng]);
+        } else {
+          worldMarker = L.marker([lat, lng]).addTo(worldMapInstance);
+        }
+      }
+
+      if (!explicitLabel) {
+        try {
+          const revRes = await fetch(
+            `https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat=${lat}&lon=${lng}&accept-language=${currentLang === 'all' ? 'tr' : currentLang}`
+          );
+          if (revRes.ok) {
+            const revData = await revRes.json();
+            if (revData && revData.display_name) {
+              resolvedName = revData.display_name.split(',').slice(0, 3).join(', ');
+              worldPlaceTitle.textContent = resolvedName;
+            }
+          }
+        } catch {}
+      }
+
+      if (worldMarker) {
+        worldMarker.bindPopup(`<b>${resolvedName}</b>`).openPopup();
+      }
+
+      const photoUrl = await fetchPlacePhotoFromWiki(resolvedName);
+      if (photoUrl) {
+        worldPlacePhoto.src = photoUrl;
+        worldPhotoCard.classList.add('visible');
+      }
+
+      await askAiAboutPlace(resolvedName, lat, lng);
+    }
+
+    async function searchWorldPlace() {
+      const q = worldSearchInput.value.trim();
+      if (!q) return;
+      const ui = langUI[currentLang] || langUI.tr;
+
+      worldPlaceTitle.textContent = q;
+      worldPlaceDesc.textContent = ui.worldSearching;
+      worldPhotoCard.classList.remove('visible');
+
+      try {
+        const langParam = currentLang === 'all' ? 'tr' : currentLang;
+        const geoRes = await fetch(
+          `https://nominatim.openstreetmap.org/search?format=jsonv2&limit=1&q=${encodeURIComponent(q)}&accept-language=${langParam}`
+        );
+        const results = await geoRes.json();
+
+        if (Array.isArray(results) && results.length > 0) {
+          const top = results[0];
+          const lat = parseFloat(top.lat);
+          const lng = parseFloat(top.lon);
+          const cleanName = (top.display_name || q).split(',').slice(0, 3).join(', ');
+          await inspectWorldCoordinates(lat, lng, cleanName);
+          return;
+        }
+      } catch {}
+
+      worldGoogleEmbed.src = `https://maps.google.com/maps?q=${encodeURIComponent(q)}&t=k&z=11&output=embed`;
+      worldGmapsLink.href = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(q)}`;
+      worldPlaceDesc.textContent = ui.worldNotFound;
+    }
+
     function showThemedAlert(message, titleOverride = null) {
       const ui = langUI[currentLang] || langUI.tr;
       return new Promise((resolve) => {
@@ -1922,6 +2626,11 @@
     });
 
     document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && worldModalOverlay.classList.contains('open')) {
+        e.preventDefault();
+        closeWorldModal();
+        return;
+      }
       if (!pendingDialogAction) return;
       if (e.key === 'Escape') {
         e.preventDefault();
@@ -2678,6 +3387,14 @@
       pcModeLabel.textContent = ui.pcMode;
       mobileModeLabel.textContent = ui.mobileMode;
       downloadChatBtn.textContent = ui.downloadChat;
+      worldBtnLabel.textContent = ui.worldBtn;
+      worldModalTitle.textContent = ui.worldTitle;
+      worldSearchInput.placeholder = ui.worldPlaceholder;
+      worldSearchBtnLabel.textContent = ui.worldSearchBtn;
+      layerSatBtn.textContent = ui.worldSat;
+      layerStreetBtn.textContent = ui.worldStreet;
+      worldMapHint.textContent = ui.worldHint;
+      worldGmapsLabel.textContent = ui.worldGmaps;
       sidebarNewLabel.textContent = ui.newChat;
       sidebarTitle.textContent = ui.savedChats;
       sidebarFoot.textContent = ui.sidebarFoot;
