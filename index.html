@@ -128,48 +128,16 @@
     }
 
     /* Özel Admin Konsept Katmanı (Tema Renginden Bağımsız Sahne ve Yazı Stili) */
-    body[data-custom-concept="halloween"] {
-      --bg-glow-1: rgba(249, 115, 22, 0.34);
-      --bg-glow-2: rgba(147, 51, 234, 0.28);
-      --bg-base: linear-gradient(160deg, #0d0714 0%, #1d0e28 52%, #170b06 100%);
-      --bubble-ai-bg: rgba(34, 17, 45, 0.84);
-      --bubble-ai-border: rgba(251, 146, 60, 0.36);
-      --bubble-ai-text: #ffedd5;
-      --bubble-user-text: #fff7ed;
-    }
-    body[data-custom-concept="halloween"] .msg.user {
-      background: linear-gradient(135deg, #ea580c, #7e22ce);
-    }
-
-    body[data-custom-concept="newyear"] {
-      --bg-glow-1: rgba(250, 204, 21, 0.28);
-      --bg-glow-2: rgba(56, 189, 248, 0.28);
-      --bg-base: linear-gradient(160deg, #071326 0%, #0b2242 52%, #09152b 100%);
-      --bubble-ai-bg: rgba(12, 34, 64, 0.84);
-      --bubble-ai-border: rgba(250, 204, 21, 0.36);
-      --bubble-ai-text: #fef9c3;
-      --bubble-user-text: #ffffff;
-    }
-    body[data-custom-concept="newyear"] .msg.user {
-      background: linear-gradient(135deg, #0284c7, #ca8a04);
-    }
-
-    body[data-custom-concept="space"] {
-      --bg-glow-1: rgba(99, 102, 241, 0.34);
-      --bg-glow-2: rgba(56, 189, 248, 0.24);
-      --bg-base: linear-gradient(160deg, #040612 0%, #0b1029 55%, #060918 100%);
-      --bubble-ai-bg: rgba(15, 23, 52, 0.84);
-      --bubble-ai-border: rgba(129, 140, 248, 0.34);
-      --bubble-ai-text: #e0e7ff;
-    }
-
-    body[data-custom-concept="custom"] {
+    body[data-custom-concept]:not([data-custom-concept="none"]) {
       --bg-glow-1: var(--concept-glow-1, rgba(56, 189, 248, 0.3));
       --bg-glow-2: var(--concept-glow-2, rgba(168, 85, 247, 0.25));
       --bg-base: var(--concept-bg, linear-gradient(160deg, #071326 0%, #0f2547 55%, #09172e 100%));
       --bubble-ai-bg: var(--concept-bubble-bg, rgba(15, 34, 66, 0.84));
       --bubble-ai-border: var(--concept-bubble-border, rgba(125, 211, 252, 0.34));
       --bubble-ai-text: var(--concept-text, #f0f9ff);
+    }
+    body[data-custom-concept]:not([data-custom-concept="none"]) .msg.user {
+      background: var(--concept-user-grad, var(--user-grad));
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
@@ -203,10 +171,13 @@
       transition: background 0.35s ease;
     }
 
-    /* Özel Konsept Atmosfer Efekti (Arka Plan Katmanı) */
+    /* Sabit Arka Plan Atmosfer Katmanı (Yazı Yazarken Kesinlikle Sıfırlanmaz) */
     #conceptAtmosphereLayer {
       position: fixed;
-      inset: 0;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
       pointer-events: none;
       z-index: 2;
       opacity: 0;
@@ -216,26 +187,72 @@
     body[data-custom-concept]:not([data-custom-concept="none"]) #conceptAtmosphereLayer {
       opacity: 1;
     }
-    .concept-banner-tag {
+
+    /* Tıklanabilir İnteraktif Tema Nesnesi (Hediye, Zanpakuto, Roblox Bloğu vb.) */
+    #conceptInteractiveDock {
       position: fixed;
-      top: 62px;
+      top: 64px;
       right: 16px;
-      z-index: 22;
+      z-index: 24;
       display: none;
       align-items: center;
-      gap: 7px;
-      padding: 5px 12px;
-      border-radius: 999px;
-      font-size: 0.74rem;
-      font-weight: 700;
-      background: rgba(9, 15, 30, 0.82);
-      border: 1px solid rgba(125, 211, 252, 0.35);
-      color: #e0f2fe;
-      backdrop-filter: blur(10px);
-      pointer-events: none;
+      gap: 8px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
     }
-    body[data-custom-concept]:not([data-custom-concept="none"]) .concept-banner-tag {
+    body[data-custom-concept]:not([data-custom-concept="none"]) #conceptInteractiveDock {
+      display: flex;
+    }
+    .concept-prop-btn {
+      pointer-events: auto;
       display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 800;
+      cursor: pointer;
+      color: #ffffff;
+      background: rgba(10, 16, 32, 0.86);
+      border: 1.5px solid var(--concept-bubble-border, rgba(125, 211, 252, 0.55));
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.42), 0 0 18px var(--concept-glow-1, rgba(56, 189, 248, 0.35));
+      backdrop-filter: blur(12px);
+      transition: transform 0.16s ease, box-shadow 0.18s ease, background 0.18s ease;
+      animation: propFloat 2.8s ease-in-out infinite;
+    }
+    .concept-prop-btn:hover {
+      transform: scale(1.06) translateY(-2px);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.52), 0 0 24px var(--concept-glow-2, rgba(168, 85, 247, 0.5));
+    }
+    .concept-prop-btn:active {
+      transform: scale(0.95);
+    }
+    .concept-prop-icon {
+      font-size: 1.15rem;
+      line-height: 1;
+    }
+    .concept-sub-pill {
+      pointer-events: auto;
+      padding: 5px 10px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      cursor: pointer;
+      color: #e0f2fe;
+      background: rgba(15, 23, 42, 0.8);
+      border: 1px solid rgba(148, 163, 184, 0.32);
+      backdrop-filter: blur(10px);
+      transition: all 0.15s ease;
+    }
+    .concept-sub-pill:hover {
+      border-color: var(--accent-1);
+      color: #ffffff;
+      transform: translateY(-1px);
+    }
+    @keyframes propFloat {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-3px); }
     }
 
     /* Admin Panel Overlay (Full Mavi + Akan Hacker/Kod Yazıları + Lacivert Metinler) */
@@ -266,8 +283,8 @@
       position: relative;
       z-index: 2;
       width: 100%;
-      max-width: 720px;
-      background: rgba(186, 230, 253, 0.9);
+      max-width: 740px;
+      background: rgba(186, 230, 253, 0.92);
       backdrop-filter: blur(14px);
       border: 2px solid #0c4a6e;
       box-shadow: 0 24px 64px rgba(3, 105, 161, 0.55), inset 0 0 0 1px rgba(255, 255, 255, 0.5);
@@ -310,7 +327,7 @@
     #adminConceptInput {
       flex: 1;
       min-width: 210px;
-      background: rgba(240, 249, 255, 0.95);
+      background: rgba(240, 249, 255, 0.96);
       border: 1.8px solid #0369a1;
       border-radius: 13px;
       padding: 11px 14px;
@@ -374,7 +391,7 @@
     }
     .admin-chip {
       border: 1px solid #0369a1;
-      background: rgba(224, 242, 254, 0.85);
+      background: rgba(224, 242, 254, 0.88);
       color: #0c4a6e;
       font-size: 0.77rem;
       font-weight: 700;
@@ -1764,7 +1781,7 @@
 </head>
 <body class="mode-pc" data-theme="cosmic" data-custom-concept="none">
   <canvas id="conceptAtmosphereLayer"></canvas>
-  <div id="conceptBannerTag" class="concept-banner-tag"></div>
+  <div id="conceptInteractiveDock" aria-live="polite"></div>
 
   <!-- Admin Panel Modal (Mavi Arka Plan + Akan Kodlar + Lacivert Yazılar) -->
   <div id="adminModalOverlay" role="dialog" aria-modal="true" aria-labelledby="adminModalTitle">
@@ -1781,14 +1798,14 @@
       </div>
 
       <div class="admin-sub">
-        İstediğin konsepti veya temayı yaz (örneğin <b>halloween</b>, <b>yılbaşı</b>, <b>noel</b>, <b>uzay</b>). Tüm konuşmalar ve arka plan o atmosfere dönüşür; üstteki tema rengini değiştirirsen sadece renk değişir, yazdığın özel konsept korunur.
+        Aklına gelen <b>her şeyi</b> yaz: <b>Roblox</b>, <b>Bleach</b>, <b>Anime</b>, <b>Noel</b>, <b>Halloween</b>, <b>Minecraft</b>, <b>Uzay</b> veya hayalindeki herhangi bir konu! Arka plan ve konuşmalar o temaya bürünür, ayrıca ekranda o temaya özel <b>tıklanabilir nesne</b> (hediye kutusu, Ichigo'nun Zanpakuto'su, Roblox ikonu vb.) çıkar.
       </div>
 
       <div class="admin-input-row">
         <input
           type="text"
           id="adminConceptInput"
-          placeholder="Örn: halloween, yılbaşı, noel veya dilediğin tema..."
+          placeholder="Örn: roblox, bleach, noel, anime, minecraft, uzay..."
           onkeydown="handleAdminInputKey(event)"
         />
         <button type="button" class="admin-btn primary" onclick="applyAdminConcept()">Uygula</button>
@@ -1797,11 +1814,12 @@
       </div>
 
       <div class="admin-presets">
+        <button type="button" class="admin-chip" onclick="quickAdminConcept('roblox')">🟥 Roblox</button>
+        <button type="button" class="admin-chip" onclick="quickAdminConcept('bleach')">⚔️ Bleach</button>
+        <button type="button" class="admin-chip" onclick="quickAdminConcept('anime')">🌸 Anime</button>
+        <button type="button" class="admin-chip" onclick="quickAdminConcept('noel')">🎁 Noel</button>
         <button type="button" class="admin-chip" onclick="quickAdminConcept('halloween')">🎃 Halloween</button>
-        <button type="button" class="admin-chip" onclick="quickAdminConcept('yılbaşı')">🎆 Yılbaşı</button>
-        <button type="button" class="admin-chip" onclick="quickAdminConcept('noel')">❄️ Noel</button>
-        <button type="button" class="admin-chip" onclick="quickAdminConcept('uzay')">🌌 Uzay</button>
-        <button type="button" class="admin-chip" onclick="quickAdminConcept('okyanus')">🌊 Okyanus</button>
+        <button type="button" class="admin-chip" onclick="quickAdminConcept('minecraft')">🟩 Minecraft</button>
       </div>
 
       <div class="admin-active-box">
@@ -2129,8 +2147,12 @@
   </div>
 
   <script>
-    const STORAGE_KEY = 'vyn_ai_persistent_state_v3';
-    const LEGACY_STORAGE_KEYS = ['vyn_ai_persistent_state_v2', 'vyn_ai_persistent_state_v1'];
+    const STORAGE_KEY = 'vyn_ai_persistent_state_v4';
+    const LEGACY_STORAGE_KEYS = [
+      'vyn_ai_persistent_state_v3',
+      'vyn_ai_persistent_state_v2',
+      'vyn_ai_persistent_state_v1'
+    ];
     const MAX_SLOTS = 12;
     const MAX_PIN_LENGTH = 6;
     const REQUEST_TIMEOUT_MS = 45000;
@@ -2160,7 +2182,7 @@
     const adminConceptInput = document.getElementById('adminConceptInput');
     const adminActiveStatus = document.getElementById('adminActiveStatus');
     const adminSavedListText = document.getElementById('adminSavedListText');
-    const conceptBannerTag = document.getElementById('conceptBannerTag');
+    const conceptInteractiveDock = document.getElementById('conceptInteractiveDock');
     const conceptAtmosphereCanvas = document.getElementById('conceptAtmosphereLayer');
     const adminMatrixCanvas = document.getElementById('adminMatrixCanvas');
     const sidebarNewLabel = document.getElementById('sidebarNewLabel');
@@ -2207,7 +2229,7 @@
     let currentDevice = 'pc';
     let currentTheme = 'cosmic';
     let currentThinkingMode = 'logical';
-    let activeCustomConcept = null; // { rawLabel, modeKey, glow1, glow2, bg, bubbleBg, bubbleBorder, textColor, particles }
+    let activeCustomConcept = null;
     let savedCustomConcepts = [];
     let activeAbortController = null;
     let isGeneratingReply = false;
@@ -2224,6 +2246,11 @@
     let adminMatrixAnimId = null;
     let atmosphereAnimId = null;
     let atmosphereParticles = [];
+    let burstParticles = [];
+    let lastCanvasWidth = 0;
+    let lastCanvasHeight = 0;
+    let lastViewportWidth = window.innerWidth;
+    let lastViewportHeight = window.innerHeight;
 
     /* Yazım Hatasına Dayanıklı Normalizasyon & Kavram Eşleştirme */
     function normalizeTypos(input) {
@@ -2279,9 +2306,101 @@
       return false;
     }
 
+    /* Evrensel Konsept Motoru (Her Şeyi Algılar + Tıklanabilir Nesne & Mini Modlar Üretir) */
     function buildConceptConfig(rawText) {
       const trimmed = (rawText || '').trim();
       const norm = normalizeTypos(trimmed);
+
+      if (fuzzyTokenMatch(norm, ['bleach', 'ichigo', 'zanpakuto', 'zangetsu', 'bankai', 'soul reaper', 'shinigami'])) {
+        return {
+          rawLabel: trimmed,
+          modeKey: 'bleach',
+          glow1: 'rgba(249, 115, 22, 0.34)',
+          glow2: 'rgba(56, 189, 248, 0.28)',
+          bg: 'linear-gradient(160deg, #060812 0%, #14192e 52%, #1c0f0a 100%)',
+          bubbleBg: 'rgba(18, 24, 44, 0.86)',
+          bubbleBorder: 'rgba(251, 146, 60, 0.45)',
+          userGrad: 'linear-gradient(135deg, #ea580c, #1d4ed8)',
+          textColor: '#ffedd5',
+          glyphs: ['⚔️', '🌑', '⚡', '✦'],
+          propIcon: '⚔️',
+          propLabel: 'Ichigo Zanpakuto',
+          dropGlyphs: ['⚔️', '⚡', '🌑', '🔥'],
+          subModes: [
+            { label: 'Shikai Mod', preset: 'Bleach Shikai' },
+            { label: 'Bankai Tensa', preset: 'Bleach Bankai' },
+            { label: 'Hollow Mask', preset: 'Bleach Hollow' }
+          ]
+        };
+      }
+
+      if (fuzzyTokenMatch(norm, ['roblox', 'robux', 'blox', 'obby', 'brookhaven'])) {
+        return {
+          rawLabel: trimmed,
+          modeKey: 'roblox',
+          glow1: 'rgba(239, 68, 68, 0.34)',
+          glow2: 'rgba(59, 130, 246, 0.28)',
+          bg: 'linear-gradient(160deg, #0c101d 0%, #1d1b36 52%, #241118 100%)',
+          bubbleBg: 'rgba(26, 30, 52, 0.86)',
+          bubbleBorder: 'rgba(248, 113, 113, 0.45)',
+          userGrad: 'linear-gradient(135deg, #dc2626, #2563eb)',
+          textColor: '#fee2e2',
+          glyphs: ['🟥', '🟩', '🟦', '🟨'],
+          propIcon: '🟥',
+          propLabel: 'Roblox Küpü',
+          dropGlyphs: ['🟥', '💰', '🟩', '🟦'],
+          subModes: [
+            { label: 'Obby Parkur', preset: 'Roblox Obby' },
+            { label: 'Robux Yağmuru', preset: 'Roblox Robux' },
+            { label: 'Blox Fruits', preset: 'Blox Fruits' }
+          ]
+        };
+      }
+
+      if (fuzzyTokenMatch(norm, ['anime', 'manga', 'naruto', 'one piece', 'luffy', 'goku', 'jujutsu', 'gojo', 'demon slayer', 'aot'])) {
+        return {
+          rawLabel: trimmed,
+          modeKey: 'anime',
+          glow1: 'rgba(244, 114, 182, 0.34)',
+          glow2: 'rgba(129, 140, 248, 0.3)',
+          bg: 'linear-gradient(160deg, #0f081c 0%, #23123b 52%, #190d2e 100%)',
+          bubbleBg: 'rgba(32, 18, 54, 0.86)',
+          bubbleBorder: 'rgba(244, 114, 182, 0.45)',
+          userGrad: 'linear-gradient(135deg, #db2777, #6366f1)',
+          textColor: '#fce7f3',
+          glyphs: ['🌸', '✨', '⛩️', '⭐'],
+          propIcon: '🌸',
+          propLabel: 'Anime Ruhu',
+          dropGlyphs: ['🌸', '⭐', '✨', '⛩️'],
+          subModes: [
+            { label: 'Shonen Enerji', preset: 'Shonen Anime' },
+            { label: 'Sakura Gecesi', preset: 'Sakura Anime' },
+            { label: 'Katana Mod', preset: 'Samurai Anime' }
+          ]
+        };
+      }
+
+      if (fuzzyTokenMatch(norm, ['yilbasi', 'yil basi', 'yeni yil', 'yeniyil', 'noel', 'christmas', 'kar', 'hediye'])) {
+        return {
+          rawLabel: trimmed,
+          modeKey: 'newyear',
+          glow1: 'rgba(250, 204, 21, 0.3)',
+          glow2: 'rgba(56, 189, 248, 0.3)',
+          bg: 'linear-gradient(160deg, #071326 0%, #0b2242 52%, #09152b 100%)',
+          bubbleBg: 'rgba(12, 34, 64, 0.86)',
+          bubbleBorder: 'rgba(250, 204, 21, 0.42)',
+          userGrad: 'linear-gradient(135deg, #0284c7, #ca8a04)',
+          textColor: '#fef9c3',
+          glyphs: ['❄️', '✨', '🎄', '⭐'],
+          propIcon: '🎁',
+          propLabel: 'Noel Hediyesi',
+          dropGlyphs: ['🎁', '🎀', '🎄', '🧸'],
+          subModes: [
+            { label: 'Kar Fırtınası', preset: 'Noel Kar' },
+            { label: 'Yılbaşı Işıkları', preset: 'Yılbaşı Kutlama' }
+          ]
+        };
+      }
 
       if (fuzzyTokenMatch(norm, ['halloween', 'halowen', 'cadilar', 'cadi', 'kabak', 'korku', 'hayalet'])) {
         return {
@@ -2290,24 +2409,40 @@
           glow1: 'rgba(249, 115, 22, 0.36)',
           glow2: 'rgba(147, 51, 234, 0.3)',
           bg: 'linear-gradient(160deg, #0d0714 0%, #1d0e28 52%, #170b06 100%)',
-          bubbleBg: 'rgba(34, 17, 45, 0.85)',
-          bubbleBorder: 'rgba(251, 146, 60, 0.38)',
+          bubbleBg: 'rgba(34, 17, 45, 0.86)',
+          bubbleBorder: 'rgba(251, 146, 60, 0.42)',
+          userGrad: 'linear-gradient(135deg, #ea580c, #7e22ce)',
           textColor: '#ffedd5',
-          glyphs: ['🎃', '👻', '🦇', '🕸️']
+          glyphs: ['🎃', '👻', '🦇', '🕸️'],
+          propIcon: '🎃',
+          propLabel: 'Balkabağı Sürprizi',
+          dropGlyphs: ['🎃', '🍬', '👻', '🦇'],
+          subModes: [
+            { label: 'Perili Şato', preset: 'Perili Halloween' },
+            { label: 'Şeker Yağmuru', preset: 'Halloween Şeker' }
+          ]
         };
       }
 
-      if (fuzzyTokenMatch(norm, ['yilbasi', 'yil basi', 'yeni yil', 'yeniyil', 'noel', 'christmas', 'kar'])) {
+      if (fuzzyTokenMatch(norm, ['minecraft', 'creeper', 'elmas', 'diamond', 'steve', 'kazi'])) {
         return {
           rawLabel: trimmed,
-          modeKey: 'newyear',
-          glow1: 'rgba(250, 204, 21, 0.3)',
-          glow2: 'rgba(56, 189, 248, 0.3)',
-          bg: 'linear-gradient(160deg, #071326 0%, #0b2242 52%, #09152b 100%)',
-          bubbleBg: 'rgba(12, 34, 64, 0.85)',
-          bubbleBorder: 'rgba(250, 204, 21, 0.38)',
-          textColor: '#fef9c3',
-          glyphs: ['❄️', '✨', '🎆', '🎄']
+          modeKey: 'minecraft',
+          glow1: 'rgba(34, 197, 94, 0.34)',
+          glow2: 'rgba(56, 189, 248, 0.28)',
+          bg: 'linear-gradient(160deg, #07170d 0%, #112b19 52%, #091d24 100%)',
+          bubbleBg: 'rgba(16, 40, 24, 0.86)',
+          bubbleBorder: 'rgba(74, 222, 128, 0.42)',
+          userGrad: 'linear-gradient(135deg, #16a34a, #0284c7)',
+          textColor: '#dcfce7',
+          glyphs: ['🟩', '💎', '⛏️', '🌲'],
+          propIcon: '💎',
+          propLabel: 'Elmas Bloğu',
+          dropGlyphs: ['💎', '🟩', '⛏️', '🪙'],
+          subModes: [
+            { label: 'Elmas Madeni', preset: 'Minecraft Elmas' },
+            { label: 'Nether Mod', preset: 'Minecraft Nether' }
+          ]
         };
       }
 
@@ -2318,76 +2453,149 @@
           glow1: 'rgba(99, 102, 241, 0.35)',
           glow2: 'rgba(56, 189, 248, 0.25)',
           bg: 'linear-gradient(160deg, #040612 0%, #0b1029 55%, #060918 100%)',
-          bubbleBg: 'rgba(15, 23, 52, 0.85)',
-          bubbleBorder: 'rgba(129, 140, 248, 0.36)',
+          bubbleBg: 'rgba(15, 23, 52, 0.86)',
+          bubbleBorder: 'rgba(129, 140, 248, 0.4)',
+          userGrad: 'linear-gradient(135deg, #4f46e5, #0284c7)',
           textColor: '#e0e7ff',
-          glyphs: ['✦', '🪐', '✨', '·']
+          glyphs: ['✦', '🪐', '✨', '🚀'],
+          propIcon: '🪐',
+          propLabel: 'Kozmik Gezegen',
+          dropGlyphs: ['🚀', '☄️', '🌟', '🛸'],
+          subModes: [
+            { label: 'Süpernova', preset: 'Süpernova Uzay' },
+            { label: 'Kara Delik', preset: 'Kara Delik Evren' }
+          ]
         };
       }
 
+      // Kullanıcının yazdığı HERHANGİ BİR kelime/konsept için otomatik dinamik tema ve tıklanabilir nesne üretimi
       let hash = 0;
       for (let i = 0; i < norm.length; i++) {
         hash = (hash * 31 + norm.charCodeAt(i)) % 360;
       }
       const hue1 = hash;
-      const hue2 = (hash + 55) % 360;
+      const hue2 = (hash + 65) % 360;
+
+      const iconPool = ['⚡', '🔥', '🌟', '💎', '🎮', '🚀', '👑', '🐉', '🌊', '🔮', '🎯', '🏆'];
+      const chosenIcon = iconPool[hash % iconPool.length];
+      const secondIcon = iconPool[(hash + 3) % iconPool.length];
+      const thirdIcon = iconPool[(hash + 7) % iconPool.length];
 
       return {
         rawLabel: trimmed,
         modeKey: 'custom',
-        glow1: `hsla(${hue1}, 88%, 58%, 0.32)`,
-        glow2: `hsla(${hue2}, 86%, 55%, 0.26)`,
-        bg: `linear-gradient(160deg, hsl(${hue1}, 45%, 8%) 0%, hsl(${hue2}, 42%, 14%) 55%, hsl(${hue1}, 40%, 9%) 100%)`,
-        bubbleBg: `hsla(${hue1}, 42%, 16%, 0.85)`,
-        bubbleBorder: `hsla(${hue2}, 82%, 68%, 0.38)`,
+        glow1: `hsla(${hue1}, 88%, 58%, 0.34)`,
+        glow2: `hsla(${hue2}, 86%, 55%, 0.28)`,
+        bg: `linear-gradient(160deg, hsl(${hue1}, 46%, 8%) 0%, hsl(${hue2}, 44%, 14%) 55%, hsl(${hue1}, 42%, 9%) 100%)`,
+        bubbleBg: `hsla(${hue1}, 42%, 16%, 0.86)`,
+        bubbleBorder: `hsla(${hue2}, 85%, 68%, 0.44)`,
+        userGrad: `linear-gradient(135deg, hsl(${hue1}, 78%, 45%), hsl(${hue2}, 76%, 42%))`,
         textColor: `hsl(${hue2}, 95%, 94%)`,
-        glyphs: ['◆', '✦', '●', '◈']
+        glyphs: [chosenIcon, '✦', secondIcon, '·'],
+        propIcon: chosenIcon,
+        propLabel: trimmed,
+        dropGlyphs: [chosenIcon, secondIcon, thirdIcon, '✨'],
+        subModes: [
+          { label: `${trimmed} Turbo`, preset: `${trimmed} Turbo` },
+          { label: `${trimmed} Epik`, preset: `${trimmed} Epik` }
+        ]
       };
     }
 
-    function initAtmosphereParticles() {
+    function ensureAtmosphereCanvasSize() {
       const w = window.innerWidth;
       const h = window.innerHeight;
+      if (w === lastCanvasWidth && h === lastCanvasHeight) return false;
+      lastCanvasWidth = w;
+      lastCanvasHeight = h;
       conceptAtmosphereCanvas.width = w;
       conceptAtmosphereCanvas.height = h;
+      return true;
+    }
+
+    function initAtmosphereParticles(forceRebuild = false) {
+      const resized = ensureAtmosphereCanvasSize();
       if (!activeCustomConcept) {
         atmosphereParticles = [];
+        burstParticles = [];
         return;
       }
+      if (!forceRebuild && !resized && atmosphereParticles.length > 0) {
+        return;
+      }
+      const w = lastCanvasWidth || window.innerWidth;
+      const h = lastCanvasHeight || window.innerHeight;
       const glyphs = activeCustomConcept.glyphs || ['✦'];
       atmosphereParticles = Array.from({ length: 24 }, (_, idx) => ({
         x: Math.random() * w,
         y: Math.random() * h,
-        vy: 0.45 + Math.random() * 1.15,
-        vx: (Math.random() - 0.5) * 0.6,
+        vy: 0.45 + Math.random() * 1.1,
+        vx: (Math.random() - 0.5) * 0.5,
         size: 13 + Math.random() * 10,
         glyph: glyphs[idx % glyphs.length],
-        alpha: 0.25 + Math.random() * 0.45
+        alpha: 0.26 + Math.random() * 0.44
       }));
     }
 
-    function startAtmosphereLoop() {
-      if (atmosphereAnimId) {
-        cancelAnimationFrame(atmosphereAnimId);
-        atmosphereAnimId = null;
-      }
+    /* Tıklanabilir Tema Nesnesine Basınca Aşağıya 3-4 Özel Nesne Düşürür */
+    function triggerConceptPropDrop() {
       if (!activeCustomConcept) return;
-      initAtmosphereParticles();
+      const w = lastCanvasWidth || window.innerWidth;
+      const drops = activeCustomConcept.dropGlyphs || [activeCustomConcept.propIcon || '✨'];
+      const count = 4;
+
+      for (let i = 0; i < count; i++) {
+        const spawnX = Math.max(40, Math.min(w - 40, w - 95 - i * 48 + (Math.random() - 0.5) * 36));
+        burstParticles.push({
+          x: spawnX,
+          y: 78 + i * 8,
+          vy: 2.2 + Math.random() * 1.8,
+          vx: -0.9 - Math.random() * 1.4,
+          rot: (Math.random() - 0.5) * 0.4,
+          vrot: (Math.random() - 0.5) * 0.06,
+          size: 26 + Math.random() * 8,
+          glyph: drops[i % drops.length],
+          alpha: 1
+        });
+      }
+
+      if (!atmosphereAnimId) {
+        startAtmosphereLoop(false);
+      }
+    }
+
+    function startAtmosphereLoop(forceRebuild = true) {
+      if (!activeCustomConcept) {
+        if (atmosphereAnimId) {
+          cancelAnimationFrame(atmosphereAnimId);
+          atmosphereAnimId = null;
+        }
+        return;
+      }
+      initAtmosphereParticles(forceRebuild);
+      if (atmosphereAnimId) return;
+
       const ctx = conceptAtmosphereCanvas.getContext('2d');
       if (!ctx) return;
 
       function step() {
-        if (!activeCustomConcept) return;
-        ctx.clearRect(0, 0, conceptAtmosphereCanvas.width, conceptAtmosphereCanvas.height);
+        if (!activeCustomConcept) {
+          atmosphereAnimId = null;
+          return;
+        }
+        const w = conceptAtmosphereCanvas.width;
+        const h = conceptAtmosphereCanvas.height;
+        ctx.clearRect(0, 0, w, h);
+
         for (const p of atmosphereParticles) {
           p.y += p.vy;
           p.x += p.vx;
-          if (p.y > conceptAtmosphereCanvas.height + 24) {
+          if (p.y > h + 24) {
             p.y = -24;
-            p.x = Math.random() * conceptAtmosphereCanvas.width;
+            p.x = Math.random() * w;
           }
-          if (p.x < -24) p.x = conceptAtmosphereCanvas.width + 24;
-          if (p.x > conceptAtmosphereCanvas.width + 24) p.x = -24;
+          if (p.x < -24) p.x = w + 24;
+          if (p.x > w + 24) p.x = -24;
 
           ctx.save();
           ctx.globalAlpha = p.alpha;
@@ -2396,22 +2604,86 @@
           ctx.fillText(p.glyph, p.x, p.y);
           ctx.restore();
         }
+
+        for (let i = burstParticles.length - 1; i >= 0; i--) {
+          const b = burstParticles[i];
+          b.x += b.vx;
+          b.y += b.vy;
+          b.vy += 0.08;
+          b.rot += b.vrot;
+          if (b.y > h - 80) {
+            b.alpha -= 0.035;
+          }
+          if (b.y > h + 40 || b.alpha <= 0) {
+            burstParticles.splice(i, 1);
+            continue;
+          }
+          ctx.save();
+          ctx.globalAlpha = Math.max(0, b.alpha);
+          ctx.translate(b.x, b.y);
+          ctx.rotate(b.rot);
+          ctx.font = `${Math.round(b.size)}px system-ui, sans-serif`;
+          ctx.fillText(b.glyph, -b.size / 2, b.size / 2);
+          ctx.restore();
+        }
+
         atmosphereAnimId = requestAnimationFrame(step);
       }
       atmosphereAnimId = requestAnimationFrame(step);
     }
 
-    function applyCustomConcept(conceptCfg, persist = true) {
+    function renderConceptInteractiveDock() {
+      conceptInteractiveDock.innerHTML = '';
+      if (!activeCustomConcept) return;
+
+      const mainBtn = document.createElement('button');
+      mainBtn.type = 'button';
+      mainBtn.className = 'concept-prop-btn';
+      mainBtn.title = 'Tıkla ve efekti çalıştır!';
+      mainBtn.onclick = () => triggerConceptPropDrop();
+
+      const iconSpan = document.createElement('span');
+      iconSpan.className = 'concept-prop-icon';
+      iconSpan.textContent = activeCustomConcept.propIcon || '✨';
+
+      const lblSpan = document.createElement('span');
+      lblSpan.textContent = activeCustomConcept.propLabel || activeCustomConcept.rawLabel;
+
+      mainBtn.appendChild(iconSpan);
+      mainBtn.appendChild(lblSpan);
+      conceptInteractiveDock.appendChild(mainBtn);
+
+      if (Array.isArray(activeCustomConcept.subModes)) {
+        activeCustomConcept.subModes.forEach((sub) => {
+          const subBtn = document.createElement('button');
+          subBtn.type = 'button';
+          subBtn.className = 'concept-sub-pill';
+          subBtn.textContent = sub.label;
+          subBtn.onclick = () => {
+            const subCfg = buildConceptConfig(sub.preset);
+            subCfg.rawLabel = `${activeCustomConcept.rawLabel} • ${sub.label}`;
+            subCfg.propLabel = sub.label;
+            applyCustomConcept(subCfg, true, true);
+            triggerConceptPropDrop();
+          };
+          conceptInteractiveDock.appendChild(subBtn);
+        });
+      }
+    }
+
+    function applyCustomConcept(conceptCfg, persist = true, rebuildParticles = true) {
       if (!conceptCfg || !conceptCfg.rawLabel) {
         activeCustomConcept = null;
+        burstParticles = [];
         document.body.setAttribute('data-custom-concept', 'none');
         document.body.style.removeProperty('--concept-glow-1');
         document.body.style.removeProperty('--concept-glow-2');
         document.body.style.removeProperty('--concept-bg');
         document.body.style.removeProperty('--concept-bubble-bg');
         document.body.style.removeProperty('--concept-bubble-border');
+        document.body.style.removeProperty('--concept-user-grad');
         document.body.style.removeProperty('--concept-text');
-        conceptBannerTag.textContent = '';
+        conceptInteractiveDock.innerHTML = '';
         if (atmosphereAnimId) {
           cancelAnimationFrame(atmosphereAnimId);
           atmosphereAnimId = null;
@@ -2426,9 +2698,14 @@
         document.body.style.setProperty('--concept-bg', conceptCfg.bg);
         document.body.style.setProperty('--concept-bubble-bg', conceptCfg.bubbleBg);
         document.body.style.setProperty('--concept-bubble-border', conceptCfg.bubbleBorder);
+        if (conceptCfg.userGrad) {
+          document.body.style.setProperty('--concept-user-grad', conceptCfg.userGrad);
+        } else {
+          document.body.style.removeProperty('--concept-user-grad');
+        }
         document.body.style.setProperty('--concept-text', conceptCfg.textColor);
-        conceptBannerTag.textContent = `${conceptCfg.glyphs?.[0] || '✦'} ${conceptCfg.rawLabel}`;
-        startAtmosphereLoop();
+        renderConceptInteractiveDock();
+        startAtmosphereLoop(rebuildParticles);
       }
       refreshAdminStatusUI();
       if (persist) saveState();
@@ -2533,20 +2810,20 @@
         cfg,
         ...savedCustomConcepts.filter(item => normalizeTypos(item.rawLabel) !== normalizeTypos(cfg.rawLabel))
       ].slice(0, 8);
-      applyCustomConcept(cfg, true);
+      applyCustomConcept(cfg, true, true);
     }
 
     function deleteActiveConcept() {
       if (!activeCustomConcept) return;
       const targetNorm = normalizeTypos(activeCustomConcept.rawLabel);
       savedCustomConcepts = savedCustomConcepts.filter(item => normalizeTypos(item.rawLabel) !== targetNorm);
-      applyCustomConcept(savedCustomConcepts[0] || null, true);
+      applyCustomConcept(savedCustomConcepts[0] || null, true, true);
     }
 
     function resetAdminPanel() {
       adminConceptInput.value = '';
       savedCustomConcepts = [];
-      applyCustomConcept(null, true);
+      applyCustomConcept(null, true, true);
     }
 
     function syncViewportHeight() {
@@ -2557,8 +2834,14 @@
       document.body.style.height = `${heightPx}px`;
       document.body.style.maxHeight = `${heightPx}px`;
 
-      if (activeCustomConcept) {
-        initAtmosphereParticles();
+      const curW = window.innerWidth;
+      const curH = window.innerHeight;
+      if (curW !== lastViewportWidth || curH !== lastViewportHeight) {
+        lastViewportWidth = curW;
+        lastViewportHeight = curH;
+        if (activeCustomConcept) {
+          ensureAtmosphereCanvasSize();
+        }
       }
 
       const keyboardLikelyOpen =
@@ -2583,7 +2866,7 @@
     inp.addEventListener('blur', () => setTimeout(syncViewportHeight, 100));
 
     const RESPONSE_STYLE_RULE =
-      "INTELLIGENCE, TYPO TOLERANCE & COMPLETENESS RULE: You are an advanced, sharp, and helpful assistant. Tolerate typos, missing accents, keyboard slips, or informal phrasing effortlessly—always infer the user's true intent accurately without pointing out or mocking their spelling mistakes. Reply clearly, concisely, and thoroughly without cutting off mid-sentence or mid-thought unless stopped. Stay aligned with the active conversation topic.";
+      "CORE INTELLIGENCE & COMPLETENESS MANDATE: You are VYN AI, a highly intelligent, knowledgeable, and perceptive assistant. Understand all topics deeply (science, coding, games, anime, history, math, daily life) and tolerate all spelling mistakes, typos, missing characters, or slang seamlessly without mentioning them. Give clear, accurate, complete answers and NEVER stop or cut off mid-sentence or mid-explanation unless the user explicitly clicks Stop. Stay focused on the user's intent.";
 
     const langUI = {
       tr: {
@@ -2633,12 +2916,12 @@
         stoppedMsg: "Yanıt durduruldu.",
         timeoutMsg: "Yanıt süresi uzadı, tekrar deneyebilirsin.",
         langName: "Turkish",
-        langLockRule: "MANDATORY LANGUAGE LOCK: Understand the user's message even if it is written in another language or contains heavy typos, but write 100% of your reply strictly in Turkish (Türkçe). Do NOT use any other language.",
+        langLockRule: "MANDATORY LANGUAGE LOCK: Understand the user's message even if it contains heavy typos, slang, or foreign words, and write 100% of your reply strictly in natural, fluent Turkish (Türkçe). Never cut off a sentence early.",
         thinkLabels: { fast: "Hızlı", logical: "Mantıklı", planned: "Planlı" },
         thinkInstructions: {
-          fast: "Çok hızlı, kısa, net ve doğrudan sonuca odaklanan, eksiksiz bir yanıt ver.",
-          logical: "Hızlı ve öz kalacak şekilde mantıklı, gerekçeli ve tutarlı bir açıklama yap.",
-          planned: "Hızlı ve öz maddelerle net, uygulanabilir ve eksiksiz bir plan sun."
+          fast: "Hızlı, net ve doğrudan sonuca ulaşan ama cümleyi asla yarıda kesmeyen tam bir yanıt ver.",
+          logical: "Akıllı, mantıklı, gerekçeli ve hiçbir noktayı yarıda bırakmayan eksiksiz bir açıklama yap.",
+          planned: "Adım adım uygulanabilir, düzenli ve sonuna kadar tamamlanmış eksiksiz bir plan sun."
         },
         welcome: "Selam! Ben VYN AI. Sohbet edebilir, işlem yaptırabilir veya merak ettiğin konuları sorabilirsin.",
         placeholder: "VYN AI'a bir şey sor...",
@@ -2713,12 +2996,12 @@
         stoppedMsg: "Response stopped.",
         timeoutMsg: "The response took too long, please try again.",
         langName: "English",
-        langLockRule: "MANDATORY LANGUAGE LOCK: Understand the user's message even if written with typos or in another language, but write 100% of your reply strictly in English.",
+        langLockRule: "MANDATORY LANGUAGE LOCK: Understand the user's message even if written with typos or in another language, and write 100% of your reply strictly in English without ever cutting off mid-sentence.",
         thinkLabels: { fast: "Fast", logical: "Logical", planned: "Planned" },
         thinkInstructions: {
-          fast: "Give a fast, short, clear, direct, and complete answer.",
-          logical: "Keep it fast and concise while explaining logically with clear reasoning.",
-          planned: "Provide a fast, concise, complete step-by-step action plan."
+          fast: "Give a fast, clear, direct, and complete answer without cutting off.",
+          logical: "Explain logically with clear reasoning and complete every thought cleanly.",
+          planned: "Provide a complete, well-structured step-by-step action plan."
         },
         welcome: "Hi! I'm VYN AI. You can chat with me, get things done, or ask about anything you're curious about.",
         placeholder: "Ask VYN AI anything...",
@@ -2793,12 +3076,12 @@
         stoppedMsg: "Réponse arrêtée.",
         timeoutMsg: "La réponse a pris trop de temps, veuillez réessayer.",
         langName: "French",
-        langLockRule: "MANDATORY LANGUAGE LOCK: Understand the user's message even with typos, but write 100% of your reply strictly in French.",
+        langLockRule: "MANDATORY LANGUAGE LOCK: Understand the user's message even with typos, and write 100% of your reply strictly in French without cutting off.",
         thinkLabels: { fast: "Rapide", logical: "Logique", planned: "Planifié" },
         thinkInstructions: {
-          fast: "Donne une réponse rapide, courte, claire, directe et complète.",
-          logical: "Reste rapide et concis tout en expliquant de manière logique et claire.",
-          planned: "Propose un plan d'action rapide, concis et complet étape par étape."
+          fast: "Donne une réponse rapide, claire, directe et complète.",
+          logical: "Explique de manière logique, claire et complète.",
+          planned: "Propose un plan d'action complet étape par étape."
         },
         welcome: "Salut ! Je suis VYN AI. Tu peux discuter avec moi, effectuer des tâches ou me poser toutes tes questions.",
         placeholder: "Demande n'importe quoi à VYN AI...",
@@ -2873,12 +3156,12 @@
         stoppedMsg: "Respuesta detenida.",
         timeoutMsg: "La respuesta tardó demasiado, inténtalo de nuevo.",
         langName: "Spanish",
-        langLockRule: "MANDATORY LANGUAGE LOCK: Understand the user's message even with typos, but write 100% of your reply strictly in Spanish.",
+        langLockRule: "MANDATORY LANGUAGE LOCK: Understand the user's message even with typos, and write 100% of your reply strictly in Spanish without cutting off.",
         thinkLabels: { fast: "Rápido", logical: "Lógico", planned: "Planificado" },
         thinkInstructions: {
-          fast: "Da una respuesta rápida, corta, clara, directa y completa.",
-          logical: "Sé rápido y conciso mientras explicas de forma lógica y razonada.",
-          planned: "Presenta un plan paso a paso rápido, conciso y completo."
+          fast: "Da una respuesta rápida, clara, directa y completa.",
+          logical: "Explica de forma lógica, razonada y completa.",
+          planned: "Presenta un plan paso a paso claro y completo."
         },
         welcome: "¡Hola! Soy VYN AI. Puedes chatear conmigo, realizar acciones o preguntarme lo que quieras.",
         placeholder: "Pregúntale lo que sea a VYN AI...",
@@ -2953,12 +3236,12 @@
         stoppedMsg: "Response stopped.",
         timeoutMsg: "The response took too long, please try again.",
         langName: "Auto-Detect (User Language)",
-        langLockRule: "AUTO-DETECT LANGUAGE MODE: Understand the user's message even with typos and reply 100% in that same language.",
+        langLockRule: "AUTO-DETECT LANGUAGE MODE: Understand the user's message even with typos and reply 100% in that same language without cutting off mid-sentence.",
         thinkLabels: { fast: "Fast", logical: "Logical", planned: "Planned" },
         thinkInstructions: {
-          fast: "Give a fast, short, clear, direct, and complete answer in the user's language.",
-          logical: "Keep it fast and concise while explaining logically in the user's language.",
-          planned: "Provide a fast, concise, complete step-by-step plan in the user's language."
+          fast: "Give a fast, clear, direct, and complete answer in the user's language.",
+          logical: "Explain logically and completely in the user's language.",
+          planned: "Provide a complete step-by-step plan in the user's language."
         },
         welcome: "Hi! I'm VYN AI. Speak or write in any language you want and I will reply in your exact language.",
         placeholder: "Ask VYN AI in any language...",
@@ -3097,7 +3380,7 @@
       const prompt = [
         langRule,
         `Provide a vivid, concise, and informative summary about "${placeName}" (coordinates: ${lat.toFixed(4)}, ${lng.toFixed(4)}).`,
-        `Include: 1) Where it is & what makes it famous, 2) Key geographical/cultural features, 3) Must-see landmarks or atmosphere. Keep it clean, well-structured, and engaging.`
+        `Include: 1) Where it is & what makes it famous, 2) Key geographical/cultural features, 3) Must-see landmarks or atmosphere. Keep it clean, well-structured, and complete.`
       ].join('\n\n');
 
       try {
@@ -3474,7 +3757,7 @@
 
       return [
         `CROSS-SLOT & ACTIVE MEMORY: You are currently in Slot ${activeSlotIndex + 1}. Keep full continuity with all messages in the current active slot, and also be aware of what was discussed in other slots so you understand the user's full context.`,
-        `When the user asks open-ended/continuation questions (like "napalım", "what next", or refers to past topics), you may naturally reference relevant topics from other slots if helpful, while keeping your answer focused, concise, and not randomly derailing the current thread.`,
+        `When the user asks open-ended/continuation questions (like "napalım", "what next", or refers to past topics), you may naturally reference relevant topics from other slots if helpful, while keeping your answer focused, complete, and not randomly derailing the current thread.`,
         `Other slots overview:\n${otherSlotsSummary.join('\n')}`
       ].join('\n');
     }
@@ -3539,7 +3822,7 @@
         if (parsed.currentThinkingMode) currentThinkingMode = parsed.currentThinkingMode;
         if (Array.isArray(parsed.savedCustomConcepts)) savedCustomConcepts = parsed.savedCustomConcepts;
         if (parsed.activeCustomConcept && parsed.activeCustomConcept.rawLabel) {
-          activeCustomConcept = parsed.activeCustomConcept;
+          activeCustomConcept = buildConceptConfig(parsed.activeCustomConcept.rawLabel);
         }
       } catch (e) {
         console.warn('Kayıt yüklenemedi:', e);
@@ -3945,7 +4228,7 @@
         btn.classList.toggle('active', btn.dataset.theme === currentTheme);
       });
       if (activeCustomConcept) {
-        applyCustomConcept(activeCustomConcept, false);
+        applyCustomConcept(activeCustomConcept, false, false);
       }
       saveState();
     }
@@ -4072,7 +4355,7 @@
     function autoResize(el) {
       el.style.height = 'auto';
       el.style.height = Math.min(el.scrollHeight, 120) + 'px';
-      syncViewportHeight();
+      chat.scrollTop = chat.scrollHeight;
     }
 
     function handleKey(e) {
@@ -4221,7 +4504,7 @@
 
     function buildConceptPromptRule() {
       if (!activeCustomConcept) return '';
-      return `ACTIVE ADMIN CONCEPT: The user enabled the "${activeCustomConcept.rawLabel}" atmosphere in Admin Panel. Keep answers insightful, smart, and helpful while subtly matching the "${activeCustomConcept.rawLabel}" vibe when natural.`;
+      return `ACTIVE ADMIN CONCEPT: The user enabled the "${activeCustomConcept.rawLabel}" theme in Admin Panel. Answer every question intelligently, accurately, and completely while naturally reflecting the "${activeCustomConcept.rawLabel}" vibe.`;
     }
 
     async function regenerateLastReply() {
@@ -4425,7 +4708,7 @@
       loadState();
       setTheme(currentTheme);
       if (activeCustomConcept) {
-        applyCustomConcept(activeCustomConcept, false);
+        applyCustomConcept(activeCustomConcept, false, true);
       } else {
         refreshAdminStatusUI();
       }
