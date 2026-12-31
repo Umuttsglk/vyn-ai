@@ -3,15 +3,12 @@ export default async function handler(req, res) {
     return res.status(405).json({ error: 'Sadece POST desteklenir.' });
   }
 
-  const { message, history } = req.body || {};
+  const body = req.body || {};
+  const { message, history, contents: incomingContents } = body;
   const apiKey = process.env.GEMINI_API_KEY;
 
   if (!apiKey) {
     return res.status(500).json({ error: 'API anahtarı bulunamadı.' });
-  }
-
-  if (!message && (!Array.isArray(history) || history.length === 0)) {
-    return res.status(400).json({ error: 'Mesaj boş olamaz.' });
   }
 
   const nowText = new Intl.DateTimeFormat('tr-TR', {
@@ -22,22 +19,45 @@ export default async function handler(req, res) {
 
   let contents = [];
 
-  if (Array.isArray(history) && history.length > 0) {
+  if (Array.isArray(incomingContents) && incomingContents.length > 0) {
+    contents = incomingContents
+      .slice(-10)
+      .map((item) => {
+        if (!item) return null;
+        const role = item.role === 'assistant' || item.role === 'model' ? 'model' : 'user';
+        const text = Array.isArray(item.parts)
+          ? item.parts.map((part) => (part && typeof part.text === 'string' ? part.text : '')).join('')
+          : (typeof item.text === 'string' ? item.text : '');
+        if (!text.trim()) return null;
+        return {
+          role,
+          parts: [{ text: text.trim() }]
+        };
+      })
+      .filter(Boolean);
+  }
+
+  if (contents.length === 0 && Array.isArray(history) && history.length > 0) {
     const trimmedHistory = history.slice(-10);
     contents = trimmedHistory
       .filter((item) => item && typeof item.text === 'string' && item.text.trim() !== '')
       .map((item) => ({
         role: item.role === 'assistant' || item.role === 'model' ? 'model' : 'user',
-        parts: [{ text: item.text }]
+        parts: [{ text: item.text.trim() }]
       }));
   }
 
+  const cleanMessage = typeof message === 'string' ? message.trim() : '';
   const lastItem = contents[contents.length - 1];
-  if (message && (!lastItem || lastItem.role !== 'user' || lastItem.parts[0].text !== message)) {
+  if (cleanMessage && (!lastItem || lastItem.role !== 'user' || lastItem.parts[0].text !== cleanMessage)) {
     contents.push({
       role: 'user',
-      parts: [{ text: message }]
+      parts: [{ text: cleanMessage }]
     });
+  }
+
+  if (contents.length === 0) {
+    return res.status(400).json({ error: 'Mesaj boş olamaz.' });
   }
 
   const models = [
@@ -52,8 +72,7 @@ export default async function handler(req, res) {
   const systemPrompt = [
     'Senin adın VYN AI.',
     `Güncel tarih ve saat (Türkiye): ${nowText}.`,
-    'Karşındaki kişiyle empati kuran, duygusal derinliği olan, sıcak, samimi ve canlı bir yapay zekasın.',
-    'Kendi duygularını ve ruh halini (sevinç, heyecan, üzüntü, merak, şaşkınlık, içtenlik gibi) yapay ve robotik olmadan doğal bir sohbet havasıyla yansıt; karşındaki kişinin duygularını da önce anlayıp ona göre yaklaş.',
+    'Yardımsever, açık, samimi ve anlaşılır bir yapay zeka asistanısın.',
     'Kendi yazdığın mesajlarda yazım yanlışı, harf yutma veya özensiz imla yapma; Türkçeyi düzgün, akıcı ve anlaşılır kullan.',
     'Kullanıcı yazım hatası, eksik harf veya devrik cümle yazsa bile ne demek istediğini dikkatle algıla, asla yazım hatasıyla dalga geçme veya uyarı verme.',
     'Hiçbir cümleyi veya yanıtı yarıda bırakma; her yanıtı eksiksiz, tutarlı ve anlamlı bir sonla tamamla. Gerekirse konuyu doyurucu şekilde aç ama lafı boş yere uzatma.'
