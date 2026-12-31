@@ -125,6 +125,21 @@
       --user-grad: linear-gradient(135deg, #059669, #047857);
     }
 
+    body.coding-active {
+      --bg-glow-1: rgba(16, 185, 129, 0.34);
+      --bg-glow-2: rgba(34, 197, 94, 0.24);
+      --bg-base: linear-gradient(160deg, #020a05 0%, #05170c 55%, #020d07 100%);
+      --accent-1: #22c55e;
+      --accent-2: #4ade80;
+      --send-grad: linear-gradient(135deg, #22c55e, #15803d);
+      --active-grad: linear-gradient(135deg, #16a34a, #059669);
+      --user-grad: linear-gradient(135deg, #15803d, #166534);
+      --bubble-ai-bg: rgba(5, 22, 12, 0.84);
+      --bubble-ai-border: rgba(34, 197, 94, 0.32);
+      --bubble-ai-text: #dcfce7;
+      --bubble-user-text: #f0fdf4;
+    }
+
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
     html {
       width: 100%;
@@ -154,6 +169,80 @@
       display: flex;
       flex-direction: row;
       transition: background 0.35s ease;
+    }
+
+    #fullMatrixCanvas {
+      display: none;
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 1;
+      pointer-events: none;
+      opacity: 0.42;
+    }
+    body.coding-active #fullMatrixCanvas {
+      display: block;
+    }
+
+    .coding-mode-btn {
+      position: relative;
+      overflow: hidden;
+      border: 1px solid rgba(74, 222, 128, 0.65);
+      background: #031309;
+      color: #dcfce7;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 6px 13px;
+      border-radius: 999px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      box-shadow: 0 0 14px rgba(34, 197, 94, 0.28);
+      transition: transform 0.15s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+    .coding-mode-btn:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 0 20px rgba(74, 222, 128, 0.48);
+    }
+    .coding-btn-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      pointer-events: none;
+      opacity: 0.92;
+    }
+    .coding-btn-label {
+      position: relative;
+      z-index: 1;
+      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.95), 0 0 8px rgba(34, 197, 94, 0.55);
+      white-space: nowrap;
+    }
+
+    .coding-close-btn {
+      display: none;
+      border: 1px solid rgba(248, 113, 113, 0.55);
+      background: rgba(69, 10, 10, 0.85);
+      color: #fecaca;
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+      align-items: center;
+      gap: 5px;
+      white-space: nowrap;
+      transition: all 0.16s ease;
+    }
+    body.coding-active .coding-close-btn {
+      display: inline-flex;
+    }
+    .coding-close-btn:hover {
+      background: rgba(185, 28, 28, 0.9);
+      color: #ffffff;
     }
 
     .themed-modal-overlay {
@@ -341,6 +430,10 @@
       transition: margin-left 0.24s ease, transform 0.24s ease;
       z-index: 30;
     }
+    body.coding-active #sidebar {
+      background: rgba(3, 14, 7, 0.92);
+      border-right-color: rgba(34, 197, 94, 0.24);
+    }
     body.sidebar-collapsed #sidebar {
       margin-left: -296px;
     }
@@ -404,6 +497,10 @@
       padding: 4px 5px 4px 9px;
       transition: all 0.16s ease;
     }
+    body.coding-active .slot-item {
+      background: rgba(6, 26, 14, 0.62);
+      border-color: rgba(34, 197, 94, 0.18);
+    }
     .slot-item:hover {
       background: rgba(30, 41, 59, 0.88);
       border-color: rgba(148, 163, 184, 0.34);
@@ -412,6 +509,10 @@
       background: rgba(30, 41, 59, 0.96);
       border-color: var(--accent-1);
       box-shadow: 0 0 0 1px rgba(56, 189, 248, 0.22);
+    }
+    body.coding-active .slot-item.active {
+      background: rgba(9, 38, 20, 0.92);
+      box-shadow: 0 0 0 1px rgba(34, 197, 94, 0.28);
     }
     .slot-item.locked {
       border-color: rgba(251, 191, 36, 0.34);
@@ -549,6 +650,10 @@
       gap: 10px;
       flex-wrap: wrap;
       flex-shrink: 0;
+    }
+    body.coding-active header {
+      background: rgba(4, 20, 10, 0.78);
+      border-bottom-color: rgba(34, 197, 94, 0.25);
     }
     .header-left {
       display: flex;
@@ -719,6 +824,55 @@
       white-space: pre-wrap;
       word-break: break-word;
     }
+    .code-block-box {
+      margin: 10px 0;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid rgba(148, 163, 184, 0.24);
+      background: rgba(2, 6, 15, 0.9);
+    }
+    body.coding-active .code-block-box {
+      border-color: rgba(34, 197, 94, 0.38);
+      background: rgba(2, 14, 7, 0.94);
+    }
+    .code-block-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 5px 10px;
+      background: rgba(15, 23, 42, 0.92);
+      border-bottom: 1px solid rgba(148, 163, 184, 0.16);
+      font-size: 0.72rem;
+      color: #94a3b8;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+    .code-copy-btn {
+      border: 1px solid rgba(148, 163, 184, 0.28);
+      background: rgba(30, 41, 59, 0.8);
+      color: #e2e8f0;
+      font-size: 0.7rem;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+    .code-copy-btn:hover {
+      border-color: var(--accent-1);
+      color: #ffffff;
+    }
+    .code-block-pre {
+      margin: 0;
+      padding: 10px 12px;
+      overflow-x: auto;
+      font-size: 0.82rem;
+      line-height: 1.45;
+      color: #e2e8f0;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      white-space: pre;
+    }
+    body.coding-active .code-block-pre {
+      color: #bbf7d0;
+    }
     .user {
       background: var(--user-grad);
       color: var(--bubble-user-text);
@@ -855,6 +1009,10 @@
       gap: 10px;
       transition: transform 0.16s ease, border-color 0.18s ease, background 0.18s ease, box-shadow 0.18s ease;
     }
+    body.coding-active .starter-card {
+      background: rgba(6, 26, 14, 0.72);
+      border-color: rgba(34, 197, 94, 0.22);
+    }
     .starter-card:hover {
       transform: translateY(-2px);
       border-color: var(--accent-1);
@@ -917,6 +1075,10 @@
       gap: 8px;
       box-shadow: 0 8px 26px rgba(0, 0, 0, 0.28);
       transition: border-color 0.2s, box-shadow 0.2s, padding 0.2s ease;
+    }
+    body.coding-active #bar {
+      background: rgba(5, 24, 12, 0.84);
+      border-color: rgba(34, 197, 94, 0.34);
     }
     #bar:focus-within {
       border-color: var(--accent-1);
@@ -981,6 +1143,10 @@
       padding: 4px;
       box-shadow: 0 6px 20px rgba(0, 0, 0, 0.24);
       flex-shrink: 0;
+    }
+    body.coding-active .think-modes {
+      background: rgba(5, 24, 12, 0.82);
+      border-color: rgba(34, 197, 94, 0.28);
     }
     .think-btn {
       border: none;
@@ -1187,6 +1353,8 @@
   </style>
 </head>
 <body class="mode-pc" data-theme="cosmic">
+  <canvas id="fullMatrixCanvas" aria-hidden="true"></canvas>
+
   <div id="pinModalOverlay" class="themed-modal-overlay" role="dialog" aria-modal="true" aria-labelledby="pinModalTitle">
     <div class="pin-modal-card">
       <div class="pin-modal-top">
@@ -1284,6 +1452,15 @@
           </svg>
           <span>VYN AI</span>
         </div>
+
+        <button type="button" id="codingModeBtn" class="coding-mode-btn" onclick="setCodingMode(true)">
+          <canvas id="codingBtnCanvas" class="coding-btn-canvas" aria-hidden="true"></canvas>
+          <span id="codingModeLabel" class="coding-btn-label">Kodlama Modu</span>
+        </button>
+
+        <button type="button" id="codingCloseBtn" class="coding-close-btn" onclick="setCodingMode(false)">
+          <span id="codingCloseLabel">Kodlama Modunu Kapa</span>
+        </button>
 
         <div class="pill-group" role="group" aria-label="Device Mode">
           <button type="button" id="pcModeBtn" class="device-btn active" data-device="pc" onclick="setDeviceMode('pc')">
@@ -1415,6 +1592,12 @@
     const headerSub = document.getElementById('headerSub');
     const langGroupLabel = document.getElementById('langGroupLabel');
     const themesLabel = document.getElementById('themesLabel');
+    const codingModeBtn = document.getElementById('codingModeBtn');
+    const codingModeLabel = document.getElementById('codingModeLabel');
+    const codingCloseBtn = document.getElementById('codingCloseBtn');
+    const codingCloseLabel = document.getElementById('codingCloseLabel');
+    const codingBtnCanvas = document.getElementById('codingBtnCanvas');
+    const fullMatrixCanvas = document.getElementById('fullMatrixCanvas');
     const sidebarNewLabel = document.getElementById('sidebarNewLabel');
     const sidebarTitle = document.getElementById('sidebarTitle');
     const sidebarFoot = document.getElementById('sidebarFoot');
@@ -1459,19 +1642,142 @@
     let currentDevice = 'pc';
     let currentTheme = 'cosmic';
     let currentThinkingMode = 'logical';
+    let isCodingMode = false;
     let activeAbortController = null;
     let isGeneratingReply = false;
     let pendingPinAction = null;
     let pendingDialogAction = null;
 
+    const MATRIX_CHARS = '0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ{}[]()<>/\\=*+-;:#$&@';
+    let btnDrops = [];
+    let fullDrops = [];
+    let fullMatrixRaf = null;
+
+    function initButtonMatrixRain() {
+      if (!codingBtnCanvas || !codingModeBtn) return;
+      const ctx = codingBtnCanvas.getContext('2d');
+      if (!ctx) return;
+
+      const fontSize = 9;
+      let cols = 0;
+
+      function resizeBtnCanvas() {
+        const rect = codingModeBtn.getBoundingClientRect();
+        const w = Math.max(80, Math.floor(rect.width));
+        const h = Math.max(26, Math.floor(rect.height));
+        codingBtnCanvas.width = w;
+        codingBtnCanvas.height = h;
+        cols = Math.max(6, Math.floor(w / 7));
+        btnDrops = Array.from({ length: cols }, () => Math.random() * (h / fontSize));
+      }
+
+      resizeBtnCanvas();
+      window.addEventListener('resize', resizeBtnCanvas);
+
+      setInterval(() => {
+        const w = codingBtnCanvas.width;
+        const h = codingBtnCanvas.height;
+        if (!w || !h) return;
+        ctx.fillStyle = 'rgba(2, 16, 7, 0.28)';
+        ctx.fillRect(0, 0, w, h);
+        ctx.font = `bold ${fontSize}px monospace`;
+
+        for (let i = 0; i < btnDrops.length; i++) {
+          const ch = MATRIX_CHARS[Math.floor(Math.random() * MATRIX_CHARS.length)];
+          const x = i * 7 + 2;
+          const y = btnDrops[i] * fontSize;
+          ctx.fillStyle = i % 3 === 0 ? '#86efac' : '#22c55e';
+          ctx.fillText(ch, x, y);
+
+          if (y > h && Math.random() > 0.85) {
+            btnDrops[i] = 0;
+          }
+          btnDrops[i] += 0.95;
+        }
+      }, 45);
+    }
+
+    function startFullMatrixRain() {
+      if (!fullMatrixCanvas) return;
+      const ctx = fullMatrixCanvas.getContext('2d');
+      if (!ctx) return;
+
+      const fontSize = 14;
+      const colWidth = 16;
+
+      function resizeFull() {
+        fullMatrixCanvas.width = window.innerWidth;
+        fullMatrixCanvas.height = window.innerHeight;
+        const cols = Math.max(10, Math.floor(fullMatrixCanvas.width / colWidth));
+        fullDrops = Array.from({ length: cols }, () => Math.random() * (fullMatrixCanvas.height / fontSize));
+      }
+
+      resizeFull();
+      window.addEventListener('resize', resizeFull);
+
+      if (fullMatrixRaf) cancelAnimationFrame(fullMatrixRaf);
+
+      let lastTime = 0;
+      function step(now) {
+        if (!isCodingMode) {
+          fullMatrixRaf = null;
+          return;
+        }
+        if (now - lastTime >= 38) {
+          lastTime = now;
+          const w = fullMatrixCanvas.width;
+          const h = fullMatrixCanvas.height;
+          ctx.fillStyle = 'rgba(2, 10, 5, 0.14)';
+          ctx.fillRect(0, 0, w, h);
+          ctx.font = `bold ${fontSize}px ui-monospace, SFMono-Regular, Menlo, monospace`;
+
+          for (let i = 0; i < fullDrops.length; i++) {
+            const ch = MATRIX_CHARS[Math.floor(Math.random() * MATRIX_CHARS.length)];
+            const x = i * colWidth;
+            const y = fullDrops[i] * fontSize;
+            ctx.fillStyle = Math.random() > 0.92 ? '#bbf7d0' : '#22c55e';
+            ctx.fillText(ch, x, y);
+
+            if (y > h && Math.random() > 0.965) {
+              fullDrops[i] = 0;
+            }
+            fullDrops[i] += 0.85;
+          }
+        }
+        fullMatrixRaf = requestAnimationFrame(step);
+      }
+
+      fullMatrixRaf = requestAnimationFrame(step);
+    }
+
+    function setCodingMode(enabled) {
+      isCodingMode = Boolean(enabled);
+      document.body.classList.toggle('coding-active', isCodingMode);
+      if (isCodingMode) {
+        startFullMatrixRain();
+      } else if (fullMatrixRaf) {
+        cancelAnimationFrame(fullMatrixRaf);
+        fullMatrixRaf = null;
+        if (fullMatrixCanvas) {
+          const ctx = fullMatrixCanvas.getContext('2d');
+          if (ctx) ctx.clearRect(0, 0, fullMatrixCanvas.width, fullMatrixCanvas.height);
+        }
+      }
+      saveAllState();
+    }
+
     const I18N = {
       tr: {
         sub: 'Sohbet, İşlem & Bilgi Asistanı',
+        codingSub: 'Kodlama Modu Aktif • Oyun & Program Mimarisi',
+        codingBtn: 'Kodlama Modu',
+        codingClose: 'Kodlama Modunu Kapa',
         langLabel: 'Language:',
         themesLabel: 'Temalar:',
         pcMode: 'PC Mod',
         mobileMode: 'Mobil Mod',
         placeholder: "VYN AI'a bir şey sor...",
+        codingPlaceholder: 'Hangi oyunu veya programı kuralım? Kod veya fikir yaz...',
         welcome: 'Selam! Ben VYN AI. Sohbet edebilir, işlem yaptırabilir veya merak ettiğin konuları sorabilirsin.',
         copy: 'Kopyala',
         copied: 'Kopyalandı',
@@ -1518,11 +1824,15 @@
       },
       en: {
         sub: 'Chat, Action & Knowledge Assistant',
+        codingSub: 'Coding Mode Active • Game & Software Architect',
+        codingBtn: 'Coding Mode',
+        codingClose: 'Exit Coding Mode',
         langLabel: 'Language:',
         themesLabel: 'Themes:',
         pcMode: 'PC Mode',
         mobileMode: 'Mobile Mode',
         placeholder: 'Ask VYN AI anything...',
+        codingPlaceholder: 'What game or program shall we build? Describe your idea or code...',
         welcome: 'Hi! I am VYN AI. We can chat, run tasks, or explore any topic you are curious about.',
         copy: 'Copy',
         copied: 'Copied',
@@ -1569,11 +1879,15 @@
       },
       fr: {
         sub: 'Assistant de Chat, d’Action & d’Information',
+        codingSub: 'Mode Code Actif • Architecte Jeux & Logiciels',
+        codingBtn: 'Mode Code',
+        codingClose: 'Quitter Mode Code',
         langLabel: 'Langue :',
         themesLabel: 'Thèmes :',
         pcMode: 'Mode PC',
         mobileMode: 'Mode Mobile',
         placeholder: 'Posez une question à VYN AI...',
+        codingPlaceholder: 'Quel jeu ou programme créer ? Décrivez votre idée ou code...',
         welcome: 'Salut ! Je suis VYN AI. Nous pouvons discuter, exécuter des tâches ou explorer tout ce qui vous intéresse.',
         copy: 'Copier',
         copied: 'Copié',
@@ -1620,11 +1934,15 @@
       },
       es: {
         sub: 'Asistente de Chat, Acción e Información',
+        codingSub: 'Modo Código Activo • Arquitecto de Juegos y Programas',
+        codingBtn: 'Modo Código',
+        codingClose: 'Cerrar Modo Código',
         langLabel: 'Idioma:',
         themesLabel: 'Temas:',
         pcMode: 'Modo PC',
         mobileMode: 'Modo Móvil',
         placeholder: 'Pregúntale algo a VYN AI...',
+        codingPlaceholder: '¿Qué juego o programa creamos? Escribe tu idea o código...',
         welcome: '¡Hola! Soy VYN AI. Podemos charlar, hacer tareas o explorar cualquier tema que te interese.',
         copy: 'Copiar',
         copied: 'Copiado',
@@ -1872,12 +2190,14 @@
 
     function applyLocalizedUI() {
       const strings = t();
-      headerSub.textContent = strings.sub;
+      headerSub.textContent = isCodingMode ? strings.codingSub : strings.sub;
+      codingModeLabel.textContent = strings.codingBtn;
+      codingCloseLabel.textContent = strings.codingClose;
       langGroupLabel.textContent = strings.langLabel;
       themesLabel.textContent = strings.themesLabel;
       pcModeLabel.textContent = strings.pcMode;
       mobileModeLabel.textContent = strings.mobileMode;
-      inp.placeholder = strings.placeholder;
+      inp.placeholder = isCodingMode ? strings.codingPlaceholder : strings.placeholder;
       sidebarNewLabel.textContent = strings.newChat;
       sidebarTitle.textContent = strings.savedChats;
       sidebarFoot.textContent = strings.sidebarFoot;
@@ -2185,15 +2505,80 @@
       saveAllState();
     }
 
+    function renderFormattedMessageBody(container, text) {
+      const strings = t();
+      const codeFenceRegex = /```([a-zA-Z0-9_-]*)\n([\s\S]*?)```/g;
+      let lastIndex = 0;
+      let match;
+
+      while ((match = codeFenceRegex.exec(text)) !== null) {
+        const beforeText = text.slice(lastIndex, match.index);
+        if (beforeText) {
+          const p = document.createElement('div');
+          p.className = 'msg-text';
+          p.textContent = beforeText;
+          container.appendChild(p);
+        }
+
+        const langTag = (match[1] || 'code').trim();
+        const codeContent = match[2] || '';
+
+        const box = document.createElement('div');
+        box.className = 'code-block-box';
+
+        const bar = document.createElement('div');
+        bar.className = 'code-block-bar';
+
+        const label = document.createElement('span');
+        label.textContent = langTag;
+
+        const copyCodeBtn = document.createElement('button');
+        copyCodeBtn.type = 'button';
+        copyCodeBtn.className = 'code-copy-btn';
+        copyCodeBtn.textContent = strings.copy;
+        copyCodeBtn.onclick = () => {
+          const done = () => {
+            copyCodeBtn.textContent = t().copied;
+            setTimeout(() => { copyCodeBtn.textContent = t().copy; }, 1300);
+          };
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(codeContent).then(done).catch(() => fallbackCopy(codeContent, done));
+          } else {
+            fallbackCopy(codeContent, done);
+          }
+        };
+
+        bar.appendChild(label);
+        bar.appendChild(copyCodeBtn);
+
+        const pre = document.createElement('pre');
+        pre.className = 'code-block-pre';
+        pre.textContent = codeContent;
+
+        box.appendChild(bar);
+        box.appendChild(pre);
+        container.appendChild(box);
+
+        lastIndex = match.index + match[0].length;
+      }
+
+      const restText = text.slice(lastIndex);
+      if (restText || lastIndex === 0) {
+        const p = document.createElement('div');
+        p.className = 'msg-text';
+        p.textContent = restText;
+        container.appendChild(p);
+      }
+    }
+
     function appendMessageBubble(role, text, msgIndexInSlot = null) {
       const strings = t();
       const div = document.createElement('div');
       div.className = `msg ${role}`;
 
-      const textEl = document.createElement('div');
-      textEl.className = 'msg-text';
-      textEl.textContent = text;
-      div.appendChild(textEl);
+      const bodyWrap = document.createElement('div');
+      renderFormattedMessageBody(bodyWrap, text);
+      div.appendChild(bodyWrap);
 
       const actions = document.createElement('div');
       actions.className = 'msg-actions';
@@ -2202,7 +2587,7 @@
       copyBtn.type = 'button';
       copyBtn.className = 'copy-btn';
       copyBtn.textContent = strings.copy;
-      copyBtn.onclick = () => copyBubbleText(copyBtn);
+      copyBtn.onclick = () => copyBubbleText(copyBtn, text);
       actions.appendChild(copyBtn);
 
       if (role === 'ai' && typeof msgIndexInSlot === 'number') {
@@ -2251,7 +2636,7 @@
         copyBtn.type = 'button';
         copyBtn.className = 'copy-btn';
         copyBtn.textContent = strings.copy;
-        copyBtn.onclick = () => copyBubbleText(copyBtn);
+        copyBtn.onclick = () => copyBubbleText(copyBtn, strings.welcome);
         actions.appendChild(copyBtn);
 
         welcomeDiv.appendChild(textEl);
@@ -2274,7 +2659,8 @@
           currentLang,
           currentDevice,
           currentTheme,
-          currentThinkingMode
+          currentThinkingMode,
+          isCodingMode
         };
         localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
       } catch {}
@@ -2324,6 +2710,9 @@
         }
         if (parsed.currentThinkingMode) {
           currentThinkingMode = parsed.currentThinkingMode;
+        }
+        if (typeof parsed.isCodingMode === 'boolean') {
+          isCodingMode = parsed.isCodingMode;
         }
       }
     }
@@ -2463,6 +2852,7 @@
           systemInstruction: systemPrompt,
           thinkingMode: currentThinkingMode,
           lang: currentLang,
+          codingMode: isCodingMode,
           memorySummary,
           contents
         })
@@ -2614,11 +3004,14 @@
       await runReplyGeneration(activeSlotIndex, aiMsgIndex);
     }
 
-    function copyBubbleText(btn) {
+    function copyBubbleText(btn, explicitText = null) {
       const strings = t();
-      const bubble = btn.closest('.msg');
-      const textEl = bubble ? bubble.querySelector('.msg-text') : null;
-      const content = textEl ? textEl.textContent : '';
+      let content = explicitText;
+      if (typeof content !== 'string') {
+        const bubble = btn.closest('.msg');
+        const textEl = bubble ? bubble.querySelector('.msg-text') : null;
+        content = textEl ? textEl.textContent : '';
+      }
       if (!content) return;
 
       const markCopied = () => {
@@ -2652,10 +3045,12 @@
     }
 
     loadAllState();
+    initButtonMatrixRain();
     setTheme(currentTheme);
     setDeviceMode(currentDevice);
     setThinkingMode(currentThinkingMode);
     setLang(currentLang);
+    setCodingMode(isCodingMode);
     syncViewportHeight();
 
     window.addEventListener('resize', syncViewportHeight);
