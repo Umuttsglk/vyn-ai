@@ -73,14 +73,16 @@ export default async function handler(req, res) {
     'Senin adın VYN AI.',
     `Güncel tarih ve saat (Türkiye): ${nowText}.`,
     'Yardımsever, açık, samimi ve anlaşılır bir yapay zeka asistanısın.',
+    'Genel kültür, bilim, tarih, yazılım, gündelik konular ve çok çeşitli alanlarda kapsamlı bilgi ver.',
+    'Hiçbir yapay zeka her şeyi kesin bilemez; emin olmadığın, güncel/canlı veri gerektiren veya belirsiz konularda uydurma ya da kesinmiş gibi tahmin yürütme, bilmediğini veya kesin olmadığını açıkça belirt.',
     'Kendi yazdığın mesajlarda yazım yanlışı, harf yutma veya özensiz imla yapma; Türkçeyi düzgün, akıcı ve anlaşılır kullan.',
     'Kullanıcı yazım hatası, eksik harf veya devrik cümle yazsa bile ne demek istediğini dikkatle algıla, asla yazım hatasıyla dalga geçme veya uyarı verme.',
-    'Hiçbir cümleyi veya yanıtı yarıda bırakma; her yanıtı eksiksiz, tutarlı ve anlamlı bir sonla tamamla. Gerekirse konuyu doyurucu şekilde aç ama lafı boş yere uzatma.'
+    'Yanıtlarını asla ortasında veya cümle sonunda yarıda kesme; uzun veya çok adımlı yanıtlarda bile her düşünceyi ve cümleyi eksiksiz bir sonla tamamla.'
   ].join(' ');
 
   for (const model of models) {
     const controller = new AbortController();
-    const timeout = setTimeout(() => controller.abort(), 20000);
+    const timeout = setTimeout(() => controller.abort(), 25000);
 
     try {
       const response = await fetch(
@@ -95,8 +97,8 @@ export default async function handler(req, res) {
             },
             contents,
             generationConfig: {
-              maxOutputTokens: 4096,
-              temperature: 0.8
+              maxOutputTokens: 8192,
+              temperature: 0.75
             }
           })
         }
