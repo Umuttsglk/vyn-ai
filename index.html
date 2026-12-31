@@ -168,7 +168,7 @@
       color: #f8fafc;
       display: flex;
       flex-direction: row;
-      transition: background 0.35s ease;
+      transition: background 0.3s ease;
     }
 
     #fullMatrixCanvas {
@@ -246,19 +246,19 @@
     }
 
     .intro-trigger-btn {
-      border: 1px solid rgba(148, 163, 184, 0.28);
-      background: linear-gradient(135deg, rgba(30, 41, 59, 0.86), rgba(15, 23, 42, 0.86));
+      border: 1px solid rgba(148, 163, 184, 0.3);
+      background: linear-gradient(135deg, rgba(30, 41, 59, 0.9), rgba(15, 23, 42, 0.9));
       color: #f8fafc;
       font-size: 0.76rem;
       font-weight: 700;
-      padding: 6px 12px;
+      padding: 6px 13px;
       border-radius: 999px;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
       gap: 6px;
       white-space: nowrap;
-      transition: transform 0.16s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+      transition: transform 0.15s ease, border-color 0.2s ease, box-shadow 0.2s ease;
     }
     .intro-trigger-btn:hover {
       transform: translateY(-1px);
@@ -271,244 +271,469 @@
       position: fixed;
       inset: 0;
       z-index: 90;
-      padding: 20px 16px;
+      padding: 12px;
       align-items: center;
       justify-content: center;
       background:
-        radial-gradient(circle at 20% 20%, var(--bg-glow-1), transparent 50%),
-        radial-gradient(circle at 82% 78%, var(--bg-glow-2), transparent 50%),
-        rgba(4, 7, 15, 0.88);
-      backdrop-filter: blur(18px);
+        radial-gradient(circle at 18% 18%, var(--bg-glow-1), transparent 52%),
+        radial-gradient(circle at 82% 82%, var(--bg-glow-2), transparent 52%),
+        rgba(3, 6, 13, 0.92);
+      backdrop-filter: blur(16px);
       overflow: hidden;
     }
     #introOverlay.open {
       display: flex;
-      animation: introFadeIn 0.28s ease;
+      animation: fastFadeIn 0.22s ease-out both;
     }
-    @keyframes introFadeIn {
+
+    @keyframes fastFadeIn {
       from { opacity: 0; }
       to { opacity: 1; }
     }
-    @keyframes heroTitleIn {
+    @keyframes titleDropSmooth {
       0% {
         opacity: 0;
-        transform: translateY(-16px) scale(0.94);
-        letter-spacing: 0.18em;
+        transform: translate3d(0, -14px, 0) scale(0.96);
       }
       100% {
         opacity: 1;
-        transform: translateY(0) scale(1);
-        letter-spacing: 0.08em;
+        transform: translate3d(0, 0, 0) scale(1);
       }
     }
-    @keyframes heroSubIn {
+    @keyframes subRiseSmooth {
       0% {
         opacity: 0;
-        transform: translateY(14px);
+        transform: translate3d(0, 12px, 0);
       }
       100% {
         opacity: 1;
-        transform: translateY(0);
+        transform: translate3d(0, 0, 0);
       }
     }
-    @keyframes slideFromRight {
+    @keyframes lockShake {
+      0%, 100% { transform: translate3d(0, 0, 0) rotate(0deg); }
+      20% { transform: translate3d(-8px, 0, 0) rotate(-7deg); }
+      40% { transform: translate3d(8px, 0, 0) rotate(7deg); }
+      60% { transform: translate3d(-6px, 0, 0) rotate(-4deg); }
+      80% { transform: translate3d(6px, 0, 0) rotate(4deg); }
+    }
+    @keyframes pageTurnForward {
       0% {
         opacity: 0;
-        transform: translateX(34px) scale(0.985);
+        transform: perspective(1400px) rotateY(22deg) translate3d(28px, 0, 0);
       }
       100% {
         opacity: 1;
-        transform: translateX(0) scale(1);
+        transform: perspective(1400px) rotateY(0deg) translate3d(0, 0, 0);
       }
     }
-    @keyframes slideFromLeft {
+    @keyframes pageTurnBackward {
       0% {
         opacity: 0;
-        transform: translateX(-34px) scale(0.985);
+        transform: perspective(1400px) rotateY(-22deg) translate3d(-28px, 0, 0);
       }
       100% {
         opacity: 1;
-        transform: translateX(0) scale(1);
+        transform: perspective(1400px) rotateY(0deg) translate3d(0, 0, 0);
       }
     }
-    @keyframes floatPulse {
-      0%, 100% { transform: translateY(0); }
-      50% { transform: translateY(-4px); }
+    @keyframes lineStaggerIn {
+      0% {
+        opacity: 0;
+        transform: translate3d(0, 10px, 0);
+      }
+      100% {
+        opacity: 1;
+        transform: translate3d(0, 0, 0);
+      }
     }
 
     .intro-shell {
       position: relative;
       width: 100%;
-      max-width: 780px;
-      max-height: 100%;
-      background: rgba(12, 19, 36, 0.88);
-      border: 1px solid rgba(148, 163, 184, 0.22);
-      border-radius: 26px;
-      padding: 22px 24px 20px;
-      box-shadow: 0 26px 70px rgba(0, 0, 0, 0.6), 0 0 40px var(--bg-glow-1);
+      max-width: 1180px;
+      height: 100%;
+      max-height: 94vh;
+      background: linear-gradient(165deg, rgba(11, 18, 34, 0.94), rgba(7, 12, 24, 0.96));
+      border: 1px solid rgba(148, 163, 184, 0.24);
+      border-radius: 28px;
+      padding: 18px 24px 16px;
+      box-shadow: 0 30px 90px rgba(0, 0, 0, 0.72), 0 0 50px var(--bg-glow-1);
       display: flex;
       flex-direction: column;
-      gap: 16px;
-      overflow-y: auto;
+      justify-content: space-between;
+      gap: 12px;
+      overflow: hidden;
     }
+
     .intro-top-bar {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
+      gap: 12px;
+      flex-shrink: 0;
     }
-    .intro-hero {
-      text-align: center;
-      padding: 4px 8px 2px;
-    }
-    .intro-hero-brand {
-      font-size: clamp(1.9rem, 4.5vw, 2.75rem);
-      font-weight: 900;
-      background: linear-gradient(135deg, var(--accent-1), #ffffff 55%, var(--accent-2));
-      -webkit-background-clip: text;
-      background-clip: text;
-      color: transparent;
-      animation: heroTitleIn 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
-    }
-    .intro-hero-sub {
-      margin-top: 4px;
-      font-size: clamp(0.95rem, 2.2vw, 1.15rem);
-      font-weight: 700;
-      color: #cbd5e1;
-      letter-spacing: 0.04em;
-      animation: heroSubIn 0.58s 0.08s cubic-bezier(0.22, 1, 0.36, 1) both;
+    .intro-hint {
+      font-size: 0.78rem;
+      color: #94a3b8;
+      font-weight: 600;
     }
     .intro-close-btn {
-      border: 1px solid rgba(148, 163, 184, 0.28);
-      background: rgba(30, 41, 59, 0.78);
-      color: #e2e8f0;
-      font-size: 0.78rem;
+      border: 1px solid rgba(148, 163, 184, 0.3);
+      background: rgba(30, 41, 59, 0.82);
+      color: #f8fafc;
+      font-size: 0.8rem;
       font-weight: 700;
-      padding: 7px 13px;
+      padding: 7px 14px;
       border-radius: 999px;
       cursor: pointer;
-      transition: all 0.16s ease;
+      transition: background 0.15s ease, border-color 0.15s ease, transform 0.15s ease;
     }
     .intro-close-btn:hover {
       border-color: #fb7185;
-      color: #ffffff;
-      background: rgba(190, 18, 60, 0.75);
+      background: rgba(190, 18, 60, 0.82);
+      transform: translateY(-1px);
     }
 
-    .intro-stage {
-      display: grid;
-      grid-template-columns: 46px minmax(0, 1fr) 46px;
+    .intro-hero {
+      text-align: center;
+      flex-shrink: 0;
+      padding: 2px 12px;
+    }
+    .intro-hero-brand {
+      font-size: clamp(2.1rem, 5vw, 3.3rem);
+      font-weight: 900;
+      background: linear-gradient(135deg, var(--accent-1), #ffffff 52%, var(--accent-2));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      will-change: transform, opacity;
+      animation: titleDropSmooth 0.42s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+    .intro-hero-sub {
+      margin-top: 2px;
+      font-size: clamp(1rem, 2.3vw, 1.3rem);
+      font-weight: 800;
+      color: #e2e8f0;
+      letter-spacing: 0.06em;
+      will-change: transform, opacity;
+      animation: subRiseSmooth 0.48s 0.06s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    .intro-center-area {
+      flex: 1;
+      min-height: 0;
+      display: flex;
       align-items: center;
-      gap: 12px;
-      min-height: 270px;
+      justify-content: center;
+      width: 100%;
+      overflow: hidden;
+    }
+
+    /* Gerçekçi 3D Kapalı Kitap Sahnesi (GTA tarzı yüksek kontrast, ışık/gölge ve doku derinliği) */
+    .book-cover-stage {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      perspective: 1800px;
+      will-change: transform, opacity;
+      animation: fastFadeIn 0.25s ease-out both;
+    }
+    .book-3d-wrap {
+      position: relative;
+      width: min(440px, 84vw);
+      height: min(500px, 56vh);
+      transform-style: preserve-3d;
+      transform: rotateX(11deg) rotateY(-14deg);
+      transition: transform 0.65s cubic-bezier(0.2, 0.85, 0.25, 1);
+      will-change: transform;
+    }
+    .book-3d-wrap.book-opening {
+      transform: rotateX(8deg) rotateY(-108deg) translate3d(40px, 0, 40px);
+    }
+
+    .book-hardcover {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      border-radius: 8px 22px 22px 8px;
+      background:
+        linear-gradient(135deg, rgba(255, 255, 255, 0.14) 0%, rgba(255, 255, 255, 0.02) 38%, rgba(0, 0, 0, 0.45) 100%),
+        repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.02) 0px, rgba(255, 255, 255, 0.02) 2px, transparent 2px, transparent 5px),
+        linear-gradient(155deg, #1b2438 0%, #0d1322 52%, #060912 100%);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      box-shadow:
+        -16px 14px 28px rgba(0, 0, 0, 0.78),
+        0 28px 65px rgba(0, 0, 0, 0.85),
+        inset 0 1px 1px rgba(255, 255, 255, 0.28),
+        inset -4px 0 14px rgba(0, 0, 0, 0.75);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      padding: 28px 24px 26px 34px;
+      overflow: hidden;
+    }
+
+    /* Kitap sırtı ve sayfa kenar derinliği */
+    .book-spine-ridge {
+      position: absolute;
+      top: 0;
+      left: 0;
+      bottom: 0;
+      width: 24px;
+      background:
+        linear-gradient(90deg,
+          rgba(0, 0, 0, 0.72) 0%,
+          rgba(255, 255, 255, 0.16) 28%,
+          rgba(0, 0, 0, 0.55) 68%,
+          rgba(255, 255, 255, 0.08) 100%);
+      border-right: 1px solid rgba(0, 0, 0, 0.65);
+    }
+    .book-page-edge {
+      position: absolute;
+      top: 10px;
+      right: -13px;
+      bottom: 10px;
+      width: 14px;
+      border-radius: 0 5px 5px 0;
+      background:
+        repeating-linear-gradient(180deg,
+          #e2e8f0 0px,
+          #e2e8f0 2px,
+          #94a3b8 2px,
+          #94a3b8 3.5px);
+      box-shadow: 4px 6px 16px rgba(0, 0, 0, 0.65);
+      transform: skewY(6deg);
+    }
+
+    .book-cover-frame {
+      width: 100%;
+      height: 100%;
+      border: 1.5px solid rgba(251, 191, 36, 0.42);
+      border-radius: 14px;
+      padding: 18px 14px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      background: radial-gradient(circle at 50% 35%, rgba(56, 189, 248, 0.08), transparent 68%);
+    }
+
+    .book-cover-heading {
+      text-align: center;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      font-weight: 900;
+      font-size: clamp(1.25rem, 3vw, 1.85rem);
+      color: #f8fafc;
+      text-shadow:
+        0 2px 0 rgba(0, 0, 0, 0.9),
+        0 8px 24px rgba(0, 0, 0, 0.8),
+        0 0 18px rgba(56, 189, 248, 0.35);
+    }
+    .book-cover-subline {
+      margin-top: 6px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: #fbbf24;
+    }
+
+    /* Tıklanabilir 3D Kilit */
+    .book-lock-btn {
+      position: relative;
+      border: 1.5px solid rgba(251, 191, 36, 0.68);
+      background: radial-gradient(circle at 30% 25%, rgba(254, 240, 138, 0.22), rgba(15, 23, 42, 0.95));
+      border-radius: 22px;
+      padding: 16px 24px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      color: #fde68a;
+      box-shadow:
+        0 14px 28px rgba(0, 0, 0, 0.75),
+        0 0 24px rgba(251, 191, 36, 0.22),
+        inset 0 1px 1px rgba(255, 255, 255, 0.35);
+      transition: transform 0.16s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+      will-change: transform;
+    }
+    .book-lock-btn:hover {
+      transform: scale(1.05);
+      border-color: #fde047;
+      box-shadow:
+        0 16px 34px rgba(0, 0, 0, 0.82),
+        0 0 32px rgba(251, 191, 36, 0.38);
+    }
+    .book-lock-btn.shaking {
+      animation: lockShake 0.36s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+    }
+    .book-lock-shackle {
+      transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+      transform-origin: 72% 45%;
+    }
+    .book-lock-btn.unlocked .book-lock-shackle {
+      transform: translate3d(4px, -7px, 0) rotate(28deg);
+    }
+    .lock-click-badge {
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      color: #fef08a;
+      background: rgba(0, 0, 0, 0.55);
+      padding: 4px 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(251, 191, 36, 0.35);
+    }
+
+    .book-cover-footer-hint {
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: #cbd5e1;
+      text-align: center;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.85);
+    }
+
+    /* Açık Kitap / Geniş Sunum Sahnesi (15 Sayfa) */
+    .intro-stage {
+      width: 100%;
+      height: 100%;
+      display: grid;
+      grid-template-columns: 54px minmax(0, 1fr) 54px;
+      align-items: center;
+      gap: 16px;
     }
     .intro-arrow-btn {
-      width: 46px;
-      height: 46px;
+      width: 54px;
+      height: 54px;
       border-radius: 50%;
-      border: 1px solid rgba(148, 163, 184, 0.28);
-      background: rgba(30, 41, 59, 0.85);
+      border: 1px solid rgba(148, 163, 184, 0.32);
+      background: rgba(23, 34, 58, 0.9);
       color: #f8fafc;
-      font-size: 1.25rem;
+      font-size: 1.5rem;
       font-weight: 700;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      transition: transform 0.16s ease, border-color 0.2s ease, background 0.2s ease, opacity 0.2s ease;
+      transition: transform 0.15s ease, border-color 0.15s ease, background 0.15s ease, opacity 0.15s ease;
+      will-change: transform;
     }
     .intro-arrow-btn:hover:not(:disabled) {
-      transform: scale(1.08);
+      transform: scale(1.07);
       border-color: var(--accent-1);
       background: var(--active-grad);
     }
     .intro-arrow-btn:disabled {
-      opacity: 0.28;
+      opacity: 0.25;
       cursor: default;
     }
 
     .intro-slide-card {
-      background: rgba(21, 31, 54, 0.86);
-      border: 1px solid rgba(148, 163, 184, 0.2);
-      border-radius: 20px;
-      padding: 20px 22px;
+      width: 100%;
+      height: 100%;
+      max-height: 100%;
+      background:
+        linear-gradient(145deg, rgba(24, 36, 62, 0.94), rgba(11, 18, 34, 0.96));
+      border: 1px solid rgba(148, 163, 184, 0.24);
+      border-left: 6px solid var(--accent-1);
+      border-radius: 10px 24px 24px 10px;
+      padding: 26px 30px;
       display: flex;
       flex-direction: column;
-      gap: 12px;
-      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.28);
+      justify-content: center;
+      gap: 16px;
+      overflow-y: auto;
+      box-shadow:
+        -12px 14px 32px rgba(0, 0, 0, 0.55),
+        0 20px 50px rgba(0, 0, 0, 0.5),
+        inset 0 1px 1px rgba(255, 255, 255, 0.14);
+      will-change: transform, opacity;
     }
-    .intro-slide-card.anim-next {
-      animation: slideFromRight 0.34s cubic-bezier(0.22, 1, 0.36, 1);
+    .intro-slide-card.turn-next {
+      animation: pageTurnForward 0.36s cubic-bezier(0.22, 1, 0.36, 1) both;
     }
-    .intro-slide-card.anim-prev {
-      animation: slideFromLeft 0.34s cubic-bezier(0.22, 1, 0.36, 1);
+    .intro-slide-card.turn-prev {
+      animation: pageTurnBackward 0.36s cubic-bezier(0.22, 1, 0.36, 1) both;
     }
+
     .intro-slide-header {
       display: flex;
       align-items: center;
-      gap: 12px;
+      gap: 14px;
+      animation: lineStaggerIn 0.32s 0.04s ease-out both;
     }
     .intro-icon-badge {
-      width: 42px;
-      height: 42px;
-      border-radius: 13px;
+      width: 48px;
+      height: 48px;
+      border-radius: 14px;
       background: var(--active-grad);
       color: #ffffff;
-      font-size: 1.15rem;
-      font-weight: 800;
+      font-size: 1.2rem;
+      font-weight: 900;
       display: flex;
       align-items: center;
       justify-content: center;
       flex-shrink: 0;
-      animation: floatPulse 2.6s ease-in-out infinite;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
     }
     .intro-slide-tag {
-      font-size: 0.72rem;
-      font-weight: 700;
+      font-size: 0.75rem;
+      font-weight: 800;
       text-transform: uppercase;
-      letter-spacing: 0.06em;
+      letter-spacing: 0.08em;
       color: var(--accent-1);
     }
     .intro-slide-title {
-      font-size: 1.18rem;
+      font-size: clamp(1.25rem, 2.6vw, 1.7rem);
       font-weight: 800;
       color: #f8fafc;
       margin-top: 2px;
     }
     .intro-slide-lead {
-      font-size: 0.92rem;
-      line-height: 1.52;
+      font-size: clamp(0.96rem, 1.4vw, 1.08rem);
+      line-height: 1.58;
       color: #cbd5e1;
+      animation: lineStaggerIn 0.34s 0.09s ease-out both;
     }
     .intro-points {
       list-style: none;
       display: flex;
       flex-direction: column;
-      gap: 7px;
+      gap: 10px;
+      animation: lineStaggerIn 0.36s 0.14s ease-out both;
     }
     .intro-points li {
       position: relative;
-      padding-left: 18px;
-      font-size: 0.86rem;
-      line-height: 1.45;
+      padding-left: 22px;
+      font-size: clamp(0.9rem, 1.25vw, 1.02rem);
+      line-height: 1.5;
       color: #e2e8f0;
     }
     .intro-points li::before {
-      content: '▹';
+      content: '▸';
       position: absolute;
       left: 0;
       color: var(--accent-1);
-      font-weight: 800;
+      font-weight: 900;
     }
     .intro-tip-pill {
       align-self: flex-start;
-      padding: 6px 12px;
+      padding: 8px 15px;
       border-radius: 999px;
-      font-size: 0.76rem;
+      font-size: 0.82rem;
       font-weight: 700;
       color: #f8fafc;
       background: rgba(56, 189, 248, 0.14);
-      border: 1px solid rgba(56, 189, 248, 0.34);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      animation: lineStaggerIn 0.38s 0.18s ease-out both;
     }
 
     .intro-footer {
@@ -516,7 +741,7 @@
       flex-direction: column;
       align-items: center;
       gap: 8px;
-      padding-top: 4px;
+      flex-shrink: 0;
     }
     .intro-dots {
       display: flex;
@@ -526,42 +751,41 @@
       flex-wrap: wrap;
     }
     .intro-dot {
-      width: 8px;
-      height: 8px;
+      width: 9px;
+      height: 9px;
       border-radius: 999px;
       border: none;
       background: rgba(148, 163, 184, 0.32);
       cursor: pointer;
-      transition: all 0.2s ease;
+      transition: width 0.2s ease, background 0.2s ease;
     }
     .intro-dot.active {
-      width: 22px;
+      width: 24px;
       background: var(--accent-1);
     }
     .intro-page-counter {
-      font-size: 0.86rem;
-      font-weight: 800;
-      letter-spacing: 0.08em;
+      font-size: 0.95rem;
+      font-weight: 900;
+      letter-spacing: 0.1em;
       color: var(--accent-1);
     }
 
-    @media (max-width: 600px) {
+    @media (max-width: 720px) {
       .intro-shell {
-        padding: 16px 14px;
+        padding: 14px 12px;
         border-radius: 20px;
       }
       .intro-stage {
-        grid-template-columns: 36px minmax(0, 1fr) 36px;
-        gap: 6px;
-        min-height: 250px;
+        grid-template-columns: 40px minmax(0, 1fr) 40px;
+        gap: 8px;
       }
       .intro-arrow-btn {
-        width: 36px;
-        height: 36px;
-        font-size: 1.05rem;
+        width: 40px;
+        height: 40px;
+        font-size: 1.2rem;
       }
       .intro-slide-card {
-        padding: 15px 14px;
+        padding: 18px 16px;
       }
     }
 
@@ -1124,11 +1348,11 @@
     @keyframes msgEnter {
       from {
         opacity: 0;
-        transform: translateY(8px) scale(0.985);
+        transform: translate3d(0, 8px, 0) scale(0.985);
       }
       to {
         opacity: 1;
-        transform: translateY(0) scale(1);
+        transform: translate3d(0, 0, 0) scale(1);
       }
     }
     .msg {
@@ -1264,11 +1488,11 @@
 
     @keyframes typingWave {
       0%, 60%, 100% {
-        transform: translateY(0) scale(0.88);
+        transform: translate3d(0, 0, 0) scale(0.88);
         opacity: 0.45;
       }
       30% {
-        transform: translateY(-6px) scale(1.15);
+        transform: translate3d(0, -6px, 0) scale(1.15);
         opacity: 1;
       }
     }
@@ -1731,7 +1955,7 @@
   <div id="introOverlay" role="dialog" aria-modal="true" aria-labelledby="introHeroTitle">
     <div class="intro-shell">
       <div class="intro-top-bar">
-        <span style="font-size:0.75rem;color:#94a3b8;font-weight:600;">← / → veya ok butonları</span>
+        <span id="introHintText" class="intro-hint">← / → veya ok butonları • Kapatmak için Esc</span>
         <button type="button" id="introCloseBtn" class="intro-close-btn" onclick="closeIntroDeck()">Kapat ✕</button>
       </div>
 
@@ -1740,23 +1964,55 @@
         <div id="introHeroSub" class="intro-hero-sub">VYN AI'ı Tanı</div>
       </div>
 
-      <div class="intro-stage">
-        <button type="button" id="introPrevBtn" class="intro-arrow-btn" onclick="stepIntroSlide(-1)" aria-label="Önceki Sayfa">‹</button>
+      <div class="intro-center-area">
+        <!-- 5 Tıklamada Açılan Gerçekçi 3D Kapalı Kitap -->
+        <div id="bookCoverStage" class="book-cover-stage">
+          <div id="book3dWrap" class="book-3d-wrap">
+            <div class="book-hardcover">
+              <div class="book-spine-ridge" aria-hidden="true"></div>
+              <div class="book-cover-frame">
+                <div>
+                  <div id="bookCoverTitle" class="book-cover-heading">VYN AI TANITIM</div>
+                  <div id="bookCoverSubline" class="book-cover-subline">3D KLASİK CİLT</div>
+                </div>
 
-        <div id="introSlideCard" class="intro-slide-card anim-next">
-          <div class="intro-slide-header">
-            <div id="introSlideIcon" class="intro-icon-badge">01</div>
-            <div>
-              <div id="introSlideTag" class="intro-slide-tag">GENEL BAKIŞ</div>
-              <div id="introSlideTitle" class="intro-slide-title">VYN AI Nedir?</div>
+                <button type="button" id="bookLockBtn" class="book-lock-btn" onclick="handleBookLockClick()" aria-label="Kilidi Açmak İçin Tıkla">
+                  <svg width="46" height="46" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                    <path class="book-lock-shackle" d="M8 11V7.5a4 4 0 0 1 8 0V11" stroke="#fde047" stroke-width="2.3" stroke-linecap="round"/>
+                    <rect x="4.5" y="11" width="15" height="10.5" rx="3" fill="rgba(251,191,36,0.16)" stroke="#fbbf24" stroke-width="2.2"/>
+                    <circle cx="12" cy="15.5" r="1.5" fill="#fde047"/>
+                    <path d="M12 17v2" stroke="#fde047" stroke-width="2" stroke-linecap="round"/>
+                  </svg>
+                  <span id="lockClickBadge" class="lock-click-badge">Kilit: 0 / 5 Tıklama</span>
+                </button>
+
+                <div style="font-size:0.7rem;color:#94a3b8;letter-spacing:0.12em;text-transform:uppercase;">VYN AI ARCHIVE</div>
+              </div>
+              <div class="book-page-edge" aria-hidden="true"></div>
             </div>
           </div>
-          <p id="introSlideLead" class="intro-slide-lead"></p>
-          <ul id="introSlidePoints" class="intro-points"></ul>
-          <div id="introSlideTip" class="intro-tip-pill"></div>
+          <div id="bookCoverHint" class="book-cover-footer-hint">Kilide 5 kez tıkla, kilit sallanıp açılsın ve sayfalara geç!</div>
         </div>
 
-        <button type="button" id="introNextBtn" class="intro-arrow-btn" onclick="stepIntroSlide(1)" aria-label="Sonraki Sayfa">›</button>
+        <!-- Kilit Açıldıktan Sonra 15 Sayfalık Sayfa Çevirmeli Sunum -->
+        <div id="introBookPagesStage" class="intro-stage" style="display:none;">
+          <button type="button" id="introPrevBtn" class="intro-arrow-btn" onclick="stepIntroSlide(-1)" aria-label="Önceki Sayfa">‹</button>
+
+          <div id="introSlideCard" class="intro-slide-card turn-next">
+            <div class="intro-slide-header">
+              <div id="introSlideIcon" class="intro-icon-badge">01</div>
+              <div>
+                <div id="introSlideTag" class="intro-slide-tag">HOŞ GELDİN</div>
+                <div id="introSlideTitle" class="intro-slide-title">VYN AI Nedir?</div>
+              </div>
+            </div>
+            <p id="introSlideLead" class="intro-slide-lead"></p>
+            <ul id="introSlidePoints" class="intro-points"></ul>
+            <div id="introSlideTip" class="intro-tip-pill"></div>
+          </div>
+
+          <button type="button" id="introNextBtn" class="intro-arrow-btn" onclick="stepIntroSlide(1)" aria-label="Sonraki Sayfa">›</button>
+        </div>
       </div>
 
       <div class="intro-footer">
@@ -2001,6 +2257,7 @@
     ];
     const MAX_SLOTS = 12;
     const MAX_PIN_LENGTH = 6;
+    const REQUIRED_LOCK_CLICKS = 5;
     const REQUEST_TIMEOUT_MS = 45000;
 
     const chat = document.getElementById('chat');
@@ -2012,6 +2269,11 @@
     const introTriggerLabel = document.getElementById('introTriggerLabel');
     const introHeroTitle = document.getElementById('introHeroTitle');
     const introHeroSub = document.getElementById('introHeroSub');
+    const bookCoverStage = document.getElementById('bookCoverStage');
+    const book3dWrap = document.getElementById('book3dWrap');
+    const bookLockBtn = document.getElementById('bookLockBtn');
+    const lockClickBadge = document.getElementById('lockClickBadge');
+    const introBookPagesStage = document.getElementById('introBookPagesStage');
     const introSlideCard = document.getElementById('introSlideCard');
     const introSlideIcon = document.getElementById('introSlideIcon');
     const introSlideTag = document.getElementById('introSlideTag');
@@ -2061,168 +2323,168 @@
     const INTRO_SLIDES = [
       {
         badge: '01',
-        tag: 'HOŞ GELDİN',
+        tag: 'GİRİŞ',
         title: 'VYN AI Nedir?',
-        lead: 'Sohbet, planlama, bilgi keşfi ve kodlama projelerini tek ekranda toplayan esnek bir asistan arayüzüdür.',
+        lead: 'Sohbet, planlama, bilgi keşfi ve kodlama projelerini tek ekranda toplayan akıcı bir asistan arayüzüdür.',
         points: [
-          'Kısa sorularla hızlı yanıt alabilir veya derin projeler kurgulayabilirsin.',
-          'Ayarların ve konuşmaların tarayıcı hafızasında korunur.'
+          'Kısa sorularla hızlı yanıt alabilir veya kapsamlı projeler kurgulayabilirsin.',
+          'Konuşmaların ve tercihlerin tarayıcı hafızasında saklanır.'
         ],
-        tip: 'İpucu: Oklarla 15 sayfalık turu adım adım gezebilirsin.'
+        tip: 'Sol ve sağ oklarla 15 sayfalık tanıtımı dilediğin yönde gezebilirsin.'
       },
       {
         badge: '02',
         tag: 'KODLAMA MODU',
         title: 'Yeşil Matrix & Kodlama Modu',
-        lead: 'Üstteki Kodlama Modu tuşunda yalnızca kendi içinde yeşil harf/sayı yağmuru akar; basıldığında tüm ekran yeşil temaya geçer.',
+        lead: 'Kodlama Modu tuşunda kendi içinde yeşil yağmur akar; tıklandığında ekran yeşil temaya ve tam ekran yağmura geçer.',
         points: [
-          'Tam ekran arka planda akan kod/karakter yağmuru görünür.',
-          'Yanında "Kodlama Modunu Kapa" tuşu belirir; kapatınca konuşmaların silinmez.'
+          'Arka plandaki yağmur akışı GPU dostu kare hızıyla çalışır.',
+          '"Kodlama Modunu Kapa" tuşuyla eski temana anında dönebilirsin.'
         ],
-        tip: 'İpucu: Kodlama Modu açıkken yazılım mimarisi ve adım adım kod üretimi öne çıkar.'
+        tip: 'Kodlama Modu açıkken oyun ve program mimarisine odaklı yanıt alırsın.'
       },
       {
         badge: '03',
         tag: 'OYUN & PROGRAM',
         title: 'Sıfırdan Oyun ve Program Kurma',
-        lead: 'Bir fikri temel iskeletten başlayıp çalıştırılabilir adımlara bölerek geliştirmeni destekler.',
+        lead: 'Bir fikri temel mantığından başlayıp çalıştırılabilir kod parçalarına bölmene yardımcı olur.',
         points: [
-          'Önce dosya/yapı mantığını özetler, sonra kod bloklarını verir.',
-          'Kod bloklarındaki Kopyala butonuyla parçaları kolayca alabilirsin.'
+          'Önce yapıyı kurar, sonra net ve kopyalanabilir kod blokları sunar.',
+          'Kod kutularındaki Kopyala düğmesiyle parçaları hızla alabilirsin.'
         ],
-        tip: 'Not: Büyük projelerde kodu çalıştırıp test ederek birlikte ilerlemek en sağlıklısıdır.'
+        tip: 'Üretilen kodları çalıştırıp test ederek adım adım geliştirmek en iyi yöntemdir.'
       },
       {
         badge: '04',
         tag: 'SOHBET YUVALARI',
         title: '12 Kayıtlı Konuşma Yuvası',
-        lead: 'Sol paneldeki 12 yuva sayesinde farklı konuları veya projeleri birbirine karıştırmadan ayrı tutabilirsin.',
+        lead: 'Sol menüdeki 12 yuva sayesinde farklı konuları ve projeleri ayrı yuvalarda düzenli tutabilirsin.',
         points: [
-          'Yeni Sohbet butonu boş bir yuvaya geçer.',
-          'Yuvalara özel isim verebilir veya işin biten yuvayı silebilirsin.'
+          'Yeni Sohbet tuşu seni boş bir yuvaya geçirir.',
+          'Yuvaları yeniden adlandırabilir veya silebilirsin.'
         ],
-        tip: 'İpucu: Sol üstteki menü butonuyla paneli açıp kapatabilirsin.'
+        tip: 'Sol üstteki menü butonuyla paneli açıp kapatabilirsin.'
       },
       {
         badge: '05',
         tag: 'GİZLİLİK',
         title: 'Şifreli Sohbet Kilidi',
-        lead: 'İstediğin konuşma yuvasına en fazla 6 karakterli şifre koyarak içeriğini gizleyebilirsin.',
+        lead: 'İstediğin konuşma yuvasına en fazla 6 karakterli şifre belirleyerek içeriğini gizleyebilirsin.',
         points: [
-          'Kilitli yuva listede gizlenmiş görünür ve şifre girilmeden açılmaz.',
-          'İstediğinde mevcut şifreyle kilidi kaldırabilirsin.'
+          'Kilitli yuva listede gizli görünür ve doğru şifre girilmeden açılmaz.',
+          'Mevcut şifreyi girerek kilidi istediğin zaman kaldırabilirsin.'
         ],
-        tip: 'İpucu: Yuva satırındaki kilit simgesine tıklayarak şifre tanımla.'
+        tip: 'Her yuvanın sağındaki kilit simgesinden şifre ayarla.'
       },
       {
         badge: '06',
         tag: 'DÜZENLEME',
         title: 'Mesajı Düzenle ve Yeniden Gönder',
-        lead: 'Gönderdiğin soruda yazım hatası fark edersen veya daha net sormak istersen mesajı anında düzenleyebilirsin.',
+        lead: 'Gönderdiğin soruyu düzenlemek istediğinde mesajın altındaki Düzenle butonuyla anında güncelleyebilirsin.',
         points: [
-          'Kendi mesajındaki "Düzenle" butonu düzenleme kutusunu açar.',
-          'Kaydet ve Yeniden Gönder dediğinde sonraki yanıt yeni soruya göre güncellenir.'
+          'Kaydet ve Yeniden Gönder dediğinde sonraki yanıt yeni soruya göre yenilenir.',
+          'Enter ile kaydedebilir, Esc ile düzenlemeyi kapatabilirsin.'
         ],
-        tip: 'İpucu: Düzenlerken Enter ile kaydedebilir, Esc ile vazgeçebilirsin.'
+        tip: 'Soruyu daha net yazdığında daha isabetli yanıt alırsın.'
       },
       {
         badge: '07',
         tag: 'YENİDEN ÜRETİM',
         title: 'Yanıtı Yeniden Oluşturma',
-        lead: 'Bir yapay zeka yanıtını farklı bir anlatımla veya tekrar görmek istediğinde tek tuşla yenileyebilirsin.',
+        lead: 'Bir yanıtı tekrar veya farklı bir yaklaşımla görmek istediğinde tek tuşla yeniden oluşturabilirsin.',
         points: [
-          'Asistan balonundaki "Yeniden Oluştur" butonu aynı bağlamda yeni yanıt ister.',
-          'Üretim sürerken gönder butonu durdurma tuşuna dönüşür.'
+          'Asistan balonundaki Yeniden Oluştur tuşu aynı bağlamda yeni yanıt ister.',
+          'Yanıt üretilirken gönder tuşu durdurma tuşuna dönüşür.'
         ],
-        tip: 'İpucu: Uzun yanıtları durdurup soruyu daraltarak daha net sonuç alabilirsin.'
+        tip: 'İstediğin an üretimi durdurup soruyu daraltabilirsin.'
       },
       {
         badge: '08',
         tag: 'DÜŞÜNME MODLARI',
         title: 'Hızlı, Mantıklı ve Planlı',
-        lead: 'Alt çubuktaki üç mod, yanıtın tarzını ve yapısını ihtiyacına göre ayarlamanı sağlar.',
+        lead: 'Alt çubuktaki üç düşünme modu, yanıtın derinliğini ve düzenini belirler.',
         points: [
-          'Hızlı: Kısa, doğrudan ve seri yanıtlar verir.',
-          'Mantıklı: Gerekçeli ve dengeli bir analiz sunar; Planlı ise adım adım yol haritası çıkarır.'
+          'Hızlı: Kısa ve doğrudan yanıt verir.',
+          'Mantıklı: Gerekçeli analiz sunar; Planlı ise adım adım yol haritası çıkarır.'
         ],
-        tip: 'İpucu: Proje başlangıcında Planlı, hızlı sorularda Hızlı modu dene.'
+        tip: 'Planlama aşamasında Planlı, hızlı sorularda Hızlı modu seç.'
       },
       {
         badge: '09',
         tag: 'DİL SEÇENEKLERİ',
         title: 'Dil Kuralı ve "All" İstisnası',
-        lead: 'Türkçe, English, Français, Español veya All seçenekleriyle dil tercihini belirleyebilirsin.',
+        lead: 'Türkçe, English, Français, Español veya All seçenekleriyle dil davranışını ayarlarsın.',
         points: [
-          'Tek dil seçili olduğunda yanıtlar seçtiğin dilde tutulur.',
-          '"All" seçeneği bu tek-dil kilidinin istisnasıdır; mesajın diline veya çok dilli talebe uyum sağlar.'
+          'Belirli bir dil seçiliyse yanıtlar o dilde kalır.',
+          '"All" seçeneği tek-dil kuralının istisnasıdır; mesajın diline veya çok dilli isteğe uyum sağlar.'
         ],
-        tip: 'İpucu: Dil değiştiğinde butonlar ve arayüz metinleri de güncellenir.'
+        tip: 'Dil değiştirdiğinde arayüz etiketleri de güncellenir.'
       },
       {
         badge: '10',
         tag: 'GÖRÜNÜM',
         title: 'PC Mod ve Mobil Mod',
-        lead: 'Ekran genişliğine veya çalışma alışkanlığına göre masaüstü ya da mobil yerleşimi seçebilirsin.',
+        lead: 'Ekranına ve çalışma şekline göre PC Mod veya Mobil Mod düzenini kullanabilirsin.',
         points: [
-          'PC Mod daha geniş okuma ve yazma alanı sunar.',
-          'Mobil Mod dar ekranlara uygun kompakt düzen sağlar.'
+          'PC Mod geniş okuma ve yazma alanı sunar.',
+          'Mobil Mod dar ekranlarda kompakt yerleşim sağlar.'
         ],
-        tip: 'İpucu: Klavye açıldığında başlangıç kartları yer açmak için gizlenir.'
+        tip: 'Yazarken ekran alanı açmak için başlangıç kartları otomatik gizlenir.'
       },
       {
         badge: '11',
-        tag: 'KİŞİSELLEŞTİRME',
+        tag: 'TEMALAR',
         title: '4 Renk Teması',
-        lead: 'Kozmik, Siber Mavi, Süpernova Mor ve Zümrüt temalarıyla arayüz tonunu değiştirebilirsin.',
+        lead: 'Kozmik, Siber Mavi, Süpernova Mor ve Zümrüt temalarıyla görünümü kişiselleştirebilirsin.',
         points: [
-          'Tema seçimi arka plan ışıklarını, butonları ve kilit ekranını etkiler.',
-          'Kodlama Modu açıldığında ise yeşil geliştirici teması devreye girer.'
+          'Tema değişimi arka plan ışımasını, butonları ve kilit ekranını günceller.',
+          'Kodlama Modu aktifken yeşil geliştirici teması öne çıkar.'
         ],
-        tip: 'İpucu: Kodlama Modunu kapattığında seçili temana geri dönersin.'
+        tip: 'Kodlama Modu kapandığında seçili temana dönersin.'
       },
       {
         badge: '12',
-        tag: 'HIZLI BAŞLANGIÇ',
-        title: 'Başlangıç Kartları',
-        lead: 'Boş ekranda ne soracağını düşünmeden Serbest Sohbet, Hızlı Bilgi veya Strateji & Plan kartlarıyla başlayabilirsin.',
+        tag: 'BAŞLANGIÇ KARTLARI',
+        title: 'Hızlı Başlangıç Kartları',
+        lead: 'Serbest Sohbet, Hızlı Bilgi ve Strateji & Plan kartlarıyla tek tıkla sohbete başlayabilirsin.',
         points: [
-          'Kartlar seçili dile göre kendi başlık ve örnek istemiyle gelir.',
-          'Tıkladığında istemi doğrudan sohbete gönderir.'
+          'Her kart seçili dile uygun başlık ve örnek soru içerir.',
+          'Tıkladığında örnek istemi doğrudan gönderir.'
         ],
-        tip: 'İpucu: Kendi fikrini yazmak için alttaki metin kutusuna geçebilirsin.'
+        tip: 'Kendi sorunun için alttaki metin kutusunu kullan.'
       },
       {
         badge: '13',
-        tag: 'HAFIZA & BAĞLAM',
-        title: 'Yuva İçi Bağlam Takibi',
-        lead: 'Aynı yuva içinde ilerledikçe önceki mesajların bağlamı korunur ve kısa notlarla desteklenir.',
+        tag: 'BAĞLAM',
+        title: 'Yuva İçi Bağlam Koruması',
+        lead: 'Aynı yuva içinde ilerledikçe önceki mesajların bağlamı korunur ve özet notlarla desteklenir.',
         points: [
-          'Aynı projenin farklı adımlarını tek yuvada sürdürmek tutarlılık sağlar.',
-          'Farklı bir konuya geçerken yeni yuva açmak daha temiz sonuç verir.'
+          'Tek bir projeyi aynı yuvada sürdürmek adımlar arası uyumu korur.',
+          'Yeni konular için yeni yuva açmak karışıklığı önler.'
         ],
-        tip: 'İpucu: Her büyük oyun veya uygulama için ayrı bir yuva ayır.'
+        tip: 'Her proje veya oyun fikri için ayrı yuva kullan.'
       },
       {
         badge: '14',
-        tag: 'GÜVENİLİR YAKLAŞIM',
-        title: 'Netlik ve Sınırlar',
-        lead: 'VYN AI bilgi, planlama ve kod üretimi için güçlü bir yardımcıdır; ancak belirsiz konularda kesinmiş gibi tahmin yürütmez.',
+        tag: 'NETLİK',
+        title: 'Şeffaflık ve Sınırlar',
+        lead: 'VYN AI bilgi ve kod üretiminde güçlü bir yardımcıdır; emin olunmayan konularda uydurma kesinlik sunmaz.',
         points: [
-          'Emin olunmayan veya canlı veri gerektiren noktalarda açıkça belirtir.',
-          'Üretilen kodların gerçek ortamda çalıştırılıp test edilmesi gerekir.'
+          'Belirsiz veya güncel/canlı doğrulama gerektiren konularda açıkça belirtir.',
+          'Kod ve teknik önerileri kendi ortamında test etmen gerekir.'
         ],
-        tip: 'İpucu: Hata aldığında hata mesajını yapıştırarak birlikte inceleyebilirsin.'
+        tip: 'Hata aldığında hata metnini paylaşarak birlikte çözebilirsin.'
       },
       {
         badge: '15',
-        tag: 'HAZIRSIN',
-        title: 'Şimdi Sıra Sende',
-        lead: 'İster sohbet et, ister Kodlama Modu ile yeni bir oyun veya program kurmaya başla.',
+        tag: 'TAMAMLANDI',
+        title: 'VYN AI Seni Bekliyor',
+        lead: '15 sayfalık tanıtımın sonuna geldin; istersen oklarla geri dönebilir veya kapatıp sohbete başlayabilirsin.',
         points: [
-          'Üstteki oklarla sayfalara geri dönebilir veya Kapat ile sohbete geçebilirsin.',
-          'İlk adımını seç ve VYN AI ile üretmeye başla.'
+          'Sağ üstteki Kapat tuşu veya Esc ile sunumdan çıkabilirsin.',
+          'Sohbet veya Kodlama Modu ile üretmeye hemen başla.'
         ],
-        tip: 'İpucu: Sunumu kapatmak için Kapat butonunu veya Esc tuşunu kullan.'
+        tip: 'İyi çalışmalar ve keyifli sohbetler!'
       }
     ];
 
@@ -2243,8 +2505,9 @@
     let currentTheme = 'cosmic';
     let currentThinkingMode = 'logical';
     let isCodingMode = false;
+    let lockClickCount = 0;
+    let isBookUnlocked = false;
     let introSlideIndex = 0;
-    let introLastDir = 'next';
     let activeAbortController = null;
     let isGeneratingReply = false;
     let pendingPinAction = null;
@@ -2255,6 +2518,41 @@
     let fullDrops = [];
     let fullMatrixRaf = null;
 
+    function updateLockBadgeText() {
+      if (!lockClickBadge) return;
+      lockClickBadge.textContent = isBookUnlocked
+        ? 'Kilit Açıldı ✓'
+        : `Kilit: ${lockClickCount} / ${REQUIRED_LOCK_CLICKS} Tıklama`;
+    }
+
+    function handleBookLockClick() {
+      if (isBookUnlocked) return;
+      lockClickCount += 1;
+      updateLockBadgeText();
+
+      bookLockBtn.classList.remove('shaking');
+      void bookLockBtn.offsetWidth;
+      bookLockBtn.classList.add('shaking');
+
+      if (lockClickCount >= REQUIRED_LOCK_CLICKS) {
+        isBookUnlocked = true;
+        updateLockBadgeText();
+        bookLockBtn.classList.add('unlocked');
+
+        setTimeout(() => {
+          book3dWrap.classList.add('book-opening');
+        }, 180);
+
+        setTimeout(() => {
+          bookCoverStage.style.display = 'none';
+          introBookPagesStage.style.display = 'grid';
+          introSlideIndex = 0;
+          buildIntroDots();
+          renderIntroSlide('next');
+        }, 620);
+      }
+    }
+
     function buildIntroDots() {
       if (!introDots) return;
       introDots.innerHTML = '';
@@ -2264,6 +2562,7 @@
         dot.className = `intro-dot${idx === introSlideIndex ? ' active' : ''}`;
         dot.setAttribute('aria-label', `Sayfa ${idx + 1}`);
         dot.onclick = () => {
+          if (!isBookUnlocked) return;
           const dir = idx >= introSlideIndex ? 'next' : 'prev';
           introSlideIndex = idx;
           renderIntroSlide(dir);
@@ -2273,12 +2572,11 @@
     }
 
     function renderIntroSlide(direction = 'next') {
-      introLastDir = direction;
       const slide = INTRO_SLIDES[introSlideIndex] || INTRO_SLIDES[0];
 
-      introSlideCard.classList.remove('anim-next', 'anim-prev');
+      introSlideCard.classList.remove('turn-next', 'turn-prev');
       void introSlideCard.offsetWidth;
-      introSlideCard.classList.add(direction === 'prev' ? 'anim-prev' : 'anim-next');
+      introSlideCard.classList.add(direction === 'prev' ? 'turn-prev' : 'turn-next');
 
       introSlideIcon.textContent = slide.badge;
       introSlideTag.textContent = slide.tag;
@@ -2303,9 +2601,18 @@
     }
 
     function openIntroDeck() {
+      lockClickCount = 0;
+      isBookUnlocked = false;
       introSlideIndex = 0;
+      updateLockBadgeText();
+
+      bookLockBtn.classList.remove('unlocked', 'shaking');
+      book3dWrap.classList.remove('book-opening');
+      bookCoverStage.style.display = 'flex';
+      introBookPagesStage.style.display = 'none';
+
       buildIntroDots();
-      renderIntroSlide('next');
+      introPageCounter.textContent = `1 / ${INTRO_SLIDES.length}`;
       introOverlay.classList.add('open');
     }
 
@@ -2314,6 +2621,7 @@
     }
 
     function stepIntroSlide(delta) {
+      if (!isBookUnlocked) return;
       const nextIdx = introSlideIndex + delta;
       if (nextIdx < 0 || nextIdx >= INTRO_SLIDES.length) return;
       introSlideIndex = nextIdx;
@@ -2375,7 +2683,7 @@
           }
           btnDrops[i] += 0.95;
         }
-      }, 45);
+      }, 50);
     }
 
     function startFullMatrixRain() {
@@ -2384,7 +2692,7 @@
       if (!ctx) return;
 
       const fontSize = 14;
-      const colWidth = 16;
+      const colWidth = 18;
 
       function resizeFull() {
         fullMatrixCanvas.width = window.innerWidth;
@@ -2404,11 +2712,11 @@
           fullMatrixRaf = null;
           return;
         }
-        if (now - lastTime >= 38) {
+        if (now - lastTime >= 42) {
           lastTime = now;
           const w = fullMatrixCanvas.width;
           const h = fullMatrixCanvas.height;
-          ctx.fillStyle = 'rgba(2, 10, 5, 0.14)';
+          ctx.fillStyle = 'rgba(2, 10, 5, 0.16)';
           ctx.fillRect(0, 0, w, h);
           ctx.font = `bold ${fontSize}px ui-monospace, SFMono-Regular, Menlo, monospace`;
 
