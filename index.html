@@ -6,9 +6,6 @@
   <meta name="theme-color" content="#091021" />
   <title>VYN AI</title>
   <link id="faviconLink" rel="icon" type="image/png" href="" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Cinzel:wght@700;800&display=swap" rel="stylesheet" />
   <script>
     (function () {
       try {
@@ -246,622 +243,6 @@
     .coding-close-btn:hover {
       background: rgba(185, 28, 28, 0.9);
       color: #ffffff;
-    }
-
-    .intro-trigger-btn {
-      border: 1px solid rgba(148, 163, 184, 0.3);
-      background: linear-gradient(135deg, rgba(30, 41, 59, 0.9), rgba(15, 23, 42, 0.9));
-      color: #f8fafc;
-      font-size: 0.76rem;
-      font-weight: 700;
-      padding: 6px 13px;
-      border-radius: 999px;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      white-space: nowrap;
-      transition: transform 0.15s ease, border-color 0.2s ease, box-shadow 0.2s ease;
-    }
-    .intro-trigger-btn:hover {
-      transform: translateY(-1px);
-      border-color: var(--accent-1);
-      box-shadow: 0 0 14px rgba(56, 189, 248, 0.25);
-    }
-
-    /* ==================== SHREK TARZI KALIN MASAL KİTABI SAHNESİ ==================== */
-    #introOverlay {
-      display: none;
-      position: fixed;
-      inset: 0;
-      z-index: 90;
-      padding: 10px;
-      align-items: center;
-      justify-content: center;
-      background:
-        radial-gradient(circle at 25% 22%, rgba(217, 119, 6, 0.18), transparent 50%),
-        radial-gradient(circle at 78% 78%, rgba(120, 53, 15, 0.26), transparent 52%),
-        rgba(5, 4, 3, 0.93);
-      backdrop-filter: blur(14px);
-      overflow: hidden;
-    }
-    #introOverlay.open {
-      display: flex;
-      animation: overlayFadeIn 0.24s cubic-bezier(0.22, 1, 0.36, 1) both;
-    }
-
-    @keyframes overlayFadeIn {
-      from { opacity: 0; }
-      to { opacity: 1; }
-    }
-    @keyframes shrekBookEnter {
-      0% {
-        opacity: 0;
-        transform: translate3d(0, 26px, 0) scale(0.94);
-      }
-      100% {
-        opacity: 1;
-        transform: translate3d(0, 0, 0) scale(1);
-      }
-    }
-    @keyframes lockRattle {
-      0%, 100% { transform: translate3d(0, 0, 0) rotate(0deg); }
-      20% { transform: translate3d(-8px, -2px, 0) rotate(-7deg); }
-      40% { transform: translate3d(8px, 2px, 0) rotate(7deg); }
-      60% { transform: translate3d(-5px, 0, 0) rotate(-4deg); }
-      80% { transform: translate3d(5px, 0, 0) rotate(4deg); }
-    }
-    @keyframes lockDropFall {
-      0% {
-        opacity: 1;
-        transform: translate3d(0, 0, 0) rotate(0deg);
-      }
-      24% {
-        opacity: 1;
-        transform: translate3d(4px, -12px, 0) rotate(14deg);
-      }
-      100% {
-        opacity: 0;
-        transform: translate3d(32px, 280px, 0) rotate(54deg);
-      }
-    }
-    @keyframes riffleLeafFlip {
-      0% {
-        opacity: 0.96;
-        transform: translate3d(0, 0, 0) rotateY(0deg);
-      }
-      50% {
-        opacity: 1;
-        transform: translate3d(8px, -3px, 0) rotateY(-90deg);
-      }
-      100% {
-        opacity: 0.2;
-        transform: translate3d(-12px, 0, 0) rotateY(-175deg);
-      }
-    }
-    @keyframes pageTurnIn {
-      0% {
-        opacity: 0;
-        transform: translate3d(20px, 0, 0) scale(0.988);
-      }
-      100% {
-        opacity: 1;
-        transform: translate3d(0, 0, 0) scale(1);
-      }
-    }
-
-    .storybook-shell {
-      position: relative;
-      width: 100%;
-      max-width: 1280px;
-      height: 100%;
-      max-height: 96vh;
-      background: linear-gradient(165deg, rgba(24, 17, 11, 0.96), rgba(11, 8, 6, 0.98));
-      border: 1px solid rgba(217, 119, 6, 0.34);
-      border-radius: 26px;
-      padding: 12px 20px 14px;
-      box-shadow: 0 34px 95px rgba(0, 0, 0, 0.85);
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 10px;
-      overflow: hidden;
-    }
-
-    .storybook-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      flex-shrink: 0;
-    }
-    .storybook-status {
-      font-size: 0.84rem;
-      font-weight: 700;
-      color: #fde68a;
-    }
-    .storybook-controls {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-    .storybook-action-btn {
-      border: 1px solid rgba(245, 158, 11, 0.45);
-      background: linear-gradient(135deg, rgba(120, 53, 15, 0.92), rgba(69, 26, 3, 0.95));
-      color: #fef3c7;
-      font-size: 0.8rem;
-      font-weight: 700;
-      padding: 7px 14px;
-      border-radius: 999px;
-      cursor: pointer;
-      transition: transform 0.15s ease, box-shadow 0.18s ease, border-color 0.18s ease;
-      will-change: transform;
-    }
-    .storybook-action-btn:hover {
-      transform: translateY(-1px);
-      border-color: #fbbf24;
-      box-shadow: 0 0 16px rgba(245, 158, 11, 0.3);
-    }
-    .storybook-close-btn {
-      border: 1px solid rgba(148, 163, 184, 0.32);
-      background: rgba(30, 41, 59, 0.86);
-      color: #f8fafc;
-      font-size: 0.8rem;
-      font-weight: 700;
-      padding: 7px 14px;
-      border-radius: 999px;
-      cursor: pointer;
-      transition: transform 0.15s ease, background 0.16s ease, border-color 0.16s ease;
-      will-change: transform;
-    }
-    .storybook-close-btn:hover {
-      transform: translateY(-1px);
-      border-color: #fb7185;
-      background: rgba(190, 18, 60, 0.86);
-    }
-
-    .storybook-stage {
-      flex: 1;
-      min-height: 0;
-      width: 100%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      position: relative;
-      perspective: 2300px;
-      overflow: hidden;
-    }
-
-    /* ==================== SHREK FİLMİ TARZI KALIN BEYAZ/ESKİTMELİ MASAL KİTABI ==================== */
-    .white-book-wrapper {
-      position: relative;
-      width: min(560px, 90vw);
-      height: min(650px, 77vh);
-      transform-style: preserve-3d;
-      transform: translate3d(0, 0, 0) rotateY(0deg) scale(1);
-      animation: shrekBookEnter 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
-      transition: transform 0.72s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.48s ease;
-      will-change: transform, opacity;
-    }
-    .white-book-wrapper.cover-closing {
-      transform: translate3d(0, 0, 0) rotateY(0deg) scale(1);
-      opacity: 1;
-    }
-    .white-book-wrapper.cover-open-away {
-      transform: translate3d(-48px, 0, 0) rotateY(-104deg) scale(0.96);
-      opacity: 0;
-      pointer-events: none;
-    }
-
-    /* Kalın sayfa bloğu (Shrek kitabı gibi kalın ve eskitme varak sayfa katmanlı) */
-    .white-book-pages-stack {
-      position: absolute;
-      top: 12px;
-      left: 18px;
-      right: -24px;
-      bottom: -18px;
-      border-radius: 8px 22px 22px 8px;
-      background:
-        repeating-linear-gradient(
-          90deg,
-          #efe6d2 0px,
-          #efe6d2 2px,
-          #cbb894 2px,
-          #cbb894 4px
-        );
-      border: 1px solid rgba(146, 114, 62, 0.55);
-      box-shadow:
-        16px 20px 38px rgba(0, 0, 0, 0.78),
-        inset -5px 0 12px rgba(69, 39, 10, 0.32);
-      z-index: 1;
-    }
-
-    /* Shrek masal kitabındaki kalın eskitme beyaz/krem cilt ve altın kabartma çerçeve */
-    .white-book-cover {
-      position: relative;
-      z-index: 2;
-      width: 100%;
-      height: 100%;
-      border-radius: 10px 24px 24px 10px;
-      background:
-        radial-gradient(circle at 18% 15%, rgba(255, 255, 255, 0.85), transparent 45%),
-        radial-gradient(circle at 86% 88%, rgba(180, 145, 92, 0.24), transparent 55%),
-        linear-gradient(150deg, #fffdf9 0%, #f7f1e3 54%, #e9dec8 100%);
-      border: 3px solid #c69c49;
-      box-shadow:
-        -12px 14px 30px rgba(0, 0, 0, 0.65),
-        0 26px 65px rgba(0, 0, 0, 0.78),
-        inset 0 2px 5px rgba(255, 255, 255, 0.95),
-        inset 0 -10px 20px rgba(133, 98, 42, 0.28);
-      padding: 26px 26px 24px 42px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: space-between;
-    }
-
-    /* Sol kalın kitap sırtı ve altın kabartma çizgiler */
-    .white-book-spine {
-      position: absolute;
-      top: 0;
-      left: 0;
-      bottom: 0;
-      width: 34px;
-      border-radius: 10px 0 0 10px;
-      background:
-        linear-gradient(
-          90deg,
-          #b88b3a 0%,
-          #f6ebd2 24%,
-          #d4ab58 55%,
-          #8f6521 86%,
-          #eddcb9 100%
-        );
-      border-right: 2px solid rgba(146, 102, 32, 0.6);
-      box-shadow: inset -3px 0 8px rgba(45, 26, 5, 0.35);
-    }
-
-    .white-book-inner-border {
-      position: relative;
-      width: 100%;
-      height: 100%;
-      border: 2.5px double rgba(180, 130, 46, 0.68);
-      border-radius: 16px;
-      padding: 18px 16px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: space-between;
-      background: radial-gradient(circle at 50% 45%, rgba(245, 158, 11, 0.08), transparent 72%);
-    }
-
-    .white-book-title {
-      font-family: 'Cinzel', Georgia, 'Times New Roman', serif;
-      font-size: clamp(1.85rem, 4.3vw, 2.85rem);
-      font-weight: 800;
-      letter-spacing: 0.07em;
-      text-align: center;
-      color: #2b1a07;
-      line-height: 1.15;
-      text-shadow: 0 2px 0 rgba(255, 250, 235, 0.95), 0 4px 10px rgba(180, 130, 46, 0.25);
-    }
-
-    /* Kitabın ortasında VYN AI logosu */
-    .book-center-emblem {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 10px;
-      margin: 4px 0;
-    }
-    .book-logo-medallion {
-      width: 96px;
-      height: 96px;
-      border-radius: 26px;
-      background: linear-gradient(145deg, #0b1329, #132142);
-      border: 3px solid #d4a84f;
-      box-shadow:
-        0 10px 24px rgba(43, 26, 7, 0.35),
-        0 0 0 4px rgba(245, 158, 11, 0.18),
-        inset 0 2px 6px rgba(255, 255, 255, 0.22);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-    .book-logo-medallion svg {
-      width: 68px;
-      height: 68px;
-      filter: drop-shadow(0 0 10px rgba(56, 189, 248, 0.55));
-    }
-
-    /* ==================== 3D KABARTMALI GERÇEK KİLİT ==================== */
-    .real-padlock-btn {
-      position: relative;
-      border: 1px solid rgba(180, 130, 46, 0.55);
-      background: rgba(255, 251, 240, 0.72);
-      cursor: pointer;
-      padding: 8px 16px 12px;
-      border-radius: 22px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 6px;
-      box-shadow: 0 6px 16px rgba(43, 26, 7, 0.18);
-      transition: transform 0.16s ease, box-shadow 0.18s ease;
-      will-change: transform;
-    }
-    .real-padlock-btn:hover {
-      transform: translate3d(0, -2px, 0) scale(1.03);
-      box-shadow: 0 10px 22px rgba(43, 26, 7, 0.28);
-    }
-    .real-padlock-btn.rattling {
-      animation: lockRattle 0.34s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
-    }
-    .real-padlock-btn.dropping {
-      animation: lockDropFall 0.74s cubic-bezier(0.45, 0.05, 0.75, 0.9) forwards;
-      pointer-events: none;
-    }
-
-    .padlock-3d-body {
-      position: relative;
-      width: 88px;
-      height: 102px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      filter: drop-shadow(0 10px 16px rgba(28, 17, 4, 0.45));
-    }
-    .padlock-3d-shackle {
-      width: 52px;
-      height: 42px;
-      border-radius: 28px 28px 0 0;
-      border: 10px solid transparent;
-      border-bottom: none;
-      background:
-        linear-gradient(#f8fafc, #f8fafc) padding-box,
-        linear-gradient(135deg, #f8fafc 0%, #94a3b8 42%, #475569 78%, #cbd5e1 100%) border-box;
-      box-shadow:
-        inset 2px 3px 4px rgba(255, 255, 255, 0.85),
-        inset -2px 0 4px rgba(15, 23, 42, 0.45);
-      margin-bottom: -6px;
-      transition: transform 0.28s ease;
-    }
-    .real-padlock-btn.dropping .padlock-3d-shackle {
-      transform: translate3d(6px, -8px, 0) rotate(18deg);
-    }
-    .padlock-3d-case {
-      position: relative;
-      width: 84px;
-      height: 66px;
-      border-radius: 15px;
-      background:
-        linear-gradient(145deg, #fde047 0%, #eab308 38%, #a16207 82%, #713f12 100%);
-      border: 1px solid rgba(254, 249, 195, 0.75);
-      box-shadow:
-        inset 0 2px 4px rgba(255, 255, 255, 0.65),
-        inset 0 -5px 10px rgba(66, 32, 6, 0.55),
-        0 8px 16px rgba(15, 23, 42, 0.4);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-    .padlock-keyhole {
-      width: 14px;
-      height: 22px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-    }
-    .padlock-keyhole-circle {
-      width: 11px;
-      height: 11px;
-      border-radius: 50%;
-      background: #1e293b;
-      box-shadow: inset 0 2px 3px rgba(0, 0, 0, 0.9);
-    }
-    .padlock-keyhole-slot {
-      width: 5px;
-      height: 11px;
-      margin-top: -2px;
-      border-radius: 0 0 3px 3px;
-      background: #1e293b;
-      box-shadow: inset 0 2px 3px rgba(0, 0, 0, 0.9);
-    }
-
-    .padlock-counter-pill {
-      font-size: 0.76rem;
-      font-weight: 800;
-      color: #2b1a07;
-      background: #fef08a;
-      border: 1px solid #eab308;
-      padding: 3px 11px;
-      border-radius: 999px;
-      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.14);
-    }
-
-    .white-book-footer-note {
-      font-size: 0.82rem;
-      font-weight: 700;
-      color: #4a3518;
-      text-align: center;
-    }
-
-    /* ==================== SAYFA KARIŞTIRMA, OKLAR VE KALEM YAZILI SAYFALAR ==================== */
-    .open-book-scene {
-      display: none;
-      position: relative;
-      width: min(1060px, 95vw);
-      height: min(680px, 80vh);
-      align-items: center;
-      justify-content: center;
-      transform-style: preserve-3d;
-      will-change: transform, opacity;
-      transition: transform 0.62s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.45s ease;
-    }
-    .open-book-scene.active {
-      display: flex;
-    }
-    .open-book-scene.closing-book {
-      transform: scale(0.92) translate3d(0, 14px, 0);
-      opacity: 0;
-    }
-
-    .riffle-leaf {
-      position: absolute;
-      top: 12px;
-      bottom: 12px;
-      left: 50%;
-      width: 46%;
-      border-radius: 4px 18px 18px 4px;
-      background: linear-gradient(90deg, #dfd2b6 0%, #fffdf7 28%, #f7efe0 100%);
-      border: 1px solid rgba(180, 145, 92, 0.55);
-      box-shadow: 6px 10px 24px rgba(0, 0, 0, 0.42);
-      transform-origin: left center;
-      z-index: 6;
-      pointer-events: none;
-      opacity: 0;
-      will-change: transform, opacity;
-    }
-    .riffle-leaf.flipping {
-      animation: riffleLeafFlip 0.24s ease-in-out both;
-    }
-
-    .manuscript-page {
-      position: relative;
-      z-index: 3;
-      width: 100%;
-      height: 100%;
-      border-radius: 12px 24px 24px 12px;
-      background:
-        linear-gradient(90deg,
-          rgba(69, 39, 10, 0.22) 0%,
-          rgba(255, 253, 246, 0.98) 4%,
-          #fffdf7 94%,
-          #f1e7d2 100%);
-      border: 2.5px solid #c69c49;
-      box-shadow:
-        0 26px 65px rgba(0, 0, 0, 0.78),
-        inset 18px 0 28px -18px rgba(69, 39, 10, 0.35);
-      padding: 24px 62px 22px 62px;
-      color: #2b1a07;
-      overflow-y: auto;
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-      will-change: transform, opacity;
-    }
-    .manuscript-page.settled {
-      animation: pageTurnIn 0.34s cubic-bezier(0.22, 1, 0.36, 1) both;
-    }
-
-    .page-nav-arrow {
-      position: absolute;
-      top: 50%;
-      transform: translate3d(0, -50%, 0);
-      z-index: 8;
-      width: 44px;
-      height: 44px;
-      border-radius: 50%;
-      border: 2px solid #c69c49;
-      background: linear-gradient(145deg, #fffdf7, #efe3c8);
-      color: #2b1a07;
-      font-size: 1.25rem;
-      font-weight: 800;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.38);
-      transition: transform 0.16s ease, background 0.18s ease, box-shadow 0.18s ease;
-      will-change: transform;
-    }
-    .page-nav-arrow.prev {
-      left: 12px;
-    }
-    .page-nav-arrow.next {
-      right: 12px;
-    }
-    .page-nav-arrow:hover:not(:disabled) {
-      transform: translate3d(0, -50%, 0) scale(1.08);
-      background: #fef08a;
-      box-shadow: 0 10px 24px rgba(217, 119, 6, 0.42);
-    }
-    .page-nav-arrow:disabled {
-      opacity: 0.32;
-      cursor: default;
-    }
-
-    .handwritten-header-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      border-bottom: 2px dashed rgba(120, 82, 26, 0.32);
-      padding-bottom: 6px;
-    }
-    .handwritten-title {
-      font-family: 'Caveat', 'Comic Sans MS', cursive, sans-serif;
-      font-size: clamp(2rem, 4vw, 2.85rem);
-      font-weight: 700;
-      color: #2b1a07;
-      line-height: 1.08;
-    }
-    .handwritten-page-badge {
-      font-family: 'Caveat', 'Comic Sans MS', cursive, sans-serif;
-      font-size: 1.35rem;
-      font-weight: 700;
-      color: #855214;
-      white-space: nowrap;
-    }
-    .handwritten-lead {
-      font-family: 'Caveat', 'Comic Sans MS', cursive, sans-serif;
-      font-size: clamp(1.3rem, 2.2vw, 1.65rem);
-      font-weight: 600;
-      color: #3a240c;
-      line-height: 1.32;
-    }
-    .handwritten-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 10px 22px;
-      margin-top: 2px;
-    }
-    .handwritten-item {
-      font-family: 'Caveat', 'Comic Sans MS', cursive, sans-serif;
-      font-size: clamp(1.2rem, 1.9vw, 1.48rem);
-      font-weight: 600;
-      color: #3a240c;
-      line-height: 1.28;
-      padding: 4px 0;
-    }
-    .handwritten-item strong {
-      font-family: 'Caveat', 'Comic Sans MS', cursive, sans-serif;
-      font-weight: 700;
-      color: #1f1204;
-    }
-    .handwritten-note {
-      margin-top: auto;
-      padding-top: 8px;
-      border-top: 2px dashed rgba(120, 82, 26, 0.28);
-      font-family: 'Caveat', 'Comic Sans MS', cursive, sans-serif;
-      font-size: clamp(1.18rem, 1.8vw, 1.4rem);
-      font-weight: 700;
-      color: #5c3a12;
-    }
-
-    @media (max-width: 720px) {
-      .manuscript-page {
-        padding: 18px 48px 18px 48px;
-      }
-      .handwritten-grid {
-        grid-template-columns: 1fr;
-        gap: 6px;
-      }
-      .page-nav-arrow {
-        width: 36px;
-        height: 36px;
-        font-size: 1.05rem;
-      }
     }
 
     .themed-modal-overlay {
@@ -2027,78 +1408,6 @@
 <body class="mode-pc" data-theme="cosmic">
   <canvas id="fullMatrixCanvas" aria-hidden="true"></canvas>
 
-  <div id="introOverlay" role="dialog" aria-modal="true" aria-labelledby="whiteBookTitle">
-    <div class="storybook-shell">
-      <div class="storybook-top">
-        <span id="storybookStatus" class="storybook-status">VYN AI Masal Kitabı • Kilide 5 kez bas</span>
-        <div class="storybook-controls">
-          <button type="button" id="storybookCloseBookBtn" class="storybook-action-btn" style="display:none;" onclick="closeBookAndExit()">Kitabı Kapat</button>
-          <button type="button" id="storybookCloseBtn" class="storybook-close-btn" onclick="exitIntroImmediate()">Kapat ✕</button>
-        </div>
-      </div>
-
-      <div class="storybook-stage">
-        <!-- Shrek Tarzı Kalın Masal Kitabı Kapağı -->
-        <div id="whiteBookWrapper" class="white-book-wrapper">
-          <div class="white-book-pages-stack" aria-hidden="true"></div>
-          <div class="white-book-cover">
-            <div class="white-book-spine" aria-hidden="true"></div>
-            <div class="white-book-inner-border">
-              <div id="whiteBookTitle" class="white-book-title">VYN AI'ı Tanı</div>
-
-              <!-- Kitabın ortasında VYN AI logosu -->
-              <div class="book-center-emblem" aria-hidden="true">
-                <div class="book-logo-medallion">
-                  <svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
-                    <path d="M12 20 L24 46 L36 22 L46 38 L54 18" fill="none" stroke="#a855f7" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
-                    <path d="M12 20 L24 46 L36 22" fill="none" stroke="#38bdf8" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
-                    <path d="M18 18 L26 36 L34 20" fill="none" stroke="#7dd3fc" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity="0.85"/>
-                  </svg>
-                </div>
-              </div>
-
-              <button type="button" id="realPadlockBtn" class="real-padlock-btn" onclick="onPadlockClick()" aria-label="Kilit">
-                <div class="padlock-3d-body" aria-hidden="true">
-                  <div class="padlock-3d-shackle"></div>
-                  <div class="padlock-3d-case">
-                    <div class="padlock-keyhole">
-                      <div class="padlock-keyhole-circle"></div>
-                      <div class="padlock-keyhole-slot"></div>
-                    </div>
-                  </div>
-                </div>
-                <span id="padlockCounterPill" class="padlock-counter-pill">0 / 5</span>
-              </button>
-
-              <div id="whiteBookFooterNote" class="white-book-footer-note">Kilide 5 kez bas; açılsın ve aşağı düşsün</div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Sayfa Karıştırma, Sayfa Çevirme Okları ve Kalem Yazılı Sayfalar -->
-        <div id="openBookScene" class="open-book-scene">
-          <div id="riffleLeaf1" class="riffle-leaf" aria-hidden="true"></div>
-          <div id="riffleLeaf2" class="riffle-leaf" aria-hidden="true"></div>
-
-          <button type="button" id="prevPageArrowBtn" class="page-nav-arrow prev" onclick="turnStoryPage(-1)" aria-label="Önceki Sayfa">◀</button>
-          <button type="button" id="nextPageArrowBtn" class="page-nav-arrow next" onclick="turnStoryPage(1)" aria-label="Sonraki Sayfa">▶</button>
-
-          <div id="manuscriptPage" class="manuscript-page">
-            <div class="handwritten-header-row">
-              <div id="msTitle" class="handwritten-title">VYN AI Hakkında Her Şey</div>
-              <div id="msPageBadge" class="handwritten-page-badge">1 / 2</div>
-            </div>
-            <div id="msLead" class="handwritten-lead"></div>
-            <div id="msGrid" class="handwritten-grid"></div>
-            <div id="msNote" class="handwritten-note"></div>
-          </div>
-        </div>
-      </div>
-
-      <div></div>
-    </div>
-  </div>
-
   <div id="pinModalOverlay" class="themed-modal-overlay" role="dialog" aria-modal="true" aria-labelledby="pinModalTitle">
     <div class="pin-modal-card">
       <div class="pin-modal-top">
@@ -2196,11 +1505,6 @@
           </svg>
           <span>VYN AI</span>
         </div>
-
-        <button type="button" id="introTriggerBtn" class="intro-trigger-btn" onclick="openIntroBook()">
-          <span>✦</span>
-          <span id="introTriggerLabel">VYN AI'ı Tanı</span>
-        </button>
 
         <button type="button" id="codingModeBtn" class="coding-mode-btn" onclick="setCodingMode(true)">
           <canvas id="codingBtnCanvas" class="coding-btn-canvas" aria-hidden="true"></canvas>
@@ -2334,7 +1638,6 @@
     ];
     const MAX_SLOTS = 12;
     const MAX_PIN_LENGTH = 6;
-    const REQUIRED_LOCK_CLICKS = 5;
     const REQUEST_TIMEOUT_MS = 45000;
 
     const chat = document.getElementById('chat');
@@ -2342,27 +1645,6 @@
     const headerSub = document.getElementById('headerSub');
     const langGroupLabel = document.getElementById('langGroupLabel');
     const themesLabel = document.getElementById('themesLabel');
-    const introOverlay = document.getElementById('introOverlay');
-    const introTriggerLabel = document.getElementById('introTriggerLabel');
-    const storybookStatus = document.getElementById('storybookStatus');
-    const storybookCloseBookBtn = document.getElementById('storybookCloseBookBtn');
-    const storybookCloseBtn = document.getElementById('storybookCloseBtn');
-    const whiteBookWrapper = document.getElementById('whiteBookWrapper');
-    const whiteBookTitle = document.getElementById('whiteBookTitle');
-    const whiteBookFooterNote = document.getElementById('whiteBookFooterNote');
-    const realPadlockBtn = document.getElementById('realPadlockBtn');
-    const padlockCounterPill = document.getElementById('padlockCounterPill');
-    const openBookScene = document.getElementById('openBookScene');
-    const riffleLeaf1 = document.getElementById('riffleLeaf1');
-    const riffleLeaf2 = document.getElementById('riffleLeaf2');
-    const prevPageArrowBtn = document.getElementById('prevPageArrowBtn');
-    const nextPageArrowBtn = document.getElementById('nextPageArrowBtn');
-    const manuscriptPage = document.getElementById('manuscriptPage');
-    const msTitle = document.getElementById('msTitle');
-    const msPageBadge = document.getElementById('msPageBadge');
-    const msLead = document.getElementById('msLead');
-    const msGrid = document.getElementById('msGrid');
-    const msNote = document.getElementById('msNote');
     const codingModeBtn = document.getElementById('codingModeBtn');
     const codingModeLabel = document.getElementById('codingModeLabel');
     const codingCloseBtn = document.getElementById('codingCloseBtn');
@@ -2415,10 +1697,6 @@
     let currentTheme = 'cosmic';
     let currentThinkingMode = 'logical';
     let isCodingMode = false;
-    let lockClicks = 0;
-    let bookPhase = 'closed'; // 'closed' | 'unlocking' | 'riffle' | 'open' | 'closing'
-    let storyPageIndex = 0;
-    let riffleTimers = [];
     let activeAbortController = null;
     let isGeneratingReply = false;
     let pendingPinAction = null;
@@ -2428,362 +1706,6 @@
     let btnDrops = [];
     let fullDrops = [];
     let fullMatrixRaf = null;
-
-    const STORY_COPY = {
-      tr: {
-        bookTitle: "VYN AI'ı Tanı",
-        lockHint: 'Kilide 5 kez bas; açılsın ve aşağı düşsün',
-        statusClosed: 'VYN AI Masal Kitabı • Kilide 5 kez bas',
-        statusOpen: 'Açık Masal Kitabı • VYN AI Rehberi',
-        closeBook: 'Kitabı Kapat',
-        closeNow: 'Kapat ✕',
-        pages: [
-          {
-            title: 'VYN AI Hakkında Her Şey',
-            lead: 'VYN AI; sohbet, bilgi, planlama, şifreli sohbet yuvaları ve kodlama projelerini tek bir çalışma alanında birleştiren akıllı asistan arayüzüdür.',
-            items: [
-              ['Sohbet & Bilgi:', 'Günlük sorulardan derin analizlere kadar hızlı veya detaylı yanıtlar üretir.'],
-              ['Kodlama Modu:', 'Yeşil Matrix yağmuru ve kod odaklı akışla oyun ve program mimarisi kurmanı sağlar.'],
-              ['12 Sohbet Yuvası:', 'Farklı konuları 12 ayrı yuvada saklayabilir, yeniden adlandırabilir veya silebilirsin.'],
-              ['6 Haneli Şifre Kilidi:', 'İstediğin sohbet yuvasını şifreleyip gizleyebilir, doğru şifreyle açabilirsin.'],
-              ['Düşünme Modları:', 'Hızlı, Mantıklı ve Planlı modlarıyla yanıtın hızını ve adım derinliğini seçersin.'],
-              ['Düzenle & Yeniden Üret:', 'Gönderdiğin mesajı düzenleyip yeniden gönderebilir veya yanıtları yenileyebilirsin.']
-            ],
-            note: 'Diğer sayfa için sağdaki ▶ okuna bas; bitince Kitabı Kapat ile sayfaları ve kapağı kapat.'
-          },
-          {
-            title: 'Özelleştirme, Modlar ve Kapanış',
-            lead: 'Arayüzünü çalışma tarzına göre uyarlayabilir, diller arasında geçiş yapabilir ve masal kitabını kapatıp sohbete dönebilirsin.',
-            items: [
-              ['4 Renk Teması:', 'Kozmik, Siber Mavi, Süpernova Mor ve Zümrüt temalarıyla görünümü değiştirir.'],
-              ['PC & Mobil Mod:', 'Ekran düzenini masaüstü genişliği veya mobil kompakt görünüm olarak ayarlar.'],
-              ['Çoklu Dil Desteği:', 'Türkçe, English, Français, Español ve All seçenekleriyle arayüz ve yanıtları yönetir.'],
-              ['Sayfa Çevirme Okları:', '◀ ve ▶ oklarıyla sayfalar arasında geçiş yapabilirsin.'],
-              ['Kilit & Düşme Animasyonu:', 'Kapağın kilidine 5 kez bastığında kilit sallanıp açılır ve aşağı düşer.'],
-              ['Kitabı Kapatma:', 'Kitabı Kapat düğmesine bastığında sayfalar ve kapak kapanarak sohbete dönersin.']
-            ],
-            note: 'Önceki sayfa için ◀ okuna basabilir veya Kitabı Kapat düğmesiyle sohbete dönebilirsin.'
-          }
-        ]
-      },
-      en: {
-        bookTitle: 'Meet VYN AI',
-        lockHint: 'Press the lock 5 times to open and drop it',
-        statusClosed: 'VYN AI Storybook • Press the lock 5 times',
-        statusOpen: 'Open Storybook • VYN AI Guide',
-        closeBook: 'Close Book',
-        closeNow: 'Close ✕',
-        pages: [
-          {
-            title: 'Everything About VYN AI',
-            lead: 'VYN AI brings together conversation, knowledge, planning, locked chat slots, and coding workflows inside one unified workspace.',
-            items: [
-              ['Chat & Knowledge:', 'Delivers concise or detailed answers from everyday questions to deep explanations.'],
-              ['Coding Mode:', 'Activates green Matrix rain and code-focused guidance for games and programs.'],
-              ['12 Chat Slots:', 'Organize topics across 12 slots with renaming, switching, and deletion.'],
-              ['6-Char Passcode Lock:', 'Lock any chat slot with a passcode up to 6 characters and unlock on demand.'],
-              ['Thinking Modes:', 'Switch between Fast, Logical, and Planned modes to match your task.'],
-              ['Edit & Regenerate:', 'Edit sent messages and resend or regenerate assistant replies anytime.']
-            ],
-            note: 'Use the ▶ arrow to turn to the next page, or click Close Book to fold the book shut.'
-          },
-          {
-            title: 'Themes, Modes & Closing',
-            lead: 'Customize the interface to fit your workflow, switch languages seamlessly, and close the storybook back to chat.',
-            items: [
-              ['4 Color Themes:', 'Switch between Cosmic, Cyber Blue, Nova Purple, and Emerald themes.'],
-              ['PC & Mobile View:', 'Adjust layout between wide desktop and compact mobile mode.'],
-              ['Language Options:', 'Supports Türkçe, English, Français, Español, and All mode.'],
-              ['Page Turn Arrows:', 'Navigate pages smoothly using the ◀ and ▶ arrows.'],
-              ['Lock & Drop Motion:', 'Pressing the lock 5 times rattles it open and drops it down.'],
-              ['Closing the Book:', 'Clicking Close Book folds the pages and cover shut and returns to chat.']
-            ],
-            note: 'Use ◀ to go back a page or click Close Book to return to your conversation.'
-          }
-        ]
-      },
-      fr: {
-        bookTitle: 'Découvrir VYN AI',
-        lockHint: 'Appuie 5 fois sur le cadenas pour l’ouvrir et le faire tomber',
-        statusClosed: 'Livre VYN AI • Appuie 5 fois sur le cadenas',
-        statusOpen: 'Livre Ouvert • Guide VYN AI',
-        closeBook: 'Fermer le Livre',
-        closeNow: 'Fermer ✕',
-        pages: [
-          {
-            title: 'Tout Savoir sur VYN AI',
-            lead: 'VYN AI réunit discussion, connaissances, planification, emplacements verrouillés et création de code dans un espace clair.',
-            items: [
-              ['Chat & Savoir :', 'Réponses rapides ou approfondies pour les questions du quotidien et les analyses.'],
-              ['Mode Code :', 'Active la pluie verte Matrix et l’aide au code pour jeux et programmes.'],
-              ['12 Emplacements :', 'Classe tes sujets dans 12 emplacements renommables et supprimables.'],
-              ['Code Secret (6 car.) :', 'Protège une discussion par un code de 6 caractères maximum.'],
-              ['Modes de Réflexion :', 'Choisis Rapide, Logique ou Planifié selon le besoin.'],
-              ['Modifier & Régénérer :', 'Modifie un message envoyé pour le renvoyer ou régénère une réponse.']
-            ],
-            note: 'Utilise la flèche ▶ pour la page suivante ou Fermer le Livre pour refermer le livre.'
-          },
-          {
-            title: 'Thèmes, Modes & Fermeture',
-            lead: 'Adapte l’interface à ton style, change de langue et referme le livre pour revenir au chat.',
-            items: [
-              ['4 Thèmes :', 'Thèmes Cosmique, Cyber Bleu, Nova Violet et Émeraude.'],
-              ['Vue PC & Mobile :', 'Passe de l’affichage bureau large au mode mobile compact.'],
-              ['Choix de Langue :', 'Gère Türkçe, English, Français, Español et All.'],
-              ['Flèches de Page :', 'Tourne les pages avec les flèches ◀ et ▶.'],
-              ['Cadenas & Chute :', '5 appuis font vibrer le cadenas, l’ouvrent et le font tomber.'],
-              ['Fermeture du Livre :', 'Fermer le Livre replie les pages et la couverture vers le chat.']
-            ],
-            note: 'Appuie sur ◀ pour revenir ou sur Fermer le Livre pour reprendre la discussion.'
-          }
-        ]
-      },
-      es: {
-        bookTitle: 'Conoce VYN AI',
-        lockHint: 'Pulsa 5 veces el candado para abrirlo y dejarlo caer',
-        statusClosed: 'Libro VYN AI • Pulsa 5 veces el candado',
-        statusOpen: 'Libro Abierto • Guía VYN AI',
-        closeBook: 'Cerrar Libro',
-        closeNow: 'Cerrar ✕',
-        pages: [
-          {
-            title: 'Todo Sobre VYN AI',
-            lead: 'VYN AI reúne conversación, conocimiento, planificación, ranuras bloqueadas y programación en un mismo espacio.',
-            items: [
-              ['Chat y Conocimiento:', 'Respuestas breves o detalladas para consultas diarias y temas complejos.'],
-              ['Modo Código:', 'Activa lluvia verde Matrix y enfoque de código para juegos y programas.'],
-              ['12 Ranuras de Chat:', 'Organiza conversaciones en 12 ranuras con renombrado y borrado.'],
-              ['Bloqueo de 6 Car.:', 'Protege cualquier chat con una clave de hasta 6 caracteres.'],
-              ['Modos de Pensar:', 'Elige Rápido, Lógico o Planificado según la profundidad que necesites.'],
-              ['Editar y Regenerar:', 'Edita un mensaje y reenvíalo o regenera respuestas cuando quieras.']
-            ],
-            note: 'Pulsa la flecha ▶ para pasar de página o Cerrar Libro para plegar el libro.'
-          },
-          {
-            title: 'Temas, Modos y Cierre',
-            lead: 'Personaliza el entorno, cambia de idioma y cierra el libro para volver al chat.',
-            items: [
-              ['4 Temas:', 'Temas Cósmico, Ciber Azul, Nova Morado y Esmeralda.'],
-              ['Vista PC y Móvil:', 'Alterna entre vista de escritorio amplia y móvil compacta.'],
-              ['Opciones de Idioma:', 'Adapta la interfaz entre Türkçe, English, Français, Español y All.'],
-              ['Flechas de Página:', 'Cambia de página usando las flechas ◀ y ▶.'],
-              ['Candado y Caída:', 'Al pulsar 5 veces, el candado vibra, se abre y cae.'],
-              ['Cerrar el Libro:', 'Cerrar Libro pliega las páginas y la portada para volver al chat.']
-            ],
-            note: 'Usa ◀ para volver atrás o Cerrar Libro para regresar al chat.'
-          }
-        ]
-      }
-    };
-    STORY_COPY.all = STORY_COPY.en;
-
-    function storyText() {
-      return STORY_COPY[currentLang] || STORY_COPY.tr;
-    }
-
-    function clearRiffleTimers() {
-      riffleTimers.forEach((id) => clearTimeout(id));
-      riffleTimers = [];
-    }
-
-    function applyStorybookLocale() {
-      const sc = storyText();
-      if (whiteBookTitle) whiteBookTitle.textContent = sc.bookTitle;
-      if (whiteBookFooterNote) whiteBookFooterNote.textContent = sc.lockHint;
-      if (storybookCloseBookBtn) storybookCloseBookBtn.textContent = sc.closeBook;
-      if (storybookCloseBtn) storybookCloseBtn.textContent = sc.closeNow;
-      if (padlockCounterPill) padlockCounterPill.textContent = `${lockClicks} / ${REQUIRED_LOCK_CLICKS}`;
-
-      if (storybookStatus) {
-        storybookStatus.textContent = (bookPhase === 'open' || bookPhase === 'riffle')
-          ? sc.statusOpen
-          : sc.statusClosed;
-      }
-
-      const pages = sc.pages || STORY_COPY.tr.pages;
-      const clampedIdx = Math.max(0, Math.min(pages.length - 1, storyPageIndex));
-      storyPageIndex = clampedIdx;
-      const pg = pages[clampedIdx];
-
-      if (prevPageArrowBtn) prevPageArrowBtn.disabled = clampedIdx <= 0;
-      if (nextPageArrowBtn) nextPageArrowBtn.disabled = clampedIdx >= pages.length - 1;
-      if (msPageBadge) msPageBadge.textContent = `${clampedIdx + 1} / ${pages.length}`;
-
-      if (msTitle) msTitle.textContent = pg.title;
-      if (msLead) msLead.textContent = pg.lead;
-      if (msNote) msNote.textContent = pg.note;
-      if (msGrid) {
-        msGrid.innerHTML = '';
-        pg.items.forEach(([label, desc]) => {
-          const row = document.createElement('div');
-          row.className = 'handwritten-item';
-          const strong = document.createElement('strong');
-          strong.textContent = `${label} `;
-          row.appendChild(strong);
-          row.appendChild(document.createTextNode(desc));
-          msGrid.appendChild(row);
-        });
-      }
-    }
-
-    function turnStoryPage(delta) {
-      if (bookPhase !== 'open') return;
-      const sc = storyText();
-      const pages = sc.pages || STORY_COPY.tr.pages;
-      const nextIdx = storyPageIndex + delta;
-      if (nextIdx < 0 || nextIdx >= pages.length) return;
-
-      const leaf = delta > 0 ? riffleLeaf1 : riffleLeaf2;
-      if (leaf) {
-        leaf.classList.remove('flipping');
-        void leaf.offsetWidth;
-        leaf.classList.add('flipping');
-      }
-
-      storyPageIndex = nextIdx;
-      applyStorybookLocale();
-
-      if (manuscriptPage) {
-        manuscriptPage.classList.remove('settled');
-        void manuscriptPage.offsetWidth;
-        manuscriptPage.classList.add('settled');
-      }
-    }
-
-    function resetStorybookState() {
-      clearRiffleTimers();
-      lockClicks = 0;
-      storyPageIndex = 0;
-      bookPhase = 'closed';
-
-      whiteBookWrapper.style.display = 'block';
-      whiteBookWrapper.classList.remove('cover-open-away', 'cover-closing');
-
-      realPadlockBtn.classList.remove('rattling', 'dropping');
-      realPadlockBtn.disabled = false;
-
-      openBookScene.classList.remove('active', 'closing-book');
-      riffleLeaf1.classList.remove('flipping');
-      riffleLeaf2.classList.remove('flipping');
-      manuscriptPage.classList.remove('settled');
-
-      storybookCloseBookBtn.style.display = 'none';
-      applyStorybookLocale();
-    }
-
-    function openIntroBook() {
-      resetStorybookState();
-      introOverlay.classList.add('open');
-    }
-
-    function exitIntroImmediate() {
-      clearRiffleTimers();
-      introOverlay.classList.remove('open');
-    }
-
-    function onPadlockClick() {
-      if (bookPhase !== 'closed') return;
-
-      lockClicks += 1;
-      applyStorybookLocale();
-
-      realPadlockBtn.classList.remove('rattling');
-      void realPadlockBtn.offsetWidth;
-      realPadlockBtn.classList.add('rattling');
-
-      if (lockClicks >= REQUIRED_LOCK_CLICKS) {
-        bookPhase = 'unlocking';
-        realPadlockBtn.disabled = true;
-
-        const t1 = setTimeout(() => {
-          realPadlockBtn.classList.remove('rattling');
-          realPadlockBtn.classList.add('dropping');
-        }, 260);
-
-        const t2 = setTimeout(() => {
-          whiteBookWrapper.classList.add('cover-open-away');
-        }, 760);
-
-        const t3 = setTimeout(() => {
-          whiteBookWrapper.style.display = 'none';
-          bookPhase = 'riffle';
-          openBookScene.classList.add('active');
-          applyStorybookLocale();
-          runAutomaticPageRiffle();
-        }, 1220);
-
-        riffleTimers.push(t1, t2, t3);
-      }
-    }
-
-    function runAutomaticPageRiffle() {
-      const steps = [
-        { delay: 0, leaf: riffleLeaf1 },
-        { delay: 170, leaf: riffleLeaf2 },
-        { delay: 340, leaf: riffleLeaf1 },
-        { delay: 510, leaf: riffleLeaf2 },
-        { delay: 680, leaf: riffleLeaf1 }
-      ];
-
-      steps.forEach(({ delay, leaf }) => {
-        const id = setTimeout(() => {
-          leaf.classList.remove('flipping');
-          void leaf.offsetWidth;
-          leaf.classList.add('flipping');
-        }, delay);
-        riffleTimers.push(id);
-      });
-
-      const doneId = setTimeout(() => {
-        bookPhase = 'open';
-        storyPageIndex = 0;
-        applyStorybookLocale();
-        manuscriptPage.classList.remove('settled');
-        void manuscriptPage.offsetWidth;
-        manuscriptPage.classList.add('settled');
-        storybookCloseBookBtn.style.display = 'inline-block';
-      }, 940);
-
-      riffleTimers.push(doneId);
-    }
-
-    function closeBookAndExit() {
-      if (bookPhase === 'closing') return;
-      clearRiffleTimers();
-      bookPhase = 'closing';
-      storybookCloseBookBtn.style.display = 'none';
-
-      openBookScene.classList.add('closing-book');
-
-      const t1 = setTimeout(() => {
-        openBookScene.classList.remove('active', 'closing-book');
-        whiteBookWrapper.style.display = 'block';
-        whiteBookWrapper.classList.remove('cover-open-away');
-        whiteBookWrapper.classList.add('cover-closing');
-      }, 420);
-
-      const t2 = setTimeout(() => {
-        introOverlay.classList.remove('open');
-        resetStorybookState();
-      }, 920);
-
-      riffleTimers.push(t1, t2);
-    }
-
-    document.addEventListener('keydown', (e) => {
-      if (introOverlay && introOverlay.classList.contains('open')) {
-        if (e.key === 'Escape') {
-          e.preventDefault();
-          exitIntroImmediate();
-        } else if (e.key === 'ArrowRight' && bookPhase === 'open') {
-          e.preventDefault();
-          turnStoryPage(1);
-        } else if (e.key === 'ArrowLeft' && bookPhase === 'open') {
-          e.preventDefault();
-          turnStoryPage(-1);
-        }
-      }
-    });
 
     function initButtonMatrixRain() {
       if (!codingBtnCanvas || !codingModeBtn) return;
@@ -2902,7 +1824,6 @@
       tr: {
         sub: 'Sohbet, İşlem & Bilgi Asistanı',
         codingSub: 'Kodlama Modu Aktif • Oyun & Program Mimarisi',
-        introBtn: "VYN AI'ı Tanı",
         codingBtn: 'Kodlama Modu',
         codingClose: 'Kodlama Modunu Kapa',
         langLabel: 'Language:',
@@ -2934,7 +1855,7 @@
         noMsgYet: 'Henüz mesaj yok',
         sidebarFoot: 'Tarayıcı hafızasında otomatik saklanır',
         cards: [
-          { title: 'Serbest Sohbet', desc: 'Yeni bir fikir veya konu paylaş.', prompt: 'Aklımda yeni bir fikir var, birlikte ele alalım. Nereden başlayalım?' },
+          { title: 'Serbest Sohbet', desc: 'Günün nasıl geçiyor? Bana bir fikir anlat.', prompt: 'Bugün harika bir fikir aklıma geldi, seninle paylaşmak istiyorum. Nereden başlayalım?' },
           { title: 'Hızlı Bilgi', desc: 'Karmaşık bir konuyu sade şekilde açıkla.', prompt: 'Yapay zekanın nasıl çalıştığını karmaşık terimler kullanmadan sade bir dille anlatır mısın?' },
           { title: 'Strateji & Plan', desc: 'Hedefin için net bir strateji ve yol haritası çıkar.', prompt: 'Yeni bir beceri öğrenmek için bana adım adım uygulanabilir bir haftalık plan hazırlar mısın?' }
         ],
@@ -2960,7 +1881,6 @@
       en: {
         sub: 'Chat, Action & Knowledge Assistant',
         codingSub: 'Coding Mode Active • Game & Software Architect',
-        introBtn: 'Meet VYN AI',
         codingBtn: 'Coding Mode',
         codingClose: 'Exit Coding Mode',
         langLabel: 'Language:',
@@ -2992,7 +1912,7 @@
         noMsgYet: 'No messages yet',
         sidebarFoot: 'Automatically saved in browser storage',
         cards: [
-          { title: 'Free Chat', desc: 'Share an idea or topic to explore.', prompt: 'I have a new idea and want to explore it with you. Where should we start?' },
+          { title: 'Free Chat', desc: 'How is your day going? Share an idea with me.', prompt: 'I just came up with an interesting idea today and would love to bounce it off you. Where should we start?' },
           { title: 'Quick Info', desc: 'Explain a complex topic in plain terms.', prompt: 'Can you explain how artificial intelligence works in simple terms without heavy jargon?' },
           { title: 'Strategy & Plan', desc: 'Create a clear strategy and roadmap for your goal.', prompt: 'Can you create a practical step-by-step one-week plan to learn a new skill?' }
         ],
@@ -3018,7 +1938,6 @@
       fr: {
         sub: 'Assistant de Chat, d’Action & d’Information',
         codingSub: 'Mode Code Actif • Architecte Jeux & Logiciels',
-        introBtn: 'Découvrir VYN AI',
         codingBtn: 'Mode Code',
         codingClose: 'Quitter Mode Code',
         langLabel: 'Langue :',
@@ -3050,7 +1969,7 @@
         noMsgYet: 'Aucun message',
         sidebarFoot: 'Enregistré automatiquement dans le navigateur',
         cards: [
-          { title: 'Chat Libre', desc: 'Partage une idée ou un sujet.', prompt: "J'ai une nouvelle idée et j'aimerais l'explorer avec toi. Par où commencer ?" },
+          { title: 'Chat Libre', desc: 'Comment se passe ta journée ? Partage une idée.', prompt: "J'ai eu une idée intéressante aujourd'hui et j'aimerais en discuter avec toi. Par où commencer ?" },
           { title: 'Info Rapide', desc: 'Explique un sujet complexe simplement.', prompt: 'Peux-tu expliquer simplement comment fonctionne l’intelligence artificielle ?' },
           { title: 'Stratégie & Plan', desc: 'Établis une stratégie claire pour ton objectif.', prompt: 'Peux-tu préparer un plan pratique sur une semaine pour apprendre une nouvelle compétence ?' }
         ],
@@ -3076,7 +1995,6 @@
       es: {
         sub: 'Asistente de Chat, Acción e Información',
         codingSub: 'Modo Código Activo • Arquitecto de Juegos y Programas',
-        introBtn: 'Conoce VYN AI',
         codingBtn: 'Modo Código',
         codingClose: 'Cerrar Modo Código',
         langLabel: 'Idioma:',
@@ -3108,7 +2026,7 @@
         noMsgYet: 'Sin mensajes aún',
         sidebarFoot: 'Guardado automáticamente en el navegador',
         cards: [
-          { title: 'Chat Libre', desc: 'Comparte una idea o tema.', prompt: 'Tengo una idea nueva y quiero explorarla contigo. ¿Por dónde empezamos?' },
+          { title: 'Chat Libre', desc: '¿Cómo va tu día? Cuéntame una idea.', prompt: 'Hoy se me ocurrió una idea interesante y quiero compartirla contigo. ¿Por dónde empezamos?' },
           { title: 'Info Rápida', desc: 'Explica un tema complejo de forma sencilla.', prompt: '¿Puedes explicar de forma sencilla cómo funciona la inteligencia artificial?' },
           { title: 'Estrategia y Plan', desc: 'Crea una estrategia clara para tu meta.', prompt: '¿Puedes preparar un plan práctico de una semana para aprender una nueva habilidad?' }
         ],
@@ -3335,7 +2253,6 @@
     function applyLocalizedUI() {
       const strings = t();
       headerSub.textContent = isCodingMode ? strings.codingSub : strings.sub;
-      introTriggerLabel.textContent = strings.introBtn;
       codingModeLabel.textContent = strings.codingBtn;
       codingCloseLabel.textContent = strings.codingClose;
       langGroupLabel.textContent = strings.langLabel;
@@ -3346,8 +2263,6 @@
       sidebarNewLabel.textContent = strings.newChat;
       sidebarTitle.textContent = strings.savedChats;
       sidebarFoot.textContent = strings.sidebarFoot;
-
-      applyStorybookLocale();
 
       thinkButtons.forEach((btn) => {
         if (btn.dataset.think === 'fast') btn.textContent = strings.thinkFastBtn;
@@ -3455,4 +2370,871 @@
 
           openBtn.appendChild(titleEl);
           openBtn.appendChild(subEl);
-          item.appendChild(openBtn
+          item.appendChild(openBtn);
+        }
+
+        const actions = document.createElement('div');
+        actions.className = 'slot-actions';
+
+        const lockBtn = document.createElement('button');
+        lockBtn.type = 'button';
+        lockBtn.className = `slot-icon-btn slot-lock-btn${slot.locked ? ' is-locked' : ''}`;
+        lockBtn.title = slot.locked ? strings.pinUnlockTitle : (hasPin ? strings.pinRemoveTitle : strings.pinSetTitle);
+        lockBtn.setAttribute('aria-label', lockBtn.title);
+        lockBtn.onclick = (e) => {
+          e.stopPropagation();
+          onSlotLockButtonClick(idx);
+        };
+        lockBtn.innerHTML = (slot.locked || hasPin)
+          ? '<svg width="13" height="13" viewBox="0 0 24 24" fill="none"><rect x="5" y="11" width="14" height="10" rx="2" stroke="currentColor" stroke-width="2"/><path d="M8 11V7.5a4 4 0 0 1 8 0V11" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>'
+          : '<svg width="13" height="13" viewBox="0 0 24 24" fill="none"><rect x="5" y="11" width="14" height="10" rx="2" stroke="currentColor" stroke-width="2"/><path d="M8 11V7.5a4 4 0 0 1 7.6-1.7" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
+
+        const editBtn = document.createElement('button');
+        editBtn.type = 'button';
+        editBtn.className = 'slot-icon-btn slot-edit-btn';
+        editBtn.disabled = slot.locked;
+        editBtn.title = 'Adını Değiştir';
+        editBtn.setAttribute('aria-label', 'Adını Değiştir');
+        editBtn.onclick = (e) => {
+          e.stopPropagation();
+          if (slot.locked) return;
+          editingSlotIndex = idx;
+          renderSlotList();
+        };
+        editBtn.innerHTML = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none"><path d="M4 20h4l10.5-10.5a2.12 2.12 0 0 0-3-3L4.5 17V20Z" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/></svg>';
+
+        const delBtn = document.createElement('button');
+        delBtn.type = 'button';
+        delBtn.className = 'slot-icon-btn slot-del-btn';
+        delBtn.disabled = slot.locked || isEmpty;
+        delBtn.title = 'Sil';
+        delBtn.setAttribute('aria-label', 'Sil');
+        delBtn.onclick = (e) => {
+          e.stopPropagation();
+          deleteSlot(idx);
+        };
+        delBtn.innerHTML = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none"><path d="M6 7h12M9 7V5h6v2m-7 3v7m4-7v7m4-7v7M7 7l1 13h8l1-13" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+
+        actions.appendChild(lockBtn);
+        actions.appendChild(editBtn);
+        actions.appendChild(delBtn);
+        item.appendChild(actions);
+        slotList.appendChild(item);
+      });
+    }
+
+    function onSlotLockButtonClick(index) {
+      const slot = slots[index];
+      if (!slot) return;
+      if (slot.locked) {
+        openPinModal({
+          mode: 'unlock',
+          slotIndex: index,
+          onSuccess: () => {
+            activeSlotIndex = index;
+            renderSlotList();
+            renderCurrentSlot();
+          }
+        });
+      } else if (slot.pin) {
+        openPinModal({
+          mode: 'remove',
+          slotIndex: index
+        });
+      } else {
+        openPinModal({
+          mode: 'set',
+          slotIndex: index,
+          onSuccess: () => {
+            if (activeSlotIndex === index) {
+              const fallbackIdx = slots.findIndex((s, i) => i !== index && !s.locked);
+              if (fallbackIdx !== -1) {
+                activeSlotIndex = fallbackIdx;
+                renderSlotList();
+                renderCurrentSlot();
+              }
+            }
+          }
+        });
+      }
+    }
+
+    function commitSlotRename(index, rawValue) {
+      if (editingSlotIndex !== index) return;
+      editingSlotIndex = null;
+      const slot = slots[index];
+      if (!slot || slot.locked) {
+        renderSlotList();
+        return;
+      }
+      const trimmed = (rawValue || '').trim().slice(0, 40);
+      if (trimmed) {
+        slot.title = trimmed;
+        slot.customTitle = true;
+      } else {
+        slot.title = '';
+        slot.customTitle = false;
+      }
+      slot.updatedAt = Date.now();
+      renderSlotList();
+      saveAllState();
+    }
+
+    function selectSlot(index) {
+      if (index < 0 || index >= MAX_SLOTS) return;
+      if (isGeneratingReply) stopGenerating();
+      editingMessageIndex = null;
+      const target = slots[index];
+      if (target.locked) {
+        openPinModal({
+          mode: 'unlock',
+          slotIndex: index,
+          onSuccess: () => {
+            activeSlotIndex = index;
+            editingSlotIndex = null;
+            renderSlotList();
+            renderCurrentSlot();
+            saveAllState();
+            if (window.innerWidth <= 820) toggleSidebar(false);
+          }
+        });
+        return;
+      }
+      activeSlotIndex = index;
+      editingSlotIndex = null;
+      renderSlotList();
+      renderCurrentSlot();
+      saveAllState();
+      if (window.innerWidth <= 820) toggleSidebar(false);
+    }
+
+    async function startNewSlotChat() {
+      const strings = t();
+      if (isGeneratingReply) stopGenerating();
+      editingMessageIndex = null;
+      const current = slots[activeSlotIndex];
+      if (current && current.messages.length === 0 && !current.customTitle && !current.locked) {
+        inp.focus();
+        return;
+      }
+      const freeIndex = slots.findIndex((s) => s.messages.length === 0 && !s.customTitle && !s.pin && !s.locked);
+      if (freeIndex === -1) {
+        await openDialogModal({
+          title: strings.dialogWarnTitle,
+          desc: strings.allSlotsFull,
+          confirmText: strings.ok,
+          showCancel: false,
+          danger: true
+        });
+        return;
+      }
+      activeSlotIndex = freeIndex;
+      editingSlotIndex = null;
+      renderSlotList();
+      renderCurrentSlot();
+      saveAllState();
+      if (window.innerWidth <= 820) toggleSidebar(false);
+      inp.focus();
+    }
+
+    async function deleteSlot(index) {
+      const strings = t();
+      const target = slots[index];
+      if (!target || target.locked) return;
+      const isEmpty = target.messages.length === 0 && !target.customTitle && !target.pin;
+      if (isEmpty) return;
+
+      const confirmed = await openDialogModal({
+        title: strings.dialogConfirmTitle,
+        desc: strings.deleteSlotConfirm,
+        confirmText: strings.confirm,
+        showCancel: true,
+        danger: true
+      });
+      if (!confirmed) return;
+
+      if (isGeneratingReply && index === activeSlotIndex) {
+        stopGenerating();
+      }
+      if (index === activeSlotIndex) {
+        editingMessageIndex = null;
+      }
+      slots[index] = createEmptySlot(index);
+      if (editingSlotIndex === index) editingSlotIndex = null;
+
+      if (slots[activeSlotIndex].locked) {
+        const unlockedIdx = slots.findIndex((s) => !s.locked);
+        activeSlotIndex = unlockedIdx !== -1 ? unlockedIdx : index;
+      }
+
+      renderSlotList();
+      renderCurrentSlot();
+      saveAllState();
+    }
+
+    function renderFormattedMessageBody(container, text) {
+      const strings = t();
+      const codeFenceRegex = /```([a-zA-Z0-9_-]*)\n([\s\S]*?)```/g;
+      let lastIndex = 0;
+      let match;
+
+      while ((match = codeFenceRegex.exec(text)) !== null) {
+        const beforeText = text.slice(lastIndex, match.index);
+        if (beforeText) {
+          const p = document.createElement('div');
+          p.className = 'msg-text';
+          p.textContent = beforeText;
+          container.appendChild(p);
+        }
+
+        const langTag = (match[1] || 'code').trim();
+        const codeContent = match[2] || '';
+
+        const box = document.createElement('div');
+        box.className = 'code-block-box';
+
+        const bar = document.createElement('div');
+        bar.className = 'code-block-bar';
+
+        const label = document.createElement('span');
+        label.textContent = langTag;
+
+        const copyCodeBtn = document.createElement('button');
+        copyCodeBtn.type = 'button';
+        copyCodeBtn.className = 'code-copy-btn';
+        copyCodeBtn.textContent = strings.copy;
+        copyCodeBtn.onclick = () => {
+          const done = () => {
+            copyCodeBtn.textContent = t().copied;
+            setTimeout(() => { copyCodeBtn.textContent = t().copy; }, 1300);
+          };
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(codeContent).then(done).catch(() => fallbackCopy(codeContent, done));
+          } else {
+            fallbackCopy(codeContent, done);
+          }
+        };
+
+        bar.appendChild(label);
+        bar.appendChild(copyCodeBtn);
+
+        const pre = document.createElement('pre');
+        pre.className = 'code-block-pre';
+        pre.textContent = codeContent;
+
+        box.appendChild(bar);
+        box.appendChild(pre);
+        container.appendChild(box);
+
+        lastIndex = match.index + match[0].length;
+      }
+
+      const restText = text.slice(lastIndex);
+      if (restText || lastIndex === 0) {
+        const p = document.createElement('div');
+        p.className = 'msg-text';
+        p.textContent = restText;
+        container.appendChild(p);
+      }
+    }
+
+    function startEditingMessage(msgIndex) {
+      if (isGeneratingReply) return;
+      const slot = slots[activeSlotIndex];
+      if (!slot || slot.locked) return;
+      if (msgIndex < 0 || msgIndex >= slot.messages.length) return;
+      if (slot.messages[msgIndex].role !== 'user') return;
+      editingMessageIndex = msgIndex;
+      renderCurrentSlot();
+    }
+
+    function cancelEditingMessage() {
+      editingMessageIndex = null;
+      renderCurrentSlot();
+    }
+
+    async function saveAndResendMessage(msgIndex, newRawText) {
+      const strings = t();
+      if (isGeneratingReply) return;
+      const slot = slots[activeSlotIndex];
+      if (!slot || slot.locked) return;
+      if (msgIndex < 0 || msgIndex >= slot.messages.length) return;
+      if (slot.messages[msgIndex].role !== 'user') return;
+
+      const updatedText = String(newRawText ?? '').replace(/\u200B/g, '').trim();
+      if (!updatedText) {
+        await openDialogModal({
+          title: strings.dialogWarnTitle,
+          desc: strings.emptyMessageWarn,
+          confirmText: strings.ok,
+          showCancel: false,
+          danger: true
+        });
+        return;
+      }
+
+      editingMessageIndex = null;
+      slot.messages[msgIndex] = { role: 'user', text: updatedText };
+      slot.messages = slot.messages.slice(0, msgIndex + 1);
+      slot.updatedAt = Date.now();
+      if (!slot.customTitle && msgIndex === 0) {
+        slot.title = deriveSlotTitle(slot);
+      }
+
+      renderSlotList();
+      renderCurrentSlot();
+      saveAllState();
+
+      await runReplyGeneration(activeSlotIndex, null);
+    }
+
+    function appendMessageBubble(role, text, msgIndexInSlot = null) {
+      const strings = t();
+      const div = document.createElement('div');
+      div.className = `msg ${role}`;
+
+      const isEditingThis = role === 'user' && typeof msgIndexInSlot === 'number' && editingMessageIndex === msgIndexInSlot;
+
+      if (isEditingThis) {
+        const editBox = document.createElement('div');
+        editBox.className = 'edit-box';
+
+        const ta = document.createElement('textarea');
+        ta.className = 'edit-textarea';
+        ta.value = text;
+        ta.onkeydown = (e) => {
+          if (e.key === 'Enter' && !e.shiftKey) {
+            e.preventDefault();
+            saveAndResendMessage(msgIndexInSlot, ta.value);
+          } else if (e.key === 'Escape') {
+            e.preventDefault();
+            cancelEditingMessage();
+          }
+        };
+
+        const editBtns = document.createElement('div');
+        editBtns.className = 'edit-actions';
+
+        const cancelBtn = document.createElement('button');
+        cancelBtn.type = 'button';
+        cancelBtn.className = 'edit-cancel-btn';
+        cancelBtn.textContent = strings.cancel;
+        cancelBtn.onclick = () => cancelEditingMessage();
+
+        const saveBtn = document.createElement('button');
+        saveBtn.type = 'button';
+        saveBtn.className = 'edit-save-btn';
+        saveBtn.textContent = strings.saveAndResend;
+        saveBtn.onclick = () => saveAndResendMessage(msgIndexInSlot, ta.value);
+
+        editBtns.appendChild(cancelBtn);
+        editBtns.appendChild(saveBtn);
+        editBox.appendChild(ta);
+        editBox.appendChild(editBtns);
+        div.appendChild(editBox);
+
+        setTimeout(() => {
+          ta.focus();
+          ta.setSelectionRange(ta.value.length, ta.value.length);
+        }, 0);
+      } else {
+        const bodyWrap = document.createElement('div');
+        renderFormattedMessageBody(bodyWrap, text);
+        div.appendChild(bodyWrap);
+
+        const actions = document.createElement('div');
+        actions.className = 'msg-actions';
+
+        const copyBtn = document.createElement('button');
+        copyBtn.type = 'button';
+        copyBtn.className = 'copy-btn';
+        copyBtn.textContent = strings.copy;
+        copyBtn.onclick = () => copyBubbleText(copyBtn, text);
+        actions.appendChild(copyBtn);
+
+        if (role === 'user' && typeof msgIndexInSlot === 'number') {
+          const editBtn = document.createElement('button');
+          editBtn.type = 'button';
+          editBtn.className = 'edit-msg-btn';
+          editBtn.textContent = strings.edit;
+          editBtn.disabled = isGeneratingReply;
+          editBtn.onclick = () => startEditingMessage(msgIndexInSlot);
+          actions.appendChild(editBtn);
+        }
+
+        if (role === 'ai' && typeof msgIndexInSlot === 'number') {
+          const regenBtn = document.createElement('button');
+          regenBtn.type = 'button';
+          regenBtn.className = 'regen-btn';
+          regenBtn.textContent = strings.regen;
+          regenBtn.disabled = isGeneratingReply;
+          regenBtn.onclick = () => regenerateAt(msgIndexInSlot);
+          actions.appendChild(regenBtn);
+        }
+
+        div.appendChild(actions);
+      }
+
+      chat.appendChild(div);
+      return div;
+    }
+
+    function renderCurrentSlot() {
+      const strings = t();
+      const slot = slots[activeSlotIndex] || slots[0];
+      chat.innerHTML = '';
+
+      if (slot.locked) {
+        const lockDiv = document.createElement('div');
+        lockDiv.className = 'msg ai';
+        const txt = document.createElement('div');
+        txt.className = 'msg-text';
+        txt.textContent = `🔒 ${strings.lockedSub}`;
+        lockDiv.appendChild(txt);
+        chat.appendChild(lockDiv);
+        return;
+      }
+
+      if (!slot.messages || slot.messages.length === 0) {
+        const welcomeDiv = document.createElement('div');
+        welcomeDiv.id = 'welcomeMsg';
+        welcomeDiv.className = 'msg ai';
+
+        const textEl = document.createElement('div');
+        textEl.className = 'msg-text';
+        textEl.textContent = strings.welcome;
+
+        const actions = document.createElement('div');
+        actions.className = 'msg-actions';
+        const copyBtn = document.createElement('button');
+        copyBtn.type = 'button';
+        copyBtn.className = 'copy-btn';
+        copyBtn.textContent = strings.copy;
+        copyBtn.onclick = () => copyBubbleText(copyBtn, strings.welcome);
+        actions.appendChild(copyBtn);
+
+        welcomeDiv.appendChild(textEl);
+        welcomeDiv.appendChild(actions);
+        chat.appendChild(welcomeDiv);
+      } else {
+        slot.messages.forEach((m, idx) => {
+          appendMessageBubble(m.role, m.text, idx);
+        });
+      }
+
+      chat.scrollTop = chat.scrollHeight;
+    }
+
+    function saveAllState() {
+      try {
+        const payload = {
+          slots,
+          activeSlotIndex,
+          currentLang,
+          currentDevice,
+          currentTheme,
+          currentThinkingMode,
+          isCodingMode
+        };
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
+      } catch {}
+    }
+
+    function loadAllState() {
+      let parsed = null;
+      const keysToTry = [STORAGE_KEY, ...LEGACY_STORAGE_KEYS];
+      for (const k of keysToTry) {
+        try {
+          const raw = localStorage.getItem(k);
+          if (raw) {
+            parsed = JSON.parse(raw);
+            if (parsed) break;
+          }
+        } catch {}
+      }
+
+      if (parsed && Array.isArray(parsed.slots)) {
+        slots = Array.from({ length: MAX_SLOTS }, (_, i) => {
+          const src = parsed.slots[i];
+          if (!src) return createEmptySlot(i);
+          const pinStr = typeof src.pin === 'string' ? src.pin.slice(0, MAX_PIN_LENGTH) : '';
+          return {
+            id: i,
+            title: typeof src.title === 'string' ? src.title : '',
+            customTitle: Boolean(src.customTitle),
+            pin: pinStr,
+            locked: Boolean(pinStr) && (src.locked !== undefined ? Boolean(src.locked) : true),
+            messages: Array.isArray(src.messages)
+              ? src.messages.filter((m) => m && (m.role === 'user' || m.role === 'ai') && typeof m.text === 'string')
+              : [],
+            updatedAt: src.updatedAt || null
+          };
+        });
+        if (typeof parsed.activeSlotIndex === 'number' && parsed.activeSlotIndex >= 0 && parsed.activeSlotIndex < MAX_SLOTS) {
+          activeSlotIndex = parsed.activeSlotIndex;
+        }
+        if (parsed.currentLang && I18N[parsed.currentLang]) {
+          currentLang = parsed.currentLang;
+        }
+        if (parsed.currentDevice === 'mobile' || parsed.currentDevice === 'pc') {
+          currentDevice = parsed.currentDevice;
+        }
+        if (parsed.currentTheme) {
+          currentTheme = parsed.currentTheme;
+        }
+        if (parsed.currentThinkingMode) {
+          currentThinkingMode = parsed.currentThinkingMode;
+        }
+        if (typeof parsed.isCodingMode === 'boolean') {
+          isCodingMode = parsed.isCodingMode;
+        }
+      }
+    }
+
+    function autoResize(el) {
+      el.style.height = 'auto';
+      el.style.height = `${Math.min(el.scrollHeight, 120)}px`;
+    }
+
+    function handleKey(e) {
+      if (e.key === 'Enter' && !e.shiftKey) {
+        e.preventDefault();
+        if (!isGeneratingReply) sendMsg();
+      }
+    }
+
+    function useStarter(idx) {
+      const strings = t();
+      const card = strings.cards[idx];
+      if (!card || isGeneratingReply) return;
+      inp.value = card.prompt;
+      autoResize(inp);
+      sendMsg();
+    }
+
+    function updateSendButtonState() {
+      const strings = t();
+      if (isGeneratingReply) {
+        sendBtn.classList.add('is-generating');
+        sendBtn.title = strings.stopTitle;
+        sendBtn.setAttribute('aria-label', strings.stopTitle);
+        sendBtnIcon.innerHTML = '<rect x="6" y="6" width="12" height="12" rx="2"/>';
+      } else {
+        sendBtn.classList.remove('is-generating');
+        sendBtn.title = strings.sendTitle;
+        sendBtn.setAttribute('aria-label', strings.sendTitle);
+        sendBtnIcon.innerHTML = '<path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/>';
+      }
+      document.querySelectorAll('.regen-btn, .edit-msg-btn').forEach((btn) => {
+        btn.disabled = isGeneratingReply;
+      });
+    }
+
+    function stopGenerating() {
+      if (activeAbortController) {
+        activeAbortController.abort();
+        activeAbortController = null;
+      }
+      isGeneratingReply = false;
+      updateSendButtonState();
+    }
+
+    function onPrimaryAction() {
+      if (isGeneratingReply) {
+        stopGenerating();
+      } else {
+        sendMsg();
+      }
+    }
+
+    function createTypingIndicatorElement() {
+      const strings = t();
+      let label = strings.thinkingLogical;
+      if (currentThinkingMode === 'fast') label = strings.thinkingFast;
+      else if (currentThinkingMode === 'planned') label = strings.thinkingPlanned;
+
+      const wrap = document.createElement('div');
+      wrap.className = 'typing-wrap';
+
+      const textSpan = document.createElement('span');
+      textSpan.className = 'typing-label';
+      textSpan.textContent = label;
+
+      const dotsSpan = document.createElement('span');
+      dotsSpan.className = 'typing-dots';
+      dotsSpan.innerHTML = '<span class="typing-dot"></span><span class="typing-dot"></span><span class="typing-dot"></span>';
+
+      wrap.appendChild(textSpan);
+      wrap.appendChild(dotsSpan);
+      return wrap;
+    }
+
+    function buildSlotMemorySummary(allSlotMessages) {
+      const userNotes = allSlotMessages
+        .filter((m) => m && m.role === 'user' && typeof m.text === 'string' && m.text.trim().length > 0)
+        .map((m) => m.text.trim().replace(/\s+/g, ' '));
+
+      if (userNotes.length <= 4) return '';
+
+      const earlierNotes = userNotes.slice(0, -4).slice(0, 12);
+      const compactNotes = earlierNotes.map((note) =>
+        note.length > 90 ? `${note.slice(0, 90)}…` : note
+      );
+
+      return `Yuva içi önceki mesajlardan kısa notlar: ${compactNotes.join(' | ')}`;
+    }
+
+    function buildConversationPayload(messagesUpTo) {
+      const langInstruction =
+        currentLang === 'en'
+          ? 'Respond strictly in English.'
+          : currentLang === 'fr'
+            ? 'Réponds strictement en français.'
+            : currentLang === 'es'
+              ? 'Responde estrictamente en español.'
+              : currentLang === 'all'
+                ? 'Language mode is ALL (exception to single-language lock): respond in the language of the user message or provide multilingual output if requested.'
+                : 'Yalnızca Türkçe yanıt ver.';
+
+      const modeInstruction =
+        currentThinkingMode === 'fast'
+          ? 'Keep your answer concise, direct, and fast.'
+          : currentThinkingMode === 'planned'
+            ? 'Structure your answer clearly with step-by-step points or a plan.'
+            : 'Provide a clear, logical, and well-reasoned response.';
+
+      const systemPrompt = `You are VYN AI, a helpful conversational, action, and knowledge assistant. ${langInstruction} ${modeInstruction}`.trim();
+
+      const memorySummary = buildSlotMemorySummary(messagesUpTo);
+      const recentMessages = messagesUpTo.slice(-20);
+
+      const contents = recentMessages.map((m) => ({
+        role: m.role === 'user' ? 'user' : 'model',
+        parts: [{ text: m.text }]
+      }));
+
+      return { systemPrompt, contents, memorySummary };
+    }
+
+    async function requestAIReply(messagesUpTo, signal) {
+      const { systemPrompt, contents, memorySummary } = buildConversationPayload(messagesUpTo);
+      const res = await fetch('/api/chat', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        signal,
+        body: JSON.stringify({
+          systemInstruction: systemPrompt,
+          thinkingMode: currentThinkingMode,
+          lang: currentLang,
+          codingMode: isCodingMode,
+          memorySummary,
+          contents
+        })
+      });
+
+      if (!res.ok) {
+        let errDetail = `HTTP ${res.status}`;
+        try {
+          const errJson = await res.json();
+          if (errJson?.error) errDetail = errJson.error;
+        } catch {}
+        throw new Error(errDetail);
+      }
+
+      const data = await res.json();
+      const replyText = (data && typeof data.reply === 'string' && data.reply.trim())
+        ? data.reply.trim()
+        : '...';
+      return replyText;
+    }
+
+    function readComposerText() {
+      const raw = inp ? String(inp.value ?? '') : '';
+      return raw.replace(/\u200B/g, '').trim();
+    }
+
+    async function runReplyGeneration(slotIndex, targetAiIndex = null) {
+      const slot = slots[slotIndex];
+      if (!slot || slot.locked) return;
+
+      const strings = t();
+      isGeneratingReply = true;
+      updateSendButtonState();
+
+      const controller = new AbortController();
+      activeAbortController = controller;
+      const timeoutId = setTimeout(() => controller.abort(), REQUEST_TIMEOUT_MS);
+
+      const typingDiv = document.createElement('div');
+      typingDiv.className = 'msg ai';
+      typingDiv.appendChild(createTypingIndicatorElement());
+      chat.appendChild(typingDiv);
+      chat.scrollTop = chat.scrollHeight;
+
+      try {
+        const rawSlice = typeof targetAiIndex === 'number'
+          ? slot.messages.slice(0, targetAiIndex)
+          : slot.messages.slice();
+
+        const cleanHistory = rawSlice.filter(
+          (m) => m && (m.role === 'user' || m.role === 'ai') && typeof m.text === 'string' && m.text.trim().length > 0
+        );
+
+        const reply = await requestAIReply(cleanHistory, controller.signal);
+        clearTimeout(timeoutId);
+
+        if (typeof targetAiIndex === 'number') {
+          slot.messages[targetAiIndex] = { role: 'ai', text: reply };
+        } else {
+          slot.messages.push({ role: 'ai', text: reply });
+        }
+        slot.updatedAt = Date.now();
+        saveAllState();
+
+        if (activeSlotIndex === slotIndex) {
+          renderCurrentSlot();
+        }
+        renderSlotList();
+      } catch (err) {
+        clearTimeout(timeoutId);
+        const aborted = err && err.name === 'AbortError';
+        const detail = (err && err.message) ? err.message : 'Sunucu / API bağlantı hatası';
+        const fallbackMsg = aborted
+          ? (currentLang === 'en' ? 'Response stopped or timed out.' : 'Yanıt durduruldu veya zaman aşımına uğradı.')
+          : `${strings.dialogWarnTitle} (/api/chat): ${detail}`;
+
+        if (typeof targetAiIndex === 'number') {
+          slot.messages[targetAiIndex] = { role: 'ai', text: fallbackMsg };
+        } else {
+          slot.messages.push({ role: 'ai', text: fallbackMsg });
+        }
+        slot.updatedAt = Date.now();
+        saveAllState();
+
+        if (activeSlotIndex === slotIndex) {
+          renderCurrentSlot();
+        }
+        renderSlotList();
+      } finally {
+        isGeneratingReply = false;
+        activeAbortController = null;
+        updateSendButtonState();
+      }
+    }
+
+    async function sendMsg() {
+      const strings = t();
+      if (isGeneratingReply) return;
+
+      const text = readComposerText();
+      if (!text) {
+        await openDialogModal({
+          title: strings.dialogWarnTitle,
+          desc: strings.emptyMessageWarn,
+          confirmText: strings.ok,
+          showCancel: false,
+          danger: true
+        });
+        inp.focus();
+        return;
+      }
+
+      const slot = slots[activeSlotIndex];
+      if (!slot) return;
+
+      if (slot.locked) {
+        await openDialogModal({
+          title: strings.dialogWarnTitle,
+          desc: strings.slotLockedMsg,
+          confirmText: strings.ok,
+          showCancel: false,
+          danger: true
+        });
+        return;
+      }
+
+      inp.value = '';
+      inp.style.height = 'auto';
+      editingMessageIndex = null;
+
+      slot.messages.push({ role: 'user', text });
+      slot.updatedAt = Date.now();
+      if (!slot.customTitle) {
+        slot.title = deriveSlotTitle(slot);
+      }
+      renderSlotList();
+      renderCurrentSlot();
+      saveAllState();
+
+      await runReplyGeneration(activeSlotIndex, null);
+    }
+
+    async function regenerateAt(aiMsgIndex) {
+      if (isGeneratingReply) return;
+      const slot = slots[activeSlotIndex];
+      if (!slot || slot.locked) return;
+      if (aiMsgIndex < 0 || aiMsgIndex >= slot.messages.length) return;
+      if (slot.messages[aiMsgIndex].role !== 'ai') return;
+
+      await runReplyGeneration(activeSlotIndex, aiMsgIndex);
+    }
+
+    function copyBubbleText(btn, explicitText = null) {
+      const strings = t();
+      let content = explicitText;
+      if (typeof content !== 'string') {
+        const bubble = btn.closest('.msg');
+        const textEl = bubble ? bubble.querySelector('.msg-text') : null;
+        content = textEl ? textEl.textContent : '';
+      }
+      if (!content) return;
+
+      const markCopied = () => {
+        btn.textContent = strings.copied;
+        btn.classList.add('copied');
+        setTimeout(() => {
+          btn.textContent = t().copy;
+          btn.classList.remove('copied');
+        }, 1400);
+      };
+
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(content).then(markCopied).catch(() => fallbackCopy(content, markCopied));
+      } else {
+        fallbackCopy(content, markCopied);
+      }
+    }
+
+    function fallbackCopy(text, cb) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        if (cb) cb();
+      } catch {}
+      document.body.removeChild(ta);
+    }
+
+    loadAllState();
+    initButtonMatrixRain();
+    setTheme(currentTheme);
+    setDeviceMode(currentDevice);
+    setThinkingMode(currentThinkingMode);
+    setLang(currentLang);
+    setCodingMode(isCodingMode);
+    syncViewportHeight();
+
+    window.addEventListener('resize', syncViewportHeight);
+    if (window.visualViewport) {
+      window.visualViewport.addEventListener('resize', syncViewportHeight);
+      window.visualViewport.addEventListener('scroll', syncViewportHeight);
+    }
+    inp.addEventListener('focus', () => setTimeout(syncViewportHeight, 120));
+    inp.addEventListener('blur', () => setTimeout(syncViewportHeight, 120));
+  </script>
+</body>
+</html>
