@@ -648,6 +648,53 @@
       color: #94a3b8;
     }
 
+    .sidebar-clock-panel {
+      flex-shrink: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      padding: 12px 11px;
+      border-radius: 14px;
+      background: rgba(15, 23, 42, 0.58);
+      border: 1px solid rgba(148, 163, 184, 0.18);
+    }
+    body.coding-active .sidebar-clock-panel {
+      background: rgba(5, 24, 12, 0.68);
+      border-color: rgba(34, 197, 94, 0.24);
+    }
+    .clock-entry {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      padding: 4px 2px;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.1);
+    }
+    .clock-entry:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+    .clock-country {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--accent-1);
+      letter-spacing: 0.02em;
+      line-height: 1.2;
+    }
+    .clock-time {
+      font-size: 1.48rem;
+      font-weight: 800;
+      color: #f8fafc;
+      letter-spacing: 0.03em;
+      line-height: 1.15;
+      font-variant-numeric: tabular-nums;
+    }
+    .clock-date {
+      font-size: 0.94rem;
+      font-weight: 600;
+      color: #cbd5e1;
+      line-height: 1.25;
+    }
+
     .sidebar-foot {
       font-size: 0.72rem;
       color: #64748b;
@@ -1532,6 +1579,8 @@
       <span class="sidebar-brand-name">VYN AI</span>
     </div>
 
+    <div id="sidebarClockPanel" class="sidebar-clock-panel" aria-live="polite"></div>
+
     <div id="sidebarFoot" class="sidebar-foot">Tarayıcı hafızasında otomatik saklanır</div>
   </aside>
 
@@ -1688,6 +1737,30 @@
     const MAX_PIN_LENGTH = 6;
     const REQUEST_TIMEOUT_MS = 45000;
 
+    const LANG_COUNTRIES = {
+      tr: [
+        { label: 'Türkiye', timeZone: 'Europe/Istanbul', locale: 'tr-TR' }
+      ],
+      en: [
+        { label: 'ABD (NY)', timeZone: 'America/New_York', locale: 'en-US' },
+        { label: 'Birleşik Krallık', timeZone: 'Europe/London', locale: 'en-GB' }
+      ],
+      fr: [
+        { label: 'Fransa', timeZone: 'Europe/Paris', locale: 'fr-FR' },
+        { label: 'Kanada (MTL)', timeZone: 'America/Toronto', locale: 'fr-CA' }
+      ],
+      es: [
+        { label: 'İspanya', timeZone: 'Europe/Madrid', locale: 'es-ES' },
+        { label: 'Meksika', timeZone: 'America/Mexico_City', locale: 'es-MX' }
+      ],
+      all: [
+        { label: 'Türkiye', timeZone: 'Europe/Istanbul', locale: 'tr-TR' },
+        { label: 'ABD (NY)', timeZone: 'America/New_York', locale: 'en-US' },
+        { label: 'Fransa', timeZone: 'Europe/Paris', locale: 'fr-FR' },
+        { label: 'İspanya', timeZone: 'Europe/Madrid', locale: 'es-ES' }
+      ]
+    };
+
     const chat = document.getElementById('chat');
     const inp = document.getElementById('inp');
     const headerSub = document.getElementById('headerSub');
@@ -1701,6 +1774,7 @@
     const fullMatrixCanvas = document.getElementById('fullMatrixCanvas');
     const sidebarNewLabel = document.getElementById('sidebarNewLabel');
     const sidebarTitle = document.getElementById('sidebarTitle');
+    const sidebarClockPanel = document.getElementById('sidebarClockPanel');
     const sidebarFoot = document.getElementById('sidebarFoot');
     const slotCounter = document.getElementById('slotCounter');
     const slotList = document.getElementById('slotList');
@@ -1749,6 +1823,38 @@
     let isGeneratingReply = false;
     let pendingPinAction = null;
     let pendingDialogAction = null;
+
+    function updateSidebarClocks() {
+      if (!sidebarClockPanel) return;
+      const entries = LANG_COUNTRIES[currentLang] || LANG_COUNTRIES.tr;
+      const now = new Date();
+      const displayLocale = currentLang === 'all' ? 'tr-TR' : (currentLang === 'tr' ? 'tr-TR' : `${currentLang}-${currentLang.toUpperCase()}`);
+
+      sidebarClockPanel.innerHTML = entries.map((item) => {
+        const timeStr = new Intl.DateTimeFormat(item.locale, {
+          timeZone: item.timeZone,
+          hour: '2-digit',
+          minute: '2-digit',
+          second: '2-digit'
+        }).format(now);
+
+        const dateStr = new Intl.DateTimeFormat(displayLocale, {
+          timeZone: item.timeZone,
+          day: '2-digit',
+          month: 'short',
+          year: 'numeric',
+          weekday: 'short'
+        }).format(now);
+
+        return `
+          <div class="clock-entry">
+            <div class="clock-country">${item.label}</div>
+            <div class="clock-time">${timeStr}</div>
+            <div class="clock-date">${dateStr}</div>
+          </div>
+        `;
+      }).join('');
+    }
 
     const MATRIX_CHARS = '0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ{}[]()<>/\\=*+-;:#$&@';
     let btnDrops = [];
@@ -2295,6 +2401,7 @@
         btn.classList.toggle('active', btn.dataset.lang === currentLang);
       });
       applyLocalizedUI();
+      updateSidebarClocks();
       saveAllState();
     }
 
@@ -3274,6 +3381,8 @@
     setThinkingMode(currentThinkingMode);
     setLang(currentLang);
     setCodingMode(isCodingMode);
+    updateSidebarClocks();
+    setInterval(updateSidebarClocks, 1000);
     syncViewportHeight();
 
     window.addEventListener('resize', syncViewportHeight);
