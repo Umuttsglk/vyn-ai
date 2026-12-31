@@ -127,18 +127,6 @@
       --user-grad: linear-gradient(135deg, #059669, #047857);
     }
 
-    body[data-custom-concept]:not([data-custom-concept="none"]) {
-      --bg-glow-1: var(--concept-glow-1, rgba(56, 189, 248, 0.3));
-      --bg-glow-2: var(--concept-glow-2, rgba(168, 85, 247, 0.25));
-      --bg-base: var(--concept-bg, linear-gradient(160deg, #071326 0%, #0f2547 55%, #09172e 100%));
-      --bubble-ai-bg: var(--concept-bubble-bg, rgba(15, 34, 66, 0.84));
-      --bubble-ai-border: var(--concept-bubble-border, rgba(125, 211, 252, 0.34));
-      --bubble-ai-text: var(--concept-text, #f0f9ff);
-    }
-    body[data-custom-concept]:not([data-custom-concept="none"]) .msg.user {
-      background: var(--concept-user-grad, var(--user-grad));
-    }
-
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
     html {
       width: 100%;
@@ -168,172 +156,6 @@
       display: flex;
       flex-direction: row;
       transition: background 0.35s ease;
-    }
-
-    #conceptAtmosphereLayer {
-      position: fixed;
-      top: 0;
-      left: 0;
-      width: 100vw;
-      height: 100vh;
-      pointer-events: auto;
-      z-index: 4;
-      opacity: 0;
-      transition: opacity 0.35s ease;
-      overflow: hidden;
-      cursor: pointer;
-    }
-    body[data-custom-concept]:not([data-custom-concept="none"]) #conceptAtmosphereLayer {
-      opacity: 1;
-    }
-
-    /* Admin Panel Modal */
-    #adminModalOverlay {
-      display: none;
-      position: fixed;
-      inset: 0;
-      z-index: 78;
-      padding: 16px;
-      align-items: center;
-      justify-content: center;
-      background: linear-gradient(165deg, #0284c7 0%, #0369a1 45%, #075985 100%);
-      overflow: hidden;
-    }
-    #adminModalOverlay.open {
-      display: flex;
-    }
-    #adminMatrixCanvas {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      z-index: 1;
-      opacity: 0.72;
-      pointer-events: none;
-    }
-    .admin-panel-card {
-      position: relative;
-      z-index: 2;
-      width: 100%;
-      max-width: 740px;
-      background: rgba(186, 230, 253, 0.92);
-      backdrop-filter: blur(14px);
-      border: 2px solid #0c4a6e;
-      box-shadow: 0 24px 64px rgba(3, 105, 161, 0.55), inset 0 0 0 1px rgba(255, 255, 255, 0.5);
-      border-radius: 22px;
-      padding: 22px;
-      color: #082f49;
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-      animation: modalPop 0.2s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-    .admin-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      border-bottom: 1px solid rgba(12, 74, 110, 0.28);
-      padding-bottom: 10px;
-    }
-    .admin-title-wrap {
-      display: flex;
-      align-items: center;
-      gap: 9px;
-      font-size: 1.05rem;
-      font-weight: 800;
-      color: #0c4a6e;
-      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-    }
-    .admin-sub {
-      font-size: 0.83rem;
-      font-weight: 600;
-      color: #0e4a6e;
-      line-height: 1.45;
-    }
-    .admin-input-row {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-    #adminConceptInput {
-      flex: 1;
-      min-width: 210px;
-      background: rgba(240, 249, 255, 0.96);
-      border: 1.8px solid #0369a1;
-      border-radius: 13px;
-      padding: 11px 14px;
-      color: #082f49;
-      font-size: 0.94rem;
-      font-weight: 700;
-      outline: none;
-    }
-    #adminConceptInput::placeholder {
-      color: #0369a1;
-      opacity: 0.65;
-    }
-    .admin-btn {
-      border: 1.5px solid #0c4a6e;
-      border-radius: 12px;
-      padding: 10px 15px;
-      font-size: 0.84rem;
-      font-weight: 800;
-      cursor: pointer;
-      color: #082f49;
-      background: #7dd3fc;
-      transition: all 0.15s ease;
-    }
-    .admin-btn:hover {
-      background: #38bdf8;
-      transform: translateY(-1px);
-    }
-    .admin-btn.primary {
-      background: #0c4a6e;
-      color: #e0f2fe;
-    }
-    .admin-btn.primary:hover {
-      background: #082f49;
-    }
-    .admin-btn.danger {
-      background: #bae6fd;
-      color: #1e3a8a;
-      border-color: #1e3a8a;
-    }
-    .admin-btn.danger:hover {
-      background: #93c5fd;
-    }
-    .admin-active-box {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      flex-wrap: wrap;
-      background: rgba(125, 211, 252, 0.55);
-      border: 1px solid rgba(12, 74, 110, 0.3);
-      border-radius: 13px;
-      padding: 10px 13px;
-      font-size: 0.83rem;
-      font-weight: 700;
-      color: #082f49;
-    }
-    .admin-presets {
-      display: flex;
-      gap: 7px;
-      flex-wrap: wrap;
-    }
-    .admin-chip {
-      border: 1px solid #0369a1;
-      background: rgba(224, 242, 254, 0.88);
-      color: #0c4a6e;
-      font-size: 0.77rem;
-      font-weight: 700;
-      padding: 5px 11px;
-      border-radius: 999px;
-      cursor: pointer;
-    }
-    .admin-chip:hover {
-      background: #38bdf8;
-      color: #082f49;
     }
 
     .themed-modal-overlay {
@@ -1014,10 +836,6 @@
       height: 100%;
       max-height: 100%;
       background: transparent;
-      pointer-events: none;
-    }
-    .main-shell > * {
-      pointer-events: auto;
     }
 
     header {
@@ -1192,16 +1010,6 @@
       border-color: transparent;
       box-shadow: 0 4px 14px rgba(37, 99, 235, 0.35);
     }
-    .admin-trigger-btn {
-      border-color: rgba(56, 189, 248, 0.55);
-      background: linear-gradient(135deg, rgba(14, 165, 233, 0.28), rgba(30, 64, 175, 0.35));
-      color: #e0f2fe;
-    }
-    .admin-trigger-btn:hover {
-      background: linear-gradient(135deg, #0284c7, #1d4ed8);
-      border-color: #7dd3fc;
-      color: #ffffff;
-    }
 
     #chat {
       flex: 1;
@@ -1216,10 +1024,6 @@
       width: 100%;
       margin: 0 auto;
       transition: max-width 0.2s ease, padding 0.2s ease;
-      pointer-events: none;
-    }
-    #chat .msg {
-      pointer-events: auto;
     }
     @keyframes msgEnter {
       from {
@@ -1357,10 +1161,6 @@
       align-items: center;
       gap: 8px;
       background: transparent;
-      pointer-events: none;
-    }
-    #bar-wrap > * {
-      pointer-events: auto;
     }
     #starter-cards {
       width: 100%;
@@ -1717,55 +1517,7 @@
     }
   </style>
 </head>
-<body class="mode-pc" data-theme="cosmic" data-custom-concept="none">
-  <canvas id="conceptAtmosphereLayer"></canvas>
-
-  <!-- Admin Panel Modal -->
-  <div id="adminModalOverlay" role="dialog" aria-modal="true" aria-labelledby="adminModalTitle">
-    <canvas id="adminMatrixCanvas"></canvas>
-    <div class="admin-panel-card">
-      <div class="admin-header">
-        <div class="admin-title-wrap">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-            <path d="M4 17l6-6-6-6M12 19h8" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-          </svg>
-          <span id="adminModalTitle">VYN ADMIN PANEL</span>
-        </div>
-        <button type="button" id="adminCloseBtn" class="admin-btn" onclick="closeAdminModal()">Kapat</button>
-      </div>
-
-      <div id="adminSubText" class="admin-sub">
-        İstediğin <b>her şeyi</b> yaz: <b>Bleach</b> (tıklayınca Ichigo, Rukia, Renji, Byakuya, Aizen ve Zanpakuto öğeleri düşer), <b>Çiçek</b> (tıklayınca farklı çiçek çizimleri düşer), <b>Minecraft</b>, <b>Noel</b> veya aklındaki herhangi bir konsept!
-      </div>
-
-      <div class="admin-input-row">
-        <input
-          type="text"
-          id="adminConceptInput"
-          placeholder="Örn: bleach, çiçek, minecraft, noel..."
-          onkeydown="handleAdminInputKey(event)"
-        />
-        <button type="button" id="adminApplyBtn" class="admin-btn primary" onclick="applyAdminConcept()">Uygula</button>
-        <button type="button" id="adminDeleteBtn" class="admin-btn danger" onclick="deleteActiveConcept()">Temayı Sil</button>
-        <button type="button" id="adminResetBtn" class="admin-btn" onclick="resetAdminPanel()">Sıfırla</button>
-      </div>
-
-      <div class="admin-presets">
-        <button type="button" class="admin-chip" onclick="quickAdminConcept('bleach')">Bleach</button>
-        <button type="button" class="admin-chip" onclick="quickAdminConcept('çiçek')">Çiçek</button>
-        <button type="button" class="admin-chip" onclick="quickAdminConcept('minecraft')">Minecraft</button>
-        <button type="button" class="admin-chip" onclick="quickAdminConcept('noel')">Noel</button>
-        <button type="button" class="admin-chip" onclick="quickAdminConcept('uzay')">Uzay</button>
-        <button type="button" class="admin-chip" onclick="quickAdminConcept('anime')">Anime</button>
-      </div>
-
-      <div class="admin-active-box">
-        <span id="adminActiveStatus">Aktif Özel Tema: Yok (Standart)</span>
-        <span id="adminSavedListText">Kayıtlı Özel Tema: Yok</span>
-      </div>
-    </div>
-  </div>
-
+<body class="mode-pc" data-theme="cosmic">
   <!-- İnteraktif Dünya Haritası & Yer Keşif Ekranı -->
   <div id="worldModalOverlay" role="dialog" aria-modal="true" aria-labelledby="worldModalTitle">
     <div class="world-modal-shell">
@@ -2001,12 +1753,6 @@
           </svg>
           <span id="worldBtnLabel">Harita</span>
         </button>
-        <button id="adminPanelBtn" type="button" class="action-pill-btn admin-trigger-btn" onclick="openAdminModal()" title="Admin Panel">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-            <path d="M4 17l6-6-6-6M12 19h8" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-          </svg>
-          <span id="adminBtnLabel">Admin Panel</span>
-        </button>
         <div id="headerSub" class="header-sub">Sohbet, İşlem & Bilgi Asistanı</div>
       </div>
     </header>
@@ -2101,7 +1847,6 @@
     const themesLabel = document.getElementById('themesLabel');
     const downloadChatBtn = document.getElementById('downloadChatBtn');
     const worldBtnLabel = document.getElementById('worldBtnLabel');
-    const adminBtnLabel = document.getElementById('adminBtnLabel');
     const worldModalOverlay = document.getElementById('worldModalOverlay');
     const worldModalTitle = document.getElementById('worldModalTitle');
     const worldSearchInput = document.getElementById('worldSearchInput');
@@ -2117,18 +1862,6 @@
     const worldPhotoCard = document.getElementById('worldPhotoCard');
     const worldPlacePhoto = document.getElementById('worldPlacePhoto');
     const worldPlaceDesc = document.getElementById('worldPlaceDesc');
-    const adminModalOverlay = document.getElementById('adminModalOverlay');
-    const adminModalTitle = document.getElementById('adminModalTitle');
-    const adminSubText = document.getElementById('adminSubText');
-    const adminCloseBtn = document.getElementById('adminCloseBtn');
-    const adminApplyBtn = document.getElementById('adminApplyBtn');
-    const adminDeleteBtn = document.getElementById('adminDeleteBtn');
-    const adminResetBtn = document.getElementById('adminResetBtn');
-    const adminConceptInput = document.getElementById('adminConceptInput');
-    const adminActiveStatus = document.getElementById('adminActiveStatus');
-    const adminSavedListText = document.getElementById('adminSavedListText');
-    const conceptAtmosphereCanvas = document.getElementById('conceptAtmosphereLayer');
-    const adminMatrixCanvas = document.getElementById('adminMatrixCanvas');
     const sidebarNewLabel = document.getElementById('sidebarNewLabel');
     const sidebarTitle = document.getElementById('sidebarTitle');
     const sidebarFoot = document.getElementById('sidebarFoot');
@@ -2173,8 +1906,6 @@
     let currentDevice = 'pc';
     let currentTheme = 'cosmic';
     let currentThinkingMode = 'logical';
-    let activeCustomConcept = null;
-    let savedCustomConcepts = [];
     let activeAbortController = null;
     let isGeneratingReply = false;
     let pendingPinAction = null;
@@ -2187,16 +1918,6 @@
     let worldLabelLayer = null;
     let activeWorldLayer = 'satellite';
 
-    let adminMatrixAnimId = null;
-    let atmosphereAnimId = null;
-    let ambientParticles = [];
-    let fallingProps = [];
-    let lastDropIndex = -1;
-    let lastCanvasWidth = 0;
-    let lastCanvasHeight = 0;
-    let lastViewportWidth = window.innerWidth;
-    let lastViewportHeight = window.innerHeight;
-
     const I18N = {
       tr: {
         sub: 'Sohbet, İşlem & Bilgi Asistanı',
@@ -2206,7 +1927,6 @@
         mobileMode: 'Mobil Mod',
         download: 'İndir',
         worldBtn: 'Harita',
-        adminBtn: 'Admin Panel',
         placeholder: "VYN AI'a bir şey sor...",
         welcome: 'Selam! Ben VYN AI. Sohbet edebilir, işlem yaptırabilir veya merak ettiğin konuları sorabilirsin.',
         copy: 'Kopyala',
@@ -2246,6 +1966,7 @@
         confirm: 'Onayla',
         dialogWarnTitle: 'Uyarı',
         dialogConfirmTitle: 'Onay Gerekli',
+        emptyMessageWarn: 'Mesaj boş olamaz. Lütfen göndermek için bir mesaj yazın.',
         ok: 'Tamam',
         allSlotsFull: '12 konuşma yuvasının tamamı dolu. Yeni sohbet açmak için bir yuvayı silin.',
         slotLockedMsg: 'Bu yuva şifreli. Açmak için önce şifreyi girin.',
@@ -2259,20 +1980,7 @@
         worldGmaps: "Google Maps'te Aç",
         worldDefaultTitle: 'Dünya Genel Görünümü',
         worldDefaultDesc: 'Yukarıdaki arama kutusuna merak ettiğiniz herhangi bir şehir, ülke veya tarihi yeri yazıp "Ara" butonuna basın ya da dünya haritasında istediğiniz noktaya tıklayın; hem uydu/harita görüntüsünü hem de öne çıkan özelliklerini göstereyim.',
-        worldSearching: 'Konum ve bölge bilgileri aranıyor...',
-        worldNotFound: 'Bu konum bulunamadı. Farklı bir yer adı veya ülke/şehir bilgisi deneyin.',
-        adminTitle: 'VYN ADMIN PANEL',
-        adminClose: 'Kapat',
-        adminApply: 'Uygula',
-        adminDelete: 'Temayı Sil',
-        adminReset: 'Sıfırla',
-        adminInputPh: 'Örn: bleach, çiçek, minecraft, noel...',
-        adminSub: 'İstediğin <b>her şeyi</b> yaz: <b>Bleach</b> (tıklayınca Ichigo, Rukia, Renji, Byakuya, Aizen ve Zanpakuto öğeleri düşer), <b>Çiçek</b> (tıklayınca farklı çiçek çizimleri düşer), <b>Minecraft</b>, <b>Noel</b> veya aklındaki herhangi bir konsept!',
-        adminNoActive: 'Aktif Özel Tema: Yok (Standart)',
-        adminActivePrefix: 'Aktif Özel Tema',
-        adminNoSaved: 'Kayıtlı Özel Tema: Yok',
-        adminSavedPrefix: 'Kayıtlı Özel Temalar',
-        conceptAppliedMsg: (label) => `Özel konsept aktif edildi: "${label}". Ekrana her tıkladığında bu konsepte uygun farklı öğeler düşecek.`
+        worldSearching: 'Konum ve bölge bilgileri aranıyor...'
       },
       en: {
         sub: 'Chat, Action & Knowledge Assistant',
@@ -2282,7 +1990,6 @@
         mobileMode: 'Mobile Mode',
         download: 'Download',
         worldBtn: 'Map',
-        adminBtn: 'Admin Panel',
         placeholder: 'Ask VYN AI anything...',
         welcome: 'Hi! I am VYN AI. We can chat, run tasks, or explore any topic you are curious about.',
         copy: 'Copy',
@@ -2322,6 +2029,7 @@
         confirm: 'Confirm',
         dialogWarnTitle: 'Warning',
         dialogConfirmTitle: 'Confirmation Required',
+        emptyMessageWarn: 'Message cannot be empty. Please write a message to send.',
         ok: 'OK',
         allSlotsFull: 'All 12 chat slots are full. Delete a slot to start a new chat.',
         slotLockedMsg: 'This slot is locked. Enter the passcode first.',
@@ -2335,20 +2043,7 @@
         worldGmaps: 'Open in Google Maps',
         worldDefaultTitle: 'Global Overview',
         worldDefaultDesc: 'Type any city, country, or landmark in the search box above and press "Search", or click any point on the map to explore its view and key highlights.',
-        worldSearching: 'Searching location and regional details...',
-        worldNotFound: 'Location not found. Try another place name, city, or country.',
-        adminTitle: 'VYN ADMIN PANEL',
-        adminClose: 'Close',
-        adminApply: 'Apply',
-        adminDelete: 'Delete Theme',
-        adminReset: 'Reset',
-        adminInputPh: 'e.g. bleach, flower, minecraft, christmas...',
-        adminSub: 'Type <b>anything</b> you like: <b>Bleach</b> (clicking drops Ichigo, Rukia, Renji, Byakuya, Aizen & Zanpakuto items), <b>Flower</b> (clicking drops varied flower drawings), <b>Minecraft</b>, <b>Christmas</b>, or any custom concept!',
-        adminNoActive: 'Active Custom Theme: None (Default)',
-        adminActivePrefix: 'Active Custom Theme',
-        adminNoSaved: 'Saved Custom Themes: None',
-        adminSavedPrefix: 'Saved Custom Themes',
-        conceptAppliedMsg: (label) => `Custom concept activated: "${label}". Every click on the screen will drop varied items matching this concept.`
+        worldSearching: 'Searching location and regional details...'
       },
       fr: {
         sub: 'Assistant de Chat, d’Action & d’Information',
@@ -2358,7 +2053,6 @@
         mobileMode: 'Mode Mobile',
         download: 'Télécharger',
         worldBtn: 'Carte',
-        adminBtn: 'Admin Panel',
         placeholder: 'Posez une question à VYN AI...',
         welcome: 'Salut ! Je suis VYN AI. Nous pouvons discuter, exécuter des tâches ou explorer tout ce qui vous intéresse.',
         copy: 'Copier',
@@ -2398,6 +2092,7 @@
         confirm: 'Confirmer',
         dialogWarnTitle: 'Avertissement',
         dialogConfirmTitle: 'Confirmation Requise',
+        emptyMessageWarn: 'Le message ne peut pas être vide. Veuillez écrire un message à envoyer.',
         ok: 'OK',
         allSlotsFull: 'Les 12 emplacements sont pleins. Supprimez-en un pour créer un nouveau chat.',
         slotLockedMsg: 'Cet emplacement est verrouillé. Entrez d’abord le code.',
@@ -2411,20 +2106,7 @@
         worldGmaps: 'Ouvrir dans Google Maps',
         worldDefaultTitle: 'Aperçu Mondial',
         worldDefaultDesc: 'Saisissez une ville, un pays ou un lieu dans la barre de recherche et cliquez sur "Chercher", ou cliquez sur la carte pour voir ses détails.',
-        worldSearching: 'Recherche du lieu et des informations...',
-        worldNotFound: 'Lieu introuvable. Essayez un autre nom.',
-        adminTitle: 'VYN ADMIN PANEL',
-        adminClose: 'Fermer',
-        adminApply: 'Appliquer',
-        adminDelete: 'Supprimer le Thème',
-        adminReset: 'Réinitialiser',
-        adminInputPh: 'Ex. : bleach, fleur, minecraft, noël...',
-        adminSub: 'Écris <b>ce que tu veux</b> : <b>Bleach</b> (Ichigo, Rukia, Renji, Byakuya, Aizen et Zanpakuto tombent au clic), <b>Fleur</b> (différentes fleurs tombent), <b>Minecraft</b>, <b>Noël</b> ou tout autre concept !',
-        adminNoActive: 'Thème Personnalisé Actif : Aucun (Défaut)',
-        adminActivePrefix: 'Thème Personnalisé Actif',
-        adminNoSaved: 'Thèmes Enregistrés : Aucun',
-        adminSavedPrefix: 'Thèmes Enregistrés',
-        conceptAppliedMsg: (label) => `Concept personnalisé activé : "${label}". Chaque clic fera tomber des éléments variés liés à ce concept.`
+        worldSearching: 'Recherche du lieu et des informations...'
       },
       es: {
         sub: 'Asistente de Chat, Acción e Información',
@@ -2434,7 +2116,6 @@
         mobileMode: 'Modo Móvil',
         download: 'Descargar',
         worldBtn: 'Mapa',
-        adminBtn: 'Admin Panel',
         placeholder: 'Pregúntale algo a VYN AI...',
         welcome: '¡Hola! Soy VYN AI. Podemos charlar, hacer tareas o explorar cualquier tema que te interese.',
         copy: 'Copiar',
@@ -2474,6 +2155,7 @@
         confirm: 'Confirmar',
         dialogWarnTitle: 'Advertencia',
         dialogConfirmTitle: 'Confirmación Requerida',
+        emptyMessageWarn: 'El mensaje no puede estar vacío. Escribe un mensaje para enviarlo.',
         ok: 'Aceptar',
         allSlotsFull: 'Las 12 ranuras están llenas. Elimina una para iniciar un nuevo chat.',
         slotLockedMsg: 'Esta ranura está bloqueada. Ingresa primero el código.',
@@ -2487,867 +2169,13 @@
         worldGmaps: 'Abrir en Google Maps',
         worldDefaultTitle: 'Vista Global',
         worldDefaultDesc: 'Escribe cualquier ciudad, país o lugar en el buscador y pulsa "Buscar", o haz clic en el mapa para ver sus detalles.',
-        worldSearching: 'Buscando ubicación e información...',
-        worldNotFound: 'No se encontró la ubicación. Prueba con otro nombre.',
-        adminTitle: 'VYN ADMIN PANEL',
-        adminClose: 'Cerrar',
-        adminApply: 'Aplicar',
-        adminDelete: 'Eliminar Tema',
-        adminReset: 'Restablecer',
-        adminInputPh: 'Ej.: bleach, flor, minecraft, navidad...',
-        adminSub: 'Escribe <b>lo que quieras</b>: <b>Bleach</b> (al hacer clic caen Ichigo, Rukia, Renji, Byakuya, Aizen y Zanpakuto), <b>Flor</b> (caen distintas flores), <b>Minecraft</b>, <b>Navidad</b> o cualquier concepto.',
-        adminNoActive: 'Tema Personalizado Activo: Ninguno (Predeterminado)',
-        adminActivePrefix: 'Tema Personalizado Activo',
-        adminNoSaved: 'Temas Guardados: Ninguno',
-        adminSavedPrefix: 'Temas Guardados',
-        conceptAppliedMsg: (label) => `Concepto personalizado activado: "${label}". Cada clic hará caer elementos variados de este concepto.`
+        worldSearching: 'Buscando ubicación e información...'
       }
     };
     I18N.all = I18N.en;
 
     function t() {
       return I18N[currentLang] || I18N.tr;
-    }
-
-    function normalizeTypos(input) {
-      return (input || '')
-        .toLocaleLowerCase('tr')
-        .replace(/ı/g, 'i')
-        .replace(/ğ/g, 'g')
-        .replace(/ü/g, 'u')
-        .replace(/ş/g, 's')
-        .replace(/ö/g, 'o')
-        .replace(/ç/g, 'c')
-        .replace(/[^a-z0-9\s]/g, ' ')
-        .replace(/(.)\1+/g, '$1')
-        .replace(/\s+/g, ' ')
-        .trim();
-    }
-
-    function levenshteinDistance(a, b) {
-      if (a === b) return 0;
-      if (!a.length) return b.length;
-      if (!b.length) return a.length;
-      const dp = Array.from({ length: a.length + 1 }, () => new Array(b.length + 1).fill(0));
-      for (let i = 0; i <= a.length; i++) dp[i][0] = i;
-      for (let j = 0; j <= b.length; j++) dp[0][j] = j;
-      for (let i = 1; i <= a.length; i++) {
-        for (let j = 1; j <= b.length; j++) {
-          const cost = a[i - 1] === b[j - 1] ? 0 : 1;
-          dp[i][j] = Math.min(
-            dp[i - 1][j] + 1,
-            dp[i][j - 1] + 1,
-            dp[i - 1][j - 1] + cost
-          );
-        }
-      }
-      return dp[a.length][b.length];
-    }
-
-    function fuzzyTokenMatch(text, keywords) {
-      const norm = normalizeTypos(text);
-      if (!norm) return false;
-      const tokens = norm.split(' ');
-      for (const kw of keywords) {
-        const kNorm = normalizeTypos(kw);
-        if (!kNorm) continue;
-        if (norm.includes(kNorm)) return true;
-        for (const tok of tokens) {
-          if (tok.length >= 3 && kNorm.length >= 3) {
-            const maxDist = Math.max(1, Math.floor(kNorm.length * 0.35));
-            if (levenshteinDistance(tok, kNorm) <= maxDist) return true;
-          }
-        }
-      }
-      return false;
-    }
-
-    function buildConceptConfig(rawText) {
-      const trimmed = (rawText || '').trim();
-      const norm = normalizeTypos(trimmed);
-
-      if (fuzzyTokenMatch(norm, ['bleach', 'ichigo', 'zanpakuto', 'zangetsu', 'bankai', 'soul reaper', 'shinigami', 'rukia', 'aizen', 'renji', 'byakuya'])) {
-        return {
-          rawLabel: trimmed,
-          modeKey: 'bleach',
-          glow1: 'rgba(249, 115, 22, 0.34)',
-          glow2: 'rgba(56, 189, 248, 0.28)',
-          bg: 'linear-gradient(160deg, #060812 0%, #14192e 52%, #1c0f0a 100%)',
-          bubbleBg: 'rgba(18, 24, 44, 0.86)',
-          bubbleBorder: 'rgba(251, 146, 60, 0.45)',
-          userGrad: 'linear-gradient(135deg, #ea580c, #1d4ed8)',
-          textColor: '#ffedd5',
-          dropItems: [
-            { kind: 'sprite', sprite: 'ichigo_head', size: 48 },
-            { kind: 'sprite', sprite: 'rukia_head', size: 46 },
-            { kind: 'sprite', sprite: 'renji_head', size: 46 },
-            { kind: 'sprite', sprite: 'byakuya_head', size: 46 },
-            { kind: 'sprite', sprite: 'aizen_head', size: 46 },
-            { kind: 'sprite', sprite: 'zangetsu_blade', size: 50 },
-            { kind: 'sprite', sprite: 'getsuga_wave', size: 48 }
-          ]
-        };
-      }
-
-      if (fuzzyTokenMatch(norm, ['cicek', 'flower', 'fleur', 'flor', 'gul', 'papatya', 'lale', 'aycicegi', 'bahce', 'botanik'])) {
-        return {
-          rawLabel: trimmed,
-          modeKey: 'flower',
-          glow1: 'rgba(244, 114, 182, 0.32)',
-          glow2: 'rgba(74, 222, 128, 0.28)',
-          bg: 'linear-gradient(160deg, #0a1412 0%, #162922 52%, #241322 100%)',
-          bubbleBg: 'rgba(20, 38, 32, 0.86)',
-          bubbleBorder: 'rgba(244, 114, 182, 0.44)',
-          userGrad: 'linear-gradient(135deg, #db2777, #16a34a)',
-          textColor: '#fdf2f8',
-          dropItems: [
-            { kind: 'sprite', sprite: 'flower_rose', size: 44 },
-            { kind: 'sprite', sprite: 'flower_daisy', size: 44 },
-            { kind: 'sprite', sprite: 'flower_tulip', size: 44 },
-            { kind: 'sprite', sprite: 'flower_sunflower', size: 46 },
-            { kind: 'sprite', sprite: 'flower_lotus', size: 44 }
-          ]
-        };
-      }
-
-      if (fuzzyTokenMatch(norm, ['minecraft', 'creeper', 'elmas', 'diamond', 'steve', 'kazi', 'buz'])) {
-        return {
-          rawLabel: trimmed,
-          modeKey: 'minecraft',
-          glow1: 'rgba(34, 197, 94, 0.34)',
-          glow2: 'rgba(56, 189, 248, 0.28)',
-          bg: 'linear-gradient(160deg, #07170d 0%, #112b19 52%, #091d24 100%)',
-          bubbleBg: 'rgba(16, 40, 24, 0.86)',
-          bubbleBorder: 'rgba(74, 222, 128, 0.42)',
-          userGrad: 'linear-gradient(135deg, #16a34a, #0284c7)',
-          textColor: '#dcfce7',
-          dropItems: [
-            { kind: 'sprite', sprite: 'mc_diamond', size: 42 },
-            { kind: 'sprite', sprite: 'mc_grass', size: 42 },
-            { kind: 'sprite', sprite: 'mc_creeper', size: 42 },
-            { kind: 'sprite', sprite: 'mc_pickaxe', size: 44 },
-            { kind: 'sprite', sprite: 'mc_ice', size: 42 }
-          ]
-        };
-      }
-
-      if (fuzzyTokenMatch(norm, ['yilbasi', 'yil basi', 'yeni yil', 'yeniyil', 'noel', 'christmas', 'navidad', 'kar'])) {
-        return {
-          rawLabel: trimmed,
-          modeKey: 'newyear',
-          glow1: 'rgba(250, 204, 21, 0.3)',
-          glow2: 'rgba(56, 189, 248, 0.3)',
-          bg: 'linear-gradient(160deg, #071326 0%, #0b2242 52%, #09152b 100%)',
-          bubbleBg: 'rgba(12, 34, 64, 0.86)',
-          bubbleBorder: 'rgba(250, 204, 21, 0.42)',
-          userGrad: 'linear-gradient(135deg, #0284c7, #ca8a04)',
-          textColor: '#fef9c3',
-          dropItems: [
-            { kind: 'sprite', sprite: 'ny_snowflake', size: 42 },
-            { kind: 'sprite', sprite: 'ny_star', size: 42 },
-            { kind: 'sprite', sprite: 'ny_tree', size: 44 },
-            { kind: 'sprite', sprite: 'ny_gift', size: 42 },
-            { kind: 'sprite', sprite: 'ny_bell', size: 42 }
-          ]
-        };
-      }
-
-      let hash = 0;
-      for (let i = 0; i < norm.length; i++) {
-        hash = (hash * 31 + norm.charCodeAt(i)) % 360;
-      }
-      const hue1 = hash;
-      const hue2 = (hash + 65) % 360;
-      const emojiPool = ['⚡', '🔥', '🌟', '💎', '🌊', '🔮', '🌙', '🍃', '❄️', '✨', '🪐', '🐉', '🎯', '🛡️'];
-      const pickedEmojis = [
-        emojiPool[hash % emojiPool.length],
-        emojiPool[(hash + 3) % emojiPool.length],
-        emojiPool[(hash + 6) % emojiPool.length],
-        emojiPool[(hash + 9) % emojiPool.length],
-        emojiPool[(hash + 12) % emojiPool.length]
-      ];
-
-      return {
-        rawLabel: trimmed,
-        modeKey: 'custom',
-        glow1: `hsla(${hue1}, 88%, 58%, 0.34)`,
-        glow2: `hsla(${hue2}, 86%, 55%, 0.28)`,
-        bg: `linear-gradient(160deg, hsl(${hue1}, 46%, 8%) 0%, hsl(${hue2}, 44%, 14%) 55%, hsl(${hue1}, 42%, 9%) 100%)`,
-        bubbleBg: `hsla(${hue1}, 42%, 16%, 0.86)`,
-        bubbleBorder: `hsla(${hue2}, 85%, 68%, 0.44)`,
-        userGrad: `linear-gradient(135deg, hsl(${hue1}, 78%, 45%), hsl(${hue2}, 76%, 42%))`,
-        textColor: `hsl(${hue2}, 95%, 94%)`,
-        dropItems: [
-          { kind: 'sprite', sprite: 'concept_emblem', hue: hue1, hue2, label: trimmed, size: 46 },
-          { kind: 'emoji', glyph: pickedEmojis[0], size: 38 },
-          { kind: 'emoji', glyph: pickedEmojis[1], size: 38 },
-          { kind: 'emoji', glyph: pickedEmojis[2], size: 38 },
-          { kind: 'emoji', glyph: pickedEmojis[3], size: 38 }
-        ]
-      };
-    }
-
-    function ensureAtmosphereCanvasSize() {
-      const w = window.innerWidth;
-      const h = window.innerHeight;
-      if (w === lastCanvasWidth && h === lastCanvasHeight) return false;
-      lastCanvasWidth = w;
-      lastCanvasHeight = h;
-      conceptAtmosphereCanvas.width = w;
-      conceptAtmosphereCanvas.height = h;
-      return true;
-    }
-
-    function initAtmosphereParticles(forceRebuild = false) {
-      const resized = ensureAtmosphereCanvasSize();
-      if (!activeCustomConcept) {
-        ambientParticles = [];
-        fallingProps = [];
-        return;
-      }
-      if (!forceRebuild && !resized && ambientParticles.length > 0) return;
-
-      const w = lastCanvasWidth || window.innerWidth;
-      const h = lastCanvasHeight || window.innerHeight;
-      const items = activeCustomConcept.dropItems || [{ kind: 'emoji', glyph: '✦', size: 34 }];
-
-      ambientParticles = Array.from({ length: 16 }, (_, idx) => ({
-        x: Math.random() * w,
-        y: Math.random() * h,
-        vy: 0.35 + Math.random() * 0.8,
-        vx: (Math.random() - 0.5) * 0.38,
-        item: items[idx % items.length],
-        scale: 0.45 + Math.random() * 0.22,
-        alpha: 0.16 + Math.random() * 0.2
-      }));
-    }
-
-    function drawConceptItem(ctx, item, size = 44) {
-      if (!item) return;
-      if (item.kind === 'emoji') {
-        ctx.font = `${Math.round(size)}px system-ui, sans-serif`;
-        ctx.textAlign = 'center';
-        ctx.textBaseline = 'middle';
-        ctx.fillText(item.glyph, 0, 0);
-        return;
-      }
-
-      const r = size * 0.46;
-      const s = item.sprite;
-
-      if (s === 'ichigo_head') {
-        ctx.fillStyle = '#f97316';
-        ctx.beginPath();
-        ctx.moveTo(-r * 1.05, -r * 0.1);
-        ctx.lineTo(-r * 1.25, -r * 0.95);
-        ctx.lineTo(-r * 0.45, -r * 0.65);
-        ctx.lineTo(-r * 0.1, -r * 1.2);
-        ctx.lineTo(r * 0.35, -r * 0.68);
-        ctx.lineTo(r * 1.15, -r * 1.0);
-        ctx.lineTo(r * 0.95, -r * 0.1);
-        ctx.closePath();
-        ctx.fill();
-
-        ctx.fillStyle = '#fde0c5';
-        ctx.beginPath();
-        ctx.arc(0, r * 0.12, r * 0.72, 0, Math.PI * 2);
-        ctx.fill();
-
-        ctx.fillStyle = '#1e293b';
-        ctx.beginPath();
-        ctx.arc(-r * 0.25, r * 0.08, r * 0.1, 0, Math.PI * 2);
-        ctx.arc(r * 0.25, r * 0.08, r * 0.1, 0, Math.PI * 2);
-        ctx.fill();
-
-        ctx.strokeStyle = '#7c2d12';
-        ctx.lineWidth = 2;
-        ctx.beginPath();
-        ctx.moveTo(-r * 0.22, r * 0.42);
-        ctx.lineTo(r * 0.22, r * 0.42);
-        ctx.stroke();
-        return;
-      }
-
-      if (s === 'rukia_head') {
-        ctx.fillStyle = '#0f172a';
-        ctx.beginPath();
-        ctx.arc(0, -r * 0.05, r * 0.95, 0, Math.PI * 2);
-        ctx.fill();
-        ctx.fillStyle = '#fff1f2';
-        ctx.beginPath();
-        ctx.arc(0, r * 0.14, r * 0.68, 0, Math.PI * 2);
-        ctx.fill();
-        ctx.fillStyle = '#6366f1';
-        ctx.beginPath();
-        ctx.arc(-r * 0.24, r * 0.1, r * 0.12, 0, Math.PI * 2);
-        ctx.arc(r * 0.24, r * 0.1, r * 0.12, 0, Math.PI * 2);
-        ctx.fill();
-        ctx.strokeStyle = '#9f1239';
-        ctx.lineWidth = 1.8;
-        ctx.beginPath();
-        ctx.arc(0, r * 0.42, r * 0.16, 0.15 * Math.PI, 0.85 * Math.PI);
-        ctx.stroke();
-        return;
-      }
-
-      if (s === 'renji_head') {
-        ctx.fillStyle = '#dc2626';
-        ctx.beginPath();
-        ctx.arc(0, -r * 0.25, r * 0.72, Math.PI, 0);
-        ctx.fill();
-        ctx.fillStyle = '#facc15';
-        ctx.fillRect(-r * 0.74, -r * 0.24, r * 1.48, r * 0.2);
-        ctx.fillStyle = '#fde0c5';
-        ctx.beginPath();
-        ctx.arc(0, r * 0.16, r * 0.68, 0, Math.PI * 2);
-        ctx.fill();
-        ctx.strokeStyle = '#b91c1c';
-        ctx.lineWidth = 2;
-        ctx.beginPath();
-        ctx.moveTo(-r * 0.35, -r * 0.02);
-        ctx.lineTo(-r * 0.15, r * 0.24);
-        ctx.moveTo(r * 0.35, -r * 0.02);
-        ctx.lineTo(r * 0.15, r * 0.24);
-        ctx.stroke();
-        return;
-      }
-
-      if (s === 'byakuya_head') {
-        ctx.fillStyle = '#1e293b';
-        ctx.beginPath();
-        ctx.arc(0, 0, r * 0.88, 0, Math.PI * 2);
-        ctx.fill();
-        ctx.fillStyle = '#fef2f2';
-        ctx.beginPath();
-        ctx.arc(0, r * 0.14, r * 0.66, 0, Math.PI * 2);
-        ctx.fill();
-        ctx.fillStyle = '#f8fafc';
-        ctx.beginPath();
-        ctx.moveTo(-r * 0.2, -r * 0.62);
-        ctx.lineTo(r * 0.2, -r * 0.62);
-        ctx.lineTo(0, -r * 0.26);
-        ctx.closePath();
-        ctx.fill();
-        ctx.fillStyle = '#475569';
-        ctx.beginPath();
-        ctx.arc(-r * 0.24, r * 0.1, r * 0.1, 0, Math.PI * 2);
-        ctx.arc(r * 0.24, r * 0.1, r * 0.1, 0, Math.PI * 2);
-        ctx.fill();
-        return;
-      }
-
-      if (s === 'aizen_head') {
-        ctx.fillStyle = '#78350f';
-        ctx.beginPath();
-        ctx.arc(0, -r * 0.08, r * 0.86, 0, Math.PI * 2);
-        ctx.fill();
-        ctx.fillStyle = '#fef3c7';
-        ctx.beginPath();
-        ctx.arc(0, r * 0.14, r * 0.66, 0, Math.PI * 2);
-        ctx.fill();
-        ctx.strokeStyle = '#38bdf8';
-        ctx.lineWidth = 1.6;
-        ctx.strokeRect(-r * 0.44, -r * 0.02, r * 0.34, r * 0.22);
-        ctx.strokeRect(r * 0.1, -r * 0.02, r * 0.34, r * 0.22);
-        return;
-      }
-
-      if (s === 'zangetsu_blade') {
-        ctx.fillStyle = '#e2e8f0';
-        ctx.beginPath();
-        ctx.moveTo(-r * 0.24, -r * 1.05);
-        ctx.lineTo(r * 0.24, -r * 1.05);
-        ctx.lineTo(r * 0.24, r * 0.45);
-        ctx.lineTo(-r * 0.24, r * 0.45);
-        ctx.closePath();
-        ctx.fill();
-        ctx.fillStyle = '#0f172a';
-        ctx.fillRect(-r * 0.12, -r * 0.9, r * 0.24, r * 1.25);
-        ctx.fillStyle = '#1e293b';
-        ctx.fillRect(-r * 0.09, r * 0.45, r * 0.18, r * 0.55);
-        return;
-      }
-
-      if (s === 'getsuga_wave') {
-        ctx.strokeStyle = '#38bdf8';
-        ctx.lineWidth = 4;
-        ctx.beginPath();
-        ctx.arc(0, 0, r * 0.72, -0.7 * Math.PI, 0.7 * Math.PI);
-        ctx.stroke();
-        ctx.strokeStyle = '#0f172a';
-        ctx.lineWidth = 2;
-        ctx.beginPath();
-        ctx.arc(-r * 0.12, 0, r * 0.52, -0.65 * Math.PI, 0.65 * Math.PI);
-        ctx.stroke();
-        return;
-      }
-
-      if (s === 'flower_rose') {
-        for (let i = 0; i < 6; i++) {
-          ctx.save();
-          ctx.rotate((i * Math.PI) / 3);
-          ctx.fillStyle = '#f43f5e';
-          ctx.beginPath();
-          ctx.ellipse(0, -r * 0.48, r * 0.34, r * 0.52, 0, 0, Math.PI * 2);
-          ctx.fill();
-          ctx.restore();
-        }
-        ctx.fillStyle = '#fbbf24';
-        ctx.beginPath();
-        ctx.arc(0, 0, r * 0.26, 0, Math.PI * 2);
-        ctx.fill();
-        return;
-      }
-
-      if (s === 'flower_daisy') {
-        for (let i = 0; i < 8; i++) {
-          ctx.save();
-          ctx.rotate((i * Math.PI) / 4);
-          ctx.fillStyle = '#ffffff';
-          ctx.beginPath();
-          ctx.ellipse(0, -r * 0.54, r * 0.24, r * 0.44, 0, 0, Math.PI * 2);
-          ctx.fill();
-          ctx.restore();
-        }
-        ctx.fillStyle = '#facc15';
-        ctx.beginPath();
-        ctx.arc(0, 0, r * 0.3, 0, Math.PI * 2);
-        ctx.fill();
-        return;
-      }
-
-      if (s === 'flower_tulip') {
-        ctx.fillStyle = '#22c55e';
-        ctx.fillRect(-r * 0.08, r * 0.15, r * 0.16, r * 0.75);
-        ctx.fillStyle = '#ec4899';
-        ctx.beginPath();
-        ctx.arc(0, -r * 0.15, r * 0.56, 0, Math.PI, false);
-        ctx.lineTo(-r * 0.56, -r * 0.72);
-        ctx.lineTo(-r * 0.22, -r * 0.45);
-        ctx.lineTo(0, -r * 0.78);
-        ctx.lineTo(r * 0.22, -r * 0.45);
-        ctx.lineTo(r * 0.56, -r * 0.72);
-        ctx.closePath();
-        ctx.fill();
-        return;
-      }
-
-      if (s === 'flower_sunflower') {
-        for (let i = 0; i < 10; i++) {
-          ctx.save();
-          ctx.rotate((i * Math.PI) / 5);
-          ctx.fillStyle = '#eab308';
-          ctx.beginPath();
-          ctx.ellipse(0, -r * 0.6, r * 0.22, r * 0.42, 0, 0, Math.PI * 2);
-          ctx.fill();
-          ctx.restore();
-        }
-        ctx.fillStyle = '#451a03';
-        ctx.beginPath();
-        ctx.arc(0, 0, r * 0.4, 0, Math.PI * 2);
-        ctx.fill();
-        return;
-      }
-
-      if (s === 'flower_lotus') {
-        for (let i = -2; i <= 2; i++) {
-          ctx.save();
-          ctx.rotate(i * 0.35);
-          ctx.fillStyle = i % 2 === 0 ? '#f472b6' : '#fbcfe8';
-          ctx.beginPath();
-          ctx.ellipse(0, -r * 0.35, r * 0.28, r * 0.58, 0, 0, Math.PI * 2);
-          ctx.fill();
-          ctx.restore();
-        }
-        return;
-      }
-
-      if (s === 'mc_diamond') {
-        ctx.fillStyle = '#38bdf8';
-        ctx.beginPath();
-        ctx.moveTo(0, -r * 0.85);
-        ctx.lineTo(r * 0.85, 0);
-        ctx.lineTo(0, r * 0.85);
-        ctx.lineTo(-r * 0.85, 0);
-        ctx.closePath();
-        ctx.fill();
-        ctx.fillStyle = '#bae6fd';
-        ctx.beginPath();
-        ctx.moveTo(0, -r * 0.45);
-        ctx.lineTo(r * 0.45, 0);
-        ctx.lineTo(0, r * 0.45);
-        ctx.lineTo(-r * 0.45, 0);
-        ctx.closePath();
-        ctx.fill();
-        return;
-      }
-
-      if (s === 'mc_grass') {
-        ctx.fillStyle = '#78350f';
-        ctx.fillRect(-r * 0.72, -r * 0.72, r * 1.44, r * 1.44);
-        ctx.fillStyle = '#22c55e';
-        ctx.fillRect(-r * 0.72, -r * 0.72, r * 1.44, r * 0.52);
-        return;
-      }
-
-      if (s === 'mc_creeper') {
-        ctx.fillStyle = '#22c55e';
-        ctx.fillRect(-r * 0.72, -r * 0.72, r * 1.44, r * 1.44);
-        ctx.fillStyle = '#052e16';
-        ctx.fillRect(-r * 0.46, -r * 0.36, r * 0.32, r * 0.32);
-        ctx.fillRect(r * 0.14, -r * 0.36, r * 0.32, r * 0.32);
-        ctx.fillRect(-r * 0.18, -r * 0.04, r * 0.36, r * 0.28);
-        ctx.fillRect(-r * 0.36, r * 0.14, r * 0.22, r * 0.36);
-        ctx.fillRect(r * 0.14, r * 0.14, r * 0.22, r * 0.36);
-        return;
-      }
-
-      if (s === 'mc_pickaxe') {
-        ctx.strokeStyle = '#92400e';
-        ctx.lineWidth = 4;
-        ctx.beginPath();
-        ctx.moveTo(-r * 0.55, r * 0.75);
-        ctx.lineTo(r * 0.45, -r * 0.35);
-        ctx.stroke();
-        ctx.strokeStyle = '#38bdf8';
-        ctx.lineWidth = 5;
-        ctx.beginPath();
-        ctx.arc(r * 0.15, -r * 0.15, r * 0.72, -0.9 * Math.PI, 0.25 * Math.PI);
-        ctx.stroke();
-        return;
-      }
-
-      if (s === 'mc_ice') {
-        ctx.fillStyle = '#7dd3fc';
-        ctx.beginPath();
-        ctx.moveTo(-r * 0.65, -r * 0.7);
-        ctx.lineTo(r * 0.65, -r * 0.7);
-        ctx.lineTo(0, r * 0.9);
-        ctx.closePath();
-        ctx.fill();
-        return;
-      }
-
-      if (s === 'ny_snowflake') {
-        ctx.strokeStyle = '#e0f2fe';
-        ctx.lineWidth = 2.4;
-        for (let i = 0; i < 3; i++) {
-          ctx.save();
-          ctx.rotate((i * Math.PI) / 3);
-          ctx.beginPath();
-          ctx.moveTo(0, -r * 0.85);
-          ctx.lineTo(0, r * 0.85);
-          ctx.stroke();
-          ctx.restore();
-        }
-        return;
-      }
-
-      if (s === 'ny_star' || s === 'ny_tree' || s === 'ny_gift' || s === 'ny_bell' || s === 'concept_emblem') {
-        const g = ctx.createLinearGradient(-r, -r, r, r);
-        g.addColorStop(0, `hsl(${item.hue ?? 200}, 90%, 62%)`);
-        g.addColorStop(1, `hsl(${item.hue2 ?? 270}, 88%, 58%)`);
-        ctx.fillStyle = g;
-        ctx.beginPath();
-        ctx.arc(0, 0, r * 0.82, 0, Math.PI * 2);
-        ctx.fill();
-        ctx.fillStyle = '#ffffff';
-        ctx.font = `bold ${Math.max(10, Math.round(r * 0.68))}px system-ui, sans-serif`;
-        ctx.textAlign = 'center';
-        ctx.textBaseline = 'middle';
-        ctx.fillText((item.label || 'VYN').slice(0, 3).toUpperCase(), 0, 1);
-      }
-    }
-
-    function spawnFallingConceptProp(x, y) {
-      if (!activeCustomConcept) return;
-      const items = activeCustomConcept.dropItems || [];
-      if (!items.length) return;
-
-      let chosenIdx = Math.floor(Math.random() * items.length);
-      if (items.length > 1 && chosenIdx === lastDropIndex) {
-        chosenIdx = (chosenIdx + 1 + Math.floor(Math.random() * (items.length - 1))) % items.length;
-      }
-      lastDropIndex = chosenIdx;
-      const item = items[chosenIdx];
-
-      fallingProps.push({
-        x,
-        y,
-        vx: (Math.random() - 0.5) * 2.2,
-        vy: -2.2 - Math.random() * 1.4,
-        rot: (Math.random() - 0.5) * 0.35,
-        vRot: (Math.random() - 0.5) * 0.08,
-        item,
-        size: (item.size || 42) * (0.86 + Math.random() * 0.24),
-        alpha: 1,
-        life: 0
-      });
-    }
-
-    function handleAtmosphereClick(e) {
-      if (!activeCustomConcept) return;
-      if (e.target.closest('button, input, textarea, select, a, .msg, .starter-card, .pin-modal-card, .world-modal-shell, .admin-panel-card')) {
-        return;
-      }
-      spawnFallingConceptProp(e.clientX, e.clientY);
-    }
-
-    conceptAtmosphereCanvas.addEventListener('click', handleAtmosphereClick);
-    document.addEventListener('click', (e) => {
-      if (!activeCustomConcept) return;
-      if (e.target.closest('button, input, textarea, select, a, .msg, .starter-card, .pin-modal-card, .world-modal-shell, .admin-panel-card')) {
-        return;
-      }
-      if (e.target === conceptAtmosphereCanvas) return;
-      spawnFallingConceptProp(e.clientX, e.clientY);
-    });
-
-    function renderAtmosphereFrame() {
-      if (!activeCustomConcept) {
-        atmosphereAnimId = null;
-        return;
-      }
-      ensureAtmosphereCanvasSize();
-      const ctx = conceptAtmosphereCanvas.getContext('2d');
-      const w = lastCanvasWidth || window.innerWidth;
-      const h = lastCanvasHeight || window.innerHeight;
-      ctx.clearRect(0, 0, w, h);
-
-      for (const p of ambientParticles) {
-        p.x += p.vx;
-        p.y += p.vy;
-        if (p.y > h + 28) {
-          p.y = -28;
-          p.x = Math.random() * w;
-        }
-        if (p.x < -28) p.x = w + 28;
-        if (p.x > w + 28) p.x = -28;
-
-        ctx.save();
-        ctx.globalAlpha = p.alpha;
-        ctx.translate(p.x, p.y);
-        ctx.scale(p.scale, p.scale);
-        drawConceptItem(ctx, p.item, p.item.size || 38);
-        ctx.restore();
-      }
-
-      for (let i = fallingProps.length - 1; i >= 0; i--) {
-        const fp = fallingProps[i];
-        fp.life += 1;
-        fp.vy += 0.24;
-        fp.vx *= 0.992;
-        fp.x += fp.vx;
-        fp.y += fp.vy;
-        fp.rot += fp.vRot;
-
-        if (fp.y > h - 24) {
-          fp.y = h - 24;
-          fp.vy = -Math.abs(fp.vy) * 0.42;
-          fp.vx *= 0.78;
-          if (Math.abs(fp.vy) < 1.1) {
-            fp.alpha -= 0.04;
-          }
-        }
-        if (fp.life > 170) {
-          fp.alpha -= 0.035;
-        }
-
-        if (fp.alpha <= 0.02 || fp.y > h + 90) {
-          fallingProps.splice(i, 1);
-          continue;
-        }
-
-        ctx.save();
-        ctx.globalAlpha = Math.max(0, Math.min(1, fp.alpha));
-        ctx.translate(fp.x, fp.y);
-        ctx.rotate(fp.rot);
-        drawConceptItem(ctx, fp.item, fp.size);
-        ctx.restore();
-      }
-
-      atmosphereAnimId = requestAnimationFrame(renderAtmosphereFrame);
-    }
-
-    function startAtmosphereLoop() {
-      initAtmosphereParticles(true);
-      if (atmosphereAnimId) cancelAnimationFrame(atmosphereAnimId);
-      if (activeCustomConcept) {
-        atmosphereAnimId = requestAnimationFrame(renderAtmosphereFrame);
-      } else {
-        const ctx = conceptAtmosphereCanvas.getContext('2d');
-        if (ctx) ctx.clearRect(0, 0, conceptAtmosphereCanvas.width, conceptAtmosphereCanvas.height);
-      }
-    }
-
-    function applyCustomConceptVisuals(rawText, announceInChat = false) {
-      const trimmed = (rawText || '').trim();
-      if (!trimmed) {
-        clearCustomConcept();
-        return;
-      }
-      const cfg = buildConceptConfig(trimmed);
-      activeCustomConcept = cfg;
-
-      if (!savedCustomConcepts.some((c) => normalizeTypos(c) === normalizeTypos(trimmed))) {
-        savedCustomConcepts.unshift(trimmed);
-        savedCustomConcepts = savedCustomConcepts.slice(0, 12);
-      }
-
-      document.body.setAttribute('data-custom-concept', cfg.modeKey);
-      document.body.style.setProperty('--concept-glow-1', cfg.glow1);
-      document.body.style.setProperty('--concept-glow-2', cfg.glow2);
-      document.body.style.setProperty('--concept-bg', cfg.bg);
-      document.body.style.setProperty('--concept-bubble-bg', cfg.bubbleBg);
-      document.body.style.setProperty('--concept-bubble-border', cfg.bubbleBorder);
-      document.body.style.setProperty('--concept-user-grad', cfg.userGrad);
-      document.body.style.setProperty('--concept-text', cfg.textColor);
-
-      updateAdminPanelUI();
-      startAtmosphereLoop();
-      saveAllState();
-
-      if (announceInChat && !isGeneratingReply) {
-        const slot = slots[activeSlotIndex];
-        const msgText = t().conceptAppliedMsg(trimmed);
-        const aiMsg = { role: 'ai', text: msgText };
-        slot.messages.push(aiMsg);
-        slot.updatedAt = Date.now();
-        if (!slot.customTitle) {
-          slot.title = trimmed;
-        }
-        renderCurrentSlot();
-        renderSlotList();
-        saveAllState();
-      }
-    }
-
-    function clearCustomConcept() {
-      activeCustomConcept = null;
-      document.body.setAttribute('data-custom-concept', 'none');
-      document.body.style.removeProperty('--concept-glow-1');
-      document.body.style.removeProperty('--concept-glow-2');
-      document.body.style.removeProperty('--concept-bg');
-      document.body.style.removeProperty('--concept-bubble-bg');
-      document.body.style.removeProperty('--concept-bubble-border');
-      document.body.style.removeProperty('--concept-user-grad');
-      document.body.style.removeProperty('--concept-text');
-      startAtmosphereLoop();
-      updateAdminPanelUI();
-      saveAllState();
-    }
-
-    function updateAdminPanelUI() {
-      const strings = t();
-      adminModalTitle.textContent = strings.adminTitle;
-      adminCloseBtn.textContent = strings.adminClose;
-      adminApplyBtn.textContent = strings.adminApply;
-      adminDeleteBtn.textContent = strings.adminDelete;
-      adminResetBtn.textContent = strings.adminReset;
-      adminConceptInput.placeholder = strings.adminInputPh;
-      adminSubText.innerHTML = strings.adminSub;
-
-      if (activeCustomConcept) {
-        adminActiveStatus.textContent = `${strings.adminActivePrefix}: ${activeCustomConcept.rawLabel}`;
-      } else {
-        adminActiveStatus.textContent = strings.adminNoActive;
-      }
-
-      if (savedCustomConcepts.length > 0) {
-        adminSavedListText.textContent = `${strings.adminSavedPrefix}: ${savedCustomConcepts.join(', ')}`;
-      } else {
-        adminSavedListText.textContent = strings.adminNoSaved;
-      }
-    }
-
-    function startAdminMatrixRain() {
-      if (adminMatrixAnimId) cancelAnimationFrame(adminMatrixAnimId);
-      const ctx = adminMatrixCanvas.getContext('2d');
-      const cols = Math.max(24, Math.floor(window.innerWidth / 24));
-      const drops = new Array(cols).fill(1).map(() => Math.random() * 20);
-      const glyphs = '01VYNADMINBLCHFLWR';
-
-      function step() {
-        if (!adminModalOverlay.classList.contains('open')) {
-          adminMatrixAnimId = null;
-          return;
-        }
-        adminMatrixCanvas.width = window.innerWidth;
-        adminMatrixCanvas.height = window.innerHeight;
-        ctx.fillStyle = 'rgba(2, 132, 199, 0.14)';
-        ctx.fillRect(0, 0, adminMatrixCanvas.width, adminMatrixCanvas.height);
-
-        ctx.fillStyle = '#e0f2fe';
-        ctx.font = 'bold 14px ui-monospace, monospace';
-        for (let i = 0; i < drops.length; i++) {
-          const ch = glyphs[Math.floor(Math.random() * glyphs.length)];
-          ctx.fillText(ch, i * 24, drops[i] * 20);
-          if (drops[i] * 20 > adminMatrixCanvas.height && Math.random() > 0.975) {
-            drops[i] = 0;
-          }
-          drops[i] += 0.65;
-        }
-        adminMatrixAnimId = requestAnimationFrame(step);
-      }
-      adminMatrixAnimId = requestAnimationFrame(step);
-    }
-
-    function openAdminModal() {
-      updateAdminPanelUI();
-      adminConceptInput.value = activeCustomConcept ? activeCustomConcept.rawLabel : '';
-      adminModalOverlay.classList.add('open');
-      startAdminMatrixRain();
-      setTimeout(() => adminConceptInput.focus(), 40);
-    }
-
-    function closeAdminModal() {
-      adminModalOverlay.classList.remove('open');
-      if (adminMatrixAnimId) {
-        cancelAnimationFrame(adminMatrixAnimId);
-        adminMatrixAnimId = null;
-      }
-    }
-
-    function handleAdminInputKey(e) {
-      if (e.key === 'Enter') {
-        e.preventDefault();
-        applyAdminConcept();
-      } else if (e.key === 'Escape') {
-        e.preventDefault();
-        closeAdminModal();
-      }
-    }
-
-    function applyAdminConcept() {
-      const val = (adminConceptInput.value || '').trim();
-      if (!val) {
-        clearCustomConcept();
-        closeAdminModal();
-        return;
-      }
-      applyCustomConceptVisuals(val, true);
-      closeAdminModal();
-    }
-
-    function quickAdminConcept(name) {
-      adminConceptInput.value = name;
-      applyCustomConceptVisuals(name, true);
-      closeAdminModal();
-    }
-
-    function deleteActiveConcept() {
-      if (activeCustomConcept) {
-        const targetNorm = normalizeTypos(activeCustomConcept.rawLabel);
-        savedCustomConcepts = savedCustomConcepts.filter((c) => normalizeTypos(c) !== targetNorm);
-      }
-      adminConceptInput.value = '';
-      clearCustomConcept();
-    }
-
-    function resetAdminPanel() {
-      adminConceptInput.value = '';
-      savedCustomConcepts = [];
-      clearCustomConcept();
     }
 
     function openDialogModal({ title, desc, confirmText, showCancel = true, danger = true }) {
@@ -3718,11 +2546,6 @@
         (vh < window.innerHeight * 0.78 || vw < 680);
       document.body.classList.toggle('keyboard-open', keyboardLikelyOpen);
 
-      if (vw !== lastViewportWidth || vh !== lastViewportHeight) {
-        lastViewportWidth = vw;
-        lastViewportHeight = vh;
-        initAtmosphereParticles(true);
-      }
       if (worldMapInstance) {
         worldMapInstance.invalidateSize();
       }
@@ -3746,7 +2569,6 @@
       if (currentDevice === 'mobile') {
         document.body.classList.add('sidebar-collapsed');
       }
-      initAtmosphereParticles(true);
       saveAllState();
     }
 
@@ -3788,7 +2610,6 @@
       mobileModeLabel.textContent = strings.mobileMode;
       downloadChatBtn.textContent = strings.download;
       worldBtnLabel.textContent = strings.worldBtn;
-      adminBtnLabel.textContent = strings.adminBtn;
       inp.placeholder = strings.placeholder;
       sidebarNewLabel.textContent = strings.newChat;
       sidebarTitle.textContent = strings.savedChats;
@@ -3819,7 +2640,6 @@
         worldPlaceDesc.textContent = strings.worldDefaultDesc;
       }
 
-      updateAdminPanelUI();
       updateSendButtonState();
       renderSlotList();
       renderCurrentSlot();
@@ -4199,9 +3019,7 @@
           currentLang,
           currentDevice,
           currentTheme,
-          currentThinkingMode,
-          activeCustomConceptLabel: activeCustomConcept ? activeCustomConcept.rawLabel : null,
-          savedCustomConcepts
+          currentThinkingMode
         };
         localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
       } catch {}
@@ -4251,12 +3069,6 @@
         }
         if (parsed.currentThinkingMode) {
           currentThinkingMode = parsed.currentThinkingMode;
-        }
-        if (Array.isArray(parsed.savedCustomConcepts)) {
-          savedCustomConcepts = parsed.savedCustomConcepts.filter((x) => typeof x === 'string' && x.trim()).slice(0, 12);
-        }
-        if (typeof parsed.activeCustomConceptLabel === 'string' && parsed.activeCustomConceptLabel.trim()) {
-          activeCustomConcept = buildConceptConfig(parsed.activeCustomConceptLabel.trim());
         }
       }
     }
@@ -4358,11 +3170,7 @@
             ? 'Structure your answer clearly with step-by-step points or a plan.'
             : 'Provide a clear, logical, and well-reasoned response.';
 
-      const conceptInstruction = activeCustomConcept
-        ? `Active visual concept: ${activeCustomConcept.rawLabel}.`
-        : '';
-
-      const systemPrompt = `You are VYN AI, a helpful conversational, action, and knowledge assistant. ${langInstruction} ${modeInstruction} ${conceptInstruction}`.trim();
+      const systemPrompt = `You are VYN AI, a helpful conversational, action, and knowledge assistant. ${langInstruction} ${modeInstruction}`.trim();
 
       const contents = messagesUpTo.map((m) => ({
         role: m.role === 'user' ? 'user' : 'model',
@@ -4466,12 +3274,31 @@
       }
     }
 
+    function readComposerText() {
+      const raw = inp ? String(inp.value ?? '') : '';
+      return raw.replace(/\u200B/g, '').trim();
+    }
+
     async function sendMsg() {
       const strings = t();
-      const text = inp.value.trim();
-      if (!text || isGeneratingReply) return;
+      if (isGeneratingReply) return;
+
+      const text = readComposerText();
+      if (!text) {
+        await openDialogModal({
+          title: strings.dialogWarnTitle,
+          desc: strings.emptyMessageWarn,
+          confirmText: strings.ok,
+          showCancel: false,
+          danger: true
+        });
+        inp.focus();
+        return;
+      }
 
       const slot = slots[activeSlotIndex];
+      if (!slot) return;
+
       if (slot.locked) {
         await openDialogModal({
           title: strings.dialogWarnTitle,
@@ -4577,9 +3404,6 @@
     setDeviceMode(currentDevice);
     setThinkingMode(currentThinkingMode);
     setLang(currentLang);
-    if (activeCustomConcept) {
-      applyCustomConceptVisuals(activeCustomConcept.rawLabel, false);
-    }
     syncViewportHeight();
 
     window.addEventListener('resize', syncViewportHeight);
