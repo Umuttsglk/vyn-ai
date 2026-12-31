@@ -426,7 +426,7 @@
       display: flex;
       flex-direction: column;
       padding: 14px 12px;
-      gap: 12px;
+      gap: 10px;
       transition: margin-left 0.24s ease, transform 0.24s ease;
       z-index: 30;
     }
@@ -442,6 +442,7 @@
       align-items: center;
       justify-content: space-between;
       gap: 8px;
+      flex-shrink: 0;
     }
     .sidebar-new-btn {
       flex: 1;
@@ -474,6 +475,7 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
+      flex-shrink: 0;
     }
     .slot-counter {
       font-size: 0.72rem;
@@ -481,6 +483,7 @@
     }
     #slotList {
       flex: 1;
+      min-height: 0;
       overflow-y: auto;
       display: flex;
       flex-direction: column;
@@ -495,6 +498,7 @@
       border: 1px solid rgba(148, 163, 184, 0.15);
       border-radius: 12px;
       padding: 4px 5px 4px 9px;
+      flex-shrink: 0;
       transition: all 0.16s ease;
     }
     body.coding-active .slot-item {
@@ -611,12 +615,46 @@
       cursor: default;
       pointer-events: none;
     }
+
+    .sidebar-brand-spacer {
+      flex-shrink: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 12px 10px;
+      border-radius: 14px;
+      background: rgba(15, 23, 42, 0.45);
+      border: 1px solid rgba(148, 163, 184, 0.12);
+    }
+    body.coding-active .sidebar-brand-spacer {
+      background: rgba(5, 22, 12, 0.55);
+      border-color: rgba(34, 197, 94, 0.2);
+    }
+    .sidebar-brand-logo {
+      width: 40px;
+      height: 40px;
+      display: block;
+      filter: drop-shadow(0 0 12px rgba(56, 189, 248, 0.32));
+    }
+    body.coding-active .sidebar-brand-logo {
+      filter: drop-shadow(0 0 12px rgba(34, 197, 94, 0.38));
+    }
+    .sidebar-brand-name {
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      color: #94a3b8;
+    }
+
     .sidebar-foot {
       font-size: 0.72rem;
       color: #64748b;
       text-align: center;
       padding-top: 6px;
       border-top: 1px solid rgba(148, 163, 184, 0.12);
+      flex-shrink: 0;
     }
 
     #sidebarBackdrop {
@@ -1449,7 +1487,7 @@
       <div class="pin-modal-top">
         <div id="dialogBadgeIcon" class="pin-badge-icon danger" aria-hidden="true">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
-            <path d="M12 9v4m0 4h.01M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M12 9v4m0 4h.01M10.29 3.86 18.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
           </svg>
         </div>
         <div class="pin-modal-titles">
@@ -1479,10 +1517,20 @@
 
     <div class="sidebar-heading">
       <span id="sidebarTitle">Kayıtlı Sohbetler</span>
-      <span id="slotCounter" class="slot-counter">0 / 12</span>
+      <span id="slotCounter" class="slot-counter">0 / 15</span>
     </div>
 
     <div id="slotList"></div>
+
+    <div class="sidebar-brand-spacer" aria-hidden="true">
+      <svg class="sidebar-brand-logo" width="40" height="40" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
+        <rect width="64" height="64" rx="16" fill="#091021" stroke="rgba(56,189,248,0.35)" stroke-width="2"/>
+        <path d="M12 20 L24 46 L36 22 L46 38 L54 18" fill="none" stroke="#a855f7" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M12 20 L24 46 L36 22" fill="none" stroke="#38bdf8" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M18 18 L26 36 L34 20" fill="none" stroke="#7dd3fc" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity="0.85"/>
+      </svg>
+      <span class="sidebar-brand-name">VYN AI</span>
+    </div>
 
     <div id="sidebarFoot" class="sidebar-foot">Tarayıcı hafızasında otomatik saklanır</div>
   </aside>
@@ -1636,7 +1684,7 @@
       'vyn_ai_persistent_state_v2',
       'vyn_ai_persistent_state_v1'
     ];
-    const MAX_SLOTS = 12;
+    const MAX_SLOTS = 15;
     const MAX_PIN_LENGTH = 6;
     const REQUEST_TIMEOUT_MS = 45000;
 
@@ -1874,7 +1922,7 @@
         dialogConfirmTitle: 'Onay Gerekli',
         emptyMessageWarn: 'Mesaj boş olamaz. Lütfen göndermek için bir mesaj yazın.',
         ok: 'Tamam',
-        allSlotsFull: '12 konuşma yuvasının tamamı dolu. Yeni sohbet açmak için bir yuvayı silin.',
+        allSlotsFull: '15 konuşma yuvasının tamamı dolu. Yeni sohbet açmak için bir yuvayı silin.',
         slotLockedMsg: 'Bu yuva şifreli. Açmak için önce şifreyi girin.',
         deleteSlotConfirm: 'Bu konuşma yuvasını silmek istediğinize emin misiniz?'
       },
@@ -1931,7 +1979,7 @@
         dialogConfirmTitle: 'Confirmation Required',
         emptyMessageWarn: 'Message cannot be empty. Please write a message to send.',
         ok: 'OK',
-        allSlotsFull: 'All 12 chat slots are full. Delete a slot to start a new chat.',
+        allSlotsFull: 'All 15 chat slots are full. Delete a slot to start a new chat.',
         slotLockedMsg: 'This slot is locked. Enter the passcode first.',
         deleteSlotConfirm: 'Are you sure you want to delete this chat slot?'
       },
@@ -1988,7 +2036,7 @@
         dialogConfirmTitle: 'Confirmation Requise',
         emptyMessageWarn: 'Le message ne peut pas être vide. Veuillez écrire un message à envoyer.',
         ok: 'OK',
-        allSlotsFull: 'Les 12 emplacements sont pleins. Supprimez-en un pour créer un nouveau chat.',
+        allSlotsFull: 'Les 15 emplacements sont pleins. Supprimez-en un pour créer un nouveau chat.',
         slotLockedMsg: 'Cet emplacement est verrouillé. Entrez d’abord le code.',
         deleteSlotConfirm: 'Voulez-vous vraiment supprimer cet emplacement de chat ?'
       },
@@ -2045,7 +2093,7 @@
         dialogConfirmTitle: 'Confirmación Requerida',
         emptyMessageWarn: 'El mensaje no puede estar vacío. Escribe un mensaje para enviarlo.',
         ok: 'Aceptar',
-        allSlotsFull: 'Las 12 ranuras están llenas. Elimina una para iniciar un nuevo chat.',
+        allSlotsFull: 'Las 15 ranuras están llenas. Elimina una para iniciar un nuevo chat.',
         slotLockedMsg: 'Esta ranura está bloqueada. Ingresa primero el código.',
         deleteSlotConfirm: '¿Seguro que deseas eliminar esta ranura de chat?'
       }
