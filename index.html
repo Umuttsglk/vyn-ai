@@ -3210,6 +3210,11 @@
       return replyText;
     }
 
+    function readComposerText() {
+      const raw = inp ? String(inp.value ?? '') : '';
+      return raw.replace(/\u200B/g, '').trim();
+    }
+
     async function runReplyGeneration(slotIndex, targetAiIndex = null) {
       const slot = slots[slotIndex];
       if (!slot || slot.locked) return;
@@ -3229,11 +3234,15 @@
       chat.scrollTop = chat.scrollHeight;
 
       try {
-        const historySlice = typeof targetAiIndex === 'number'
+        const rawSlice = typeof targetAiIndex === 'number'
           ? slot.messages.slice(0, targetAiIndex)
           : slot.messages.slice();
 
-        const reply = await requestAIReply(historySlice, controller.signal);
+        const cleanHistory = rawSlice.filter(
+          (m) => m && (m.role === 'user' || m.role === 'ai') && typeof m.text === 'string' && m.text.trim().length > 0
+        );
+
+        const reply = await requestAIReply(cleanHistory, controller.signal);
         clearTimeout(timeoutId);
 
         if (typeof targetAiIndex === 'number') {
@@ -3251,9 +3260,10 @@
       } catch (err) {
         clearTimeout(timeoutId);
         const aborted = err && err.name === 'AbortError';
+        const detail = (err && err.message) ? err.message : 'Sunucu / API bağlantı hatası';
         const fallbackMsg = aborted
           ? (currentLang === 'en' ? 'Response stopped or timed out.' : 'Yanıt durduruldu veya zaman aşımına uğradı.')
-          : `${strings.dialogWarnTitle}: ${err.message || 'Bağlantı hatası'}`;
+          : `${strings.dialogWarnTitle} (/api/chat): ${detail}`;
 
         if (typeof targetAiIndex === 'number') {
           slot.messages[targetAiIndex] = { role: 'ai', text: fallbackMsg };
@@ -3272,11 +3282,6 @@
         activeAbortController = null;
         updateSendButtonState();
       }
-    }
-
-    function readComposerText() {
-      const raw = inp ? String(inp.value ?? '') : '';
-      return raw.replace(/\u200B/g, '').trim();
     }
 
     async function sendMsg() {
