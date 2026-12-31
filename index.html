@@ -1518,7 +1518,6 @@
   </style>
 </head>
 <body class="mode-pc" data-theme="cosmic">
-  <!-- İnteraktif Dünya Haritası & Yer Keşif Ekranı -->
   <div id="worldModalOverlay" role="dialog" aria-modal="true" aria-labelledby="worldModalTitle">
     <div class="world-modal-shell">
       <div class="world-topbar">
@@ -1607,7 +1606,6 @@
     </div>
   </div>
 
-  <!-- Temaya Duyarlı Özel Kilit Ekranı -->
   <div id="pinModalOverlay" class="themed-modal-overlay" role="dialog" aria-modal="true" aria-labelledby="pinModalTitle">
     <div class="pin-modal-card">
       <div class="pin-modal-top">
@@ -1644,7 +1642,6 @@
     </div>
   </div>
 
-  <!-- Temaya Duyarlı Özel Uyarı & Onay Ekranı -->
   <div id="dialogModalOverlay" class="themed-modal-overlay" role="dialog" aria-modal="true" aria-labelledby="dialogModalTitle">
     <div class="pin-modal-card">
       <div class="pin-modal-top">
@@ -3151,6 +3148,21 @@
       return wrap;
     }
 
+    function buildSlotMemorySummary(allSlotMessages) {
+      const userNotes = allSlotMessages
+        .filter((m) => m && m.role === 'user' && typeof m.text === 'string' && m.text.trim().length > 0)
+        .map((m) => m.text.trim().replace(/\s+/g, ' '));
+
+      if (userNotes.length <= 4) return '';
+
+      const earlierNotes = userNotes.slice(0, -4).slice(0, 12);
+      const compactNotes = earlierNotes.map((note) =>
+        note.length > 90 ? `${note.slice(0, 90)}…` : note
+      );
+
+      return `Yuva içi önceki mesajlardan kısa notlar: ${compactNotes.join(' | ')}`;
+    }
+
     function buildConversationPayload(messagesUpTo) {
       const langInstruction =
         currentLang === 'en'
@@ -3172,16 +3184,19 @@
 
       const systemPrompt = `You are VYN AI, a helpful conversational, action, and knowledge assistant. ${langInstruction} ${modeInstruction}`.trim();
 
-      const contents = messagesUpTo.map((m) => ({
+      const memorySummary = buildSlotMemorySummary(messagesUpTo);
+      const recentMessages = messagesUpTo.slice(-20);
+
+      const contents = recentMessages.map((m) => ({
         role: m.role === 'user' ? 'user' : 'model',
         parts: [{ text: m.text }]
       }));
 
-      return { systemPrompt, contents };
+      return { systemPrompt, contents, memorySummary };
     }
 
     async function requestAIReply(messagesUpTo, signal) {
-      const { systemPrompt, contents } = buildConversationPayload(messagesUpTo);
+      const { systemPrompt, contents, memorySummary } = buildConversationPayload(messagesUpTo);
       const res = await fetch('/api/chat', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
@@ -3190,6 +3205,7 @@
           systemInstruction: systemPrompt,
           thinkingMode: currentThinkingMode,
           lang: currentLang,
+          memorySummary,
           contents
         })
       });
