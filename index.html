@@ -824,6 +824,59 @@
       white-space: pre-wrap;
       word-break: break-word;
     }
+    .edit-box {
+      margin-top: 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .edit-textarea {
+      width: 100%;
+      min-height: 64px;
+      max-height: 180px;
+      resize: vertical;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.32);
+      background: rgba(9, 14, 28, 0.72);
+      color: #ffffff;
+      padding: 8px 10px;
+      font-size: 0.92rem;
+      line-height: 1.45;
+      outline: none;
+    }
+    .edit-textarea:focus {
+      border-color: #ffffff;
+    }
+    .edit-actions {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .edit-save-btn, .edit-cancel-btn {
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      cursor: pointer;
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      transition: all 0.15s ease;
+    }
+    .edit-save-btn {
+      background: #ffffff;
+      color: #0f172a;
+    }
+    .edit-save-btn:hover {
+      background: #e2e8f0;
+    }
+    .edit-cancel-btn {
+      background: rgba(15, 23, 42, 0.55);
+      color: #e2e8f0;
+    }
+    .edit-cancel-btn:hover {
+      background: rgba(15, 23, 42, 0.85);
+    }
     .code-block-box {
       margin: 10px 0;
       border-radius: 12px;
@@ -949,7 +1002,7 @@
       gap: 6px;
       flex-wrap: wrap;
     }
-    .copy-btn, .regen-btn {
+    .copy-btn, .regen-btn, .edit-msg-btn {
       padding: 4px 10px;
       font-size: 0.74rem;
       font-weight: 600;
@@ -963,7 +1016,7 @@
       gap: 4px;
       transition: all 0.16s ease;
     }
-    .copy-btn:hover, .regen-btn:hover:not(:disabled) {
+    .copy-btn:hover, .regen-btn:hover:not(:disabled), .edit-msg-btn:hover:not(:disabled) {
       color: #ffffff;
       border-color: var(--accent-1);
       background: rgba(148, 163, 184, 0.16);
@@ -972,7 +1025,7 @@
       color: var(--accent-1);
       border-color: var(--accent-1);
     }
-    .regen-btn:disabled {
+    .regen-btn:disabled, .edit-msg-btn:disabled {
       opacity: 0.4;
       cursor: default;
       pointer-events: none;
@@ -1638,6 +1691,7 @@
     }));
     let activeSlotIndex = 0;
     let editingSlotIndex = null;
+    let editingMessageIndex = null;
     let currentLang = 'tr';
     let currentDevice = 'pc';
     let currentTheme = 'cosmic';
@@ -1781,6 +1835,8 @@
         welcome: 'Selam! Ben VYN AI. Sohbet edebilir, işlem yaptırabilir veya merak ettiğin konuları sorabilirsin.',
         copy: 'Kopyala',
         copied: 'Kopyalandı',
+        edit: 'Düzenle',
+        saveAndResend: 'Kaydet ve Yeniden Gönder',
         regen: 'Yeniden Oluştur',
         stopTitle: 'Yanıtlamayı Durdur',
         sendTitle: 'Gönder',
@@ -1836,6 +1892,8 @@
         welcome: 'Hi! I am VYN AI. We can chat, run tasks, or explore any topic you are curious about.',
         copy: 'Copy',
         copied: 'Copied',
+        edit: 'Edit',
+        saveAndResend: 'Save & Resend',
         regen: 'Regenerate',
         stopTitle: 'Stop Generating',
         sendTitle: 'Send',
@@ -1891,6 +1949,8 @@
         welcome: 'Salut ! Je suis VYN AI. Nous pouvons discuter, exécuter des tâches ou explorer tout ce qui vous intéresse.',
         copy: 'Copier',
         copied: 'Copié',
+        edit: 'Modifier',
+        saveAndResend: 'Enregistrer et Renvoyer',
         regen: 'Régénérer',
         stopTitle: 'Arrêter',
         sendTitle: 'Envoyer',
@@ -1946,6 +2006,8 @@
         welcome: '¡Hola! Soy VYN AI. Podemos charlar, hacer tareas o explorar cualquier tema que te interese.',
         copy: 'Copiar',
         copied: 'Copiado',
+        edit: 'Editar',
+        saveAndResend: 'Guardar y Reenviar',
         regen: 'Regenerar',
         stopTitle: 'Detener',
         sendTitle: 'Enviar',
@@ -2421,6 +2483,7 @@
     function selectSlot(index) {
       if (index < 0 || index >= MAX_SLOTS) return;
       if (isGeneratingReply) stopGenerating();
+      editingMessageIndex = null;
       const target = slots[index];
       if (target.locked) {
         openPinModal({
@@ -2448,6 +2511,7 @@
     async function startNewSlotChat() {
       const strings = t();
       if (isGeneratingReply) stopGenerating();
+      editingMessageIndex = null;
       const current = slots[activeSlotIndex];
       if (current && current.messages.length === 0 && !current.customTitle && !current.locked) {
         inp.focus();
@@ -2491,6 +2555,9 @@
 
       if (isGeneratingReply && index === activeSlotIndex) {
         stopGenerating();
+      }
+      if (index === activeSlotIndex) {
+        editingMessageIndex = null;
       }
       slots[index] = createEmptySlot(index);
       if (editingSlotIndex === index) editingSlotIndex = null;
@@ -2571,36 +2638,143 @@
       }
     }
 
+    function startEditingMessage(msgIndex) {
+      if (isGeneratingReply) return;
+      const slot = slots[activeSlotIndex];
+      if (!slot || slot.locked) return;
+      if (msgIndex < 0 || msgIndex >= slot.messages.length) return;
+      if (slot.messages[msgIndex].role !== 'user') return;
+      editingMessageIndex = msgIndex;
+      renderCurrentSlot();
+    }
+
+    function cancelEditingMessage() {
+      editingMessageIndex = null;
+      renderCurrentSlot();
+    }
+
+    async function saveAndResendMessage(msgIndex, newRawText) {
+      const strings = t();
+      if (isGeneratingReply) return;
+      const slot = slots[activeSlotIndex];
+      if (!slot || slot.locked) return;
+      if (msgIndex < 0 || msgIndex >= slot.messages.length) return;
+      if (slot.messages[msgIndex].role !== 'user') return;
+
+      const updatedText = String(newRawText ?? '').replace(/\u200B/g, '').trim();
+      if (!updatedText) {
+        await openDialogModal({
+          title: strings.dialogWarnTitle,
+          desc: strings.emptyMessageWarn,
+          confirmText: strings.ok,
+          showCancel: false,
+          danger: true
+        });
+        return;
+      }
+
+      editingMessageIndex = null;
+      slot.messages[msgIndex] = { role: 'user', text: updatedText };
+      slot.messages = slot.messages.slice(0, msgIndex + 1);
+      slot.updatedAt = Date.now();
+      if (!slot.customTitle && msgIndex === 0) {
+        slot.title = deriveSlotTitle(slot);
+      }
+
+      renderSlotList();
+      renderCurrentSlot();
+      saveAllState();
+
+      await runReplyGeneration(activeSlotIndex, null);
+    }
+
     function appendMessageBubble(role, text, msgIndexInSlot = null) {
       const strings = t();
       const div = document.createElement('div');
       div.className = `msg ${role}`;
 
-      const bodyWrap = document.createElement('div');
-      renderFormattedMessageBody(bodyWrap, text);
-      div.appendChild(bodyWrap);
+      const isEditingThis = role === 'user' && typeof msgIndexInSlot === 'number' && editingMessageIndex === msgIndexInSlot;
 
-      const actions = document.createElement('div');
-      actions.className = 'msg-actions';
+      if (isEditingThis) {
+        const editBox = document.createElement('div');
+        editBox.className = 'edit-box';
 
-      const copyBtn = document.createElement('button');
-      copyBtn.type = 'button';
-      copyBtn.className = 'copy-btn';
-      copyBtn.textContent = strings.copy;
-      copyBtn.onclick = () => copyBubbleText(copyBtn, text);
-      actions.appendChild(copyBtn);
+        const ta = document.createElement('textarea');
+        ta.className = 'edit-textarea';
+        ta.value = text;
+        ta.onkeydown = (e) => {
+          if (e.key === 'Enter' && !e.shiftKey) {
+            e.preventDefault();
+            saveAndResendMessage(msgIndexInSlot, ta.value);
+          } else if (e.key === 'Escape') {
+            e.preventDefault();
+            cancelEditingMessage();
+          }
+        };
 
-      if (role === 'ai' && typeof msgIndexInSlot === 'number') {
-        const regenBtn = document.createElement('button');
-        regenBtn.type = 'button';
-        regenBtn.className = 'regen-btn';
-        regenBtn.textContent = strings.regen;
-        regenBtn.disabled = isGeneratingReply;
-        regenBtn.onclick = () => regenerateAt(msgIndexInSlot);
-        actions.appendChild(regenBtn);
+        const editBtns = document.createElement('div');
+        editBtns.className = 'edit-actions';
+
+        const cancelBtn = document.createElement('button');
+        cancelBtn.type = 'button';
+        cancelBtn.className = 'edit-cancel-btn';
+        cancelBtn.textContent = strings.cancel;
+        cancelBtn.onclick = () => cancelEditingMessage();
+
+        const saveBtn = document.createElement('button');
+        saveBtn.type = 'button';
+        saveBtn.className = 'edit-save-btn';
+        saveBtn.textContent = strings.saveAndResend;
+        saveBtn.onclick = () => saveAndResendMessage(msgIndexInSlot, ta.value);
+
+        editBtns.appendChild(cancelBtn);
+        editBtns.appendChild(saveBtn);
+        editBox.appendChild(ta);
+        editBox.appendChild(editBtns);
+        div.appendChild(editBox);
+
+        setTimeout(() => {
+          ta.focus();
+          ta.setSelectionRange(ta.value.length, ta.value.length);
+        }, 0);
+      } else {
+        const bodyWrap = document.createElement('div');
+        renderFormattedMessageBody(bodyWrap, text);
+        div.appendChild(bodyWrap);
+
+        const actions = document.createElement('div');
+        actions.className = 'msg-actions';
+
+        const copyBtn = document.createElement('button');
+        copyBtn.type = 'button';
+        copyBtn.className = 'copy-btn';
+        copyBtn.textContent = strings.copy;
+        copyBtn.onclick = () => copyBubbleText(copyBtn, text);
+        actions.appendChild(copyBtn);
+
+        if (role === 'user' && typeof msgIndexInSlot === 'number') {
+          const editBtn = document.createElement('button');
+          editBtn.type = 'button';
+          editBtn.className = 'edit-msg-btn';
+          editBtn.textContent = strings.edit;
+          editBtn.disabled = isGeneratingReply;
+          editBtn.onclick = () => startEditingMessage(msgIndexInSlot);
+          actions.appendChild(editBtn);
+        }
+
+        if (role === 'ai' && typeof msgIndexInSlot === 'number') {
+          const regenBtn = document.createElement('button');
+          regenBtn.type = 'button';
+          regenBtn.className = 'regen-btn';
+          regenBtn.textContent = strings.regen;
+          regenBtn.disabled = isGeneratingReply;
+          regenBtn.onclick = () => regenerateAt(msgIndexInSlot);
+          actions.appendChild(regenBtn);
+        }
+
+        div.appendChild(actions);
       }
 
-      div.appendChild(actions);
       chat.appendChild(div);
       return div;
     }
@@ -2751,7 +2925,7 @@
         sendBtn.setAttribute('aria-label', strings.sendTitle);
         sendBtnIcon.innerHTML = '<path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/>';
       }
-      document.querySelectorAll('.regen-btn').forEach((btn) => {
+      document.querySelectorAll('.regen-btn, .edit-msg-btn').forEach((btn) => {
         btn.disabled = isGeneratingReply;
       });
     }
@@ -2981,6 +3155,7 @@
 
       inp.value = '';
       inp.style.height = 'auto';
+      editingMessageIndex = null;
 
       slot.messages.push({ role: 'user', text });
       slot.updatedAt = Date.now();
