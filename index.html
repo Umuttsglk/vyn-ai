@@ -245,6 +245,326 @@
       color: #ffffff;
     }
 
+    .intro-trigger-btn {
+      border: 1px solid rgba(148, 163, 184, 0.28);
+      background: linear-gradient(135deg, rgba(30, 41, 59, 0.86), rgba(15, 23, 42, 0.86));
+      color: #f8fafc;
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      white-space: nowrap;
+      transition: transform 0.16s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .intro-trigger-btn:hover {
+      transform: translateY(-1px);
+      border-color: var(--accent-1);
+      box-shadow: 0 0 14px rgba(56, 189, 248, 0.25);
+    }
+
+    #introOverlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 90;
+      padding: 20px 16px;
+      align-items: center;
+      justify-content: center;
+      background:
+        radial-gradient(circle at 20% 20%, var(--bg-glow-1), transparent 50%),
+        radial-gradient(circle at 82% 78%, var(--bg-glow-2), transparent 50%),
+        rgba(4, 7, 15, 0.88);
+      backdrop-filter: blur(18px);
+      overflow: hidden;
+    }
+    #introOverlay.open {
+      display: flex;
+      animation: introFadeIn 0.28s ease;
+    }
+    @keyframes introFadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+    @keyframes heroTitleIn {
+      0% {
+        opacity: 0;
+        transform: translateY(-16px) scale(0.94);
+        letter-spacing: 0.18em;
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+        letter-spacing: 0.08em;
+      }
+    }
+    @keyframes heroSubIn {
+      0% {
+        opacity: 0;
+        transform: translateY(14px);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    @keyframes slideFromRight {
+      0% {
+        opacity: 0;
+        transform: translateX(34px) scale(0.985);
+      }
+      100% {
+        opacity: 1;
+        transform: translateX(0) scale(1);
+      }
+    }
+    @keyframes slideFromLeft {
+      0% {
+        opacity: 0;
+        transform: translateX(-34px) scale(0.985);
+      }
+      100% {
+        opacity: 1;
+        transform: translateX(0) scale(1);
+      }
+    }
+    @keyframes floatPulse {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-4px); }
+    }
+
+    .intro-shell {
+      position: relative;
+      width: 100%;
+      max-width: 780px;
+      max-height: 100%;
+      background: rgba(12, 19, 36, 0.88);
+      border: 1px solid rgba(148, 163, 184, 0.22);
+      border-radius: 26px;
+      padding: 22px 24px 20px;
+      box-shadow: 0 26px 70px rgba(0, 0, 0, 0.6), 0 0 40px var(--bg-glow-1);
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      overflow-y: auto;
+    }
+    .intro-top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .intro-hero {
+      text-align: center;
+      padding: 4px 8px 2px;
+    }
+    .intro-hero-brand {
+      font-size: clamp(1.9rem, 4.5vw, 2.75rem);
+      font-weight: 900;
+      background: linear-gradient(135deg, var(--accent-1), #ffffff 55%, var(--accent-2));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      animation: heroTitleIn 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+    .intro-hero-sub {
+      margin-top: 4px;
+      font-size: clamp(0.95rem, 2.2vw, 1.15rem);
+      font-weight: 700;
+      color: #cbd5e1;
+      letter-spacing: 0.04em;
+      animation: heroSubIn 0.58s 0.08s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+    .intro-close-btn {
+      border: 1px solid rgba(148, 163, 184, 0.28);
+      background: rgba(30, 41, 59, 0.78);
+      color: #e2e8f0;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 7px 13px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+    .intro-close-btn:hover {
+      border-color: #fb7185;
+      color: #ffffff;
+      background: rgba(190, 18, 60, 0.75);
+    }
+
+    .intro-stage {
+      display: grid;
+      grid-template-columns: 46px minmax(0, 1fr) 46px;
+      align-items: center;
+      gap: 12px;
+      min-height: 270px;
+    }
+    .intro-arrow-btn {
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      border: 1px solid rgba(148, 163, 184, 0.28);
+      background: rgba(30, 41, 59, 0.85);
+      color: #f8fafc;
+      font-size: 1.25rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.16s ease, border-color 0.2s ease, background 0.2s ease, opacity 0.2s ease;
+    }
+    .intro-arrow-btn:hover:not(:disabled) {
+      transform: scale(1.08);
+      border-color: var(--accent-1);
+      background: var(--active-grad);
+    }
+    .intro-arrow-btn:disabled {
+      opacity: 0.28;
+      cursor: default;
+    }
+
+    .intro-slide-card {
+      background: rgba(21, 31, 54, 0.86);
+      border: 1px solid rgba(148, 163, 184, 0.2);
+      border-radius: 20px;
+      padding: 20px 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.28);
+    }
+    .intro-slide-card.anim-next {
+      animation: slideFromRight 0.34s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .intro-slide-card.anim-prev {
+      animation: slideFromLeft 0.34s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .intro-slide-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .intro-icon-badge {
+      width: 42px;
+      height: 42px;
+      border-radius: 13px;
+      background: var(--active-grad);
+      color: #ffffff;
+      font-size: 1.15rem;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      animation: floatPulse 2.6s ease-in-out infinite;
+    }
+    .intro-slide-tag {
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--accent-1);
+    }
+    .intro-slide-title {
+      font-size: 1.18rem;
+      font-weight: 800;
+      color: #f8fafc;
+      margin-top: 2px;
+    }
+    .intro-slide-lead {
+      font-size: 0.92rem;
+      line-height: 1.52;
+      color: #cbd5e1;
+    }
+    .intro-points {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+    .intro-points li {
+      position: relative;
+      padding-left: 18px;
+      font-size: 0.86rem;
+      line-height: 1.45;
+      color: #e2e8f0;
+    }
+    .intro-points li::before {
+      content: '▹';
+      position: absolute;
+      left: 0;
+      color: var(--accent-1);
+      font-weight: 800;
+    }
+    .intro-tip-pill {
+      align-self: flex-start;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: #f8fafc;
+      background: rgba(56, 189, 248, 0.14);
+      border: 1px solid rgba(56, 189, 248, 0.34);
+    }
+
+    .intro-footer {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      padding-top: 4px;
+    }
+    .intro-dots {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .intro-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      border: none;
+      background: rgba(148, 163, 184, 0.32);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .intro-dot.active {
+      width: 22px;
+      background: var(--accent-1);
+    }
+    .intro-page-counter {
+      font-size: 0.86rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      color: var(--accent-1);
+    }
+
+    @media (max-width: 600px) {
+      .intro-shell {
+        padding: 16px 14px;
+        border-radius: 20px;
+      }
+      .intro-stage {
+        grid-template-columns: 36px minmax(0, 1fr) 36px;
+        gap: 6px;
+        min-height: 250px;
+      }
+      .intro-arrow-btn {
+        width: 36px;
+        height: 36px;
+        font-size: 1.05rem;
+      }
+      .intro-slide-card {
+        padding: 15px 14px;
+      }
+    }
+
     .themed-modal-overlay {
       display: none;
       position: fixed;
@@ -1408,6 +1728,44 @@
 <body class="mode-pc" data-theme="cosmic">
   <canvas id="fullMatrixCanvas" aria-hidden="true"></canvas>
 
+  <div id="introOverlay" role="dialog" aria-modal="true" aria-labelledby="introHeroTitle">
+    <div class="intro-shell">
+      <div class="intro-top-bar">
+        <span style="font-size:0.75rem;color:#94a3b8;font-weight:600;">← / → veya ok butonları</span>
+        <button type="button" id="introCloseBtn" class="intro-close-btn" onclick="closeIntroDeck()">Kapat ✕</button>
+      </div>
+
+      <div class="intro-hero">
+        <div id="introHeroTitle" class="intro-hero-brand">VYN AI</div>
+        <div id="introHeroSub" class="intro-hero-sub">VYN AI'ı Tanı</div>
+      </div>
+
+      <div class="intro-stage">
+        <button type="button" id="introPrevBtn" class="intro-arrow-btn" onclick="stepIntroSlide(-1)" aria-label="Önceki Sayfa">‹</button>
+
+        <div id="introSlideCard" class="intro-slide-card anim-next">
+          <div class="intro-slide-header">
+            <div id="introSlideIcon" class="intro-icon-badge">01</div>
+            <div>
+              <div id="introSlideTag" class="intro-slide-tag">GENEL BAKIŞ</div>
+              <div id="introSlideTitle" class="intro-slide-title">VYN AI Nedir?</div>
+            </div>
+          </div>
+          <p id="introSlideLead" class="intro-slide-lead"></p>
+          <ul id="introSlidePoints" class="intro-points"></ul>
+          <div id="introSlideTip" class="intro-tip-pill"></div>
+        </div>
+
+        <button type="button" id="introNextBtn" class="intro-arrow-btn" onclick="stepIntroSlide(1)" aria-label="Sonraki Sayfa">›</button>
+      </div>
+
+      <div class="intro-footer">
+        <div id="introDots" class="intro-dots"></div>
+        <div id="introPageCounter" class="intro-page-counter">1 / 15</div>
+      </div>
+    </div>
+  </div>
+
   <div id="pinModalOverlay" class="themed-modal-overlay" role="dialog" aria-modal="true" aria-labelledby="pinModalTitle">
     <div class="pin-modal-card">
       <div class="pin-modal-top">
@@ -1505,6 +1863,11 @@
           </svg>
           <span>VYN AI</span>
         </div>
+
+        <button type="button" id="introTriggerBtn" class="intro-trigger-btn" onclick="openIntroDeck()">
+          <span>✦</span>
+          <span id="introTriggerLabel">VYN AI'ı Tanı</span>
+        </button>
 
         <button type="button" id="codingModeBtn" class="coding-mode-btn" onclick="setCodingMode(true)">
           <canvas id="codingBtnCanvas" class="coding-btn-canvas" aria-hidden="true"></canvas>
@@ -1645,6 +2008,21 @@
     const headerSub = document.getElementById('headerSub');
     const langGroupLabel = document.getElementById('langGroupLabel');
     const themesLabel = document.getElementById('themesLabel');
+    const introOverlay = document.getElementById('introOverlay');
+    const introTriggerLabel = document.getElementById('introTriggerLabel');
+    const introHeroTitle = document.getElementById('introHeroTitle');
+    const introHeroSub = document.getElementById('introHeroSub');
+    const introSlideCard = document.getElementById('introSlideCard');
+    const introSlideIcon = document.getElementById('introSlideIcon');
+    const introSlideTag = document.getElementById('introSlideTag');
+    const introSlideTitle = document.getElementById('introSlideTitle');
+    const introSlideLead = document.getElementById('introSlideLead');
+    const introSlidePoints = document.getElementById('introSlidePoints');
+    const introSlideTip = document.getElementById('introSlideTip');
+    const introDots = document.getElementById('introDots');
+    const introPageCounter = document.getElementById('introPageCounter');
+    const introPrevBtn = document.getElementById('introPrevBtn');
+    const introNextBtn = document.getElementById('introNextBtn');
     const codingModeBtn = document.getElementById('codingModeBtn');
     const codingModeLabel = document.getElementById('codingModeLabel');
     const codingCloseBtn = document.getElementById('codingCloseBtn');
@@ -1680,6 +2058,174 @@
     const themeSwatches = document.querySelectorAll('.theme-swatch');
     const thinkButtons = document.querySelectorAll('.think-btn');
 
+    const INTRO_SLIDES = [
+      {
+        badge: '01',
+        tag: 'HOŞ GELDİN',
+        title: 'VYN AI Nedir?',
+        lead: 'Sohbet, planlama, bilgi keşfi ve kodlama projelerini tek ekranda toplayan esnek bir asistan arayüzüdür.',
+        points: [
+          'Kısa sorularla hızlı yanıt alabilir veya derin projeler kurgulayabilirsin.',
+          'Ayarların ve konuşmaların tarayıcı hafızasında korunur.'
+        ],
+        tip: 'İpucu: Oklarla 15 sayfalık turu adım adım gezebilirsin.'
+      },
+      {
+        badge: '02',
+        tag: 'KODLAMA MODU',
+        title: 'Yeşil Matrix & Kodlama Modu',
+        lead: 'Üstteki Kodlama Modu tuşunda yalnızca kendi içinde yeşil harf/sayı yağmuru akar; basıldığında tüm ekran yeşil temaya geçer.',
+        points: [
+          'Tam ekran arka planda akan kod/karakter yağmuru görünür.',
+          'Yanında "Kodlama Modunu Kapa" tuşu belirir; kapatınca konuşmaların silinmez.'
+        ],
+        tip: 'İpucu: Kodlama Modu açıkken yazılım mimarisi ve adım adım kod üretimi öne çıkar.'
+      },
+      {
+        badge: '03',
+        tag: 'OYUN & PROGRAM',
+        title: 'Sıfırdan Oyun ve Program Kurma',
+        lead: 'Bir fikri temel iskeletten başlayıp çalıştırılabilir adımlara bölerek geliştirmeni destekler.',
+        points: [
+          'Önce dosya/yapı mantığını özetler, sonra kod bloklarını verir.',
+          'Kod bloklarındaki Kopyala butonuyla parçaları kolayca alabilirsin.'
+        ],
+        tip: 'Not: Büyük projelerde kodu çalıştırıp test ederek birlikte ilerlemek en sağlıklısıdır.'
+      },
+      {
+        badge: '04',
+        tag: 'SOHBET YUVALARI',
+        title: '12 Kayıtlı Konuşma Yuvası',
+        lead: 'Sol paneldeki 12 yuva sayesinde farklı konuları veya projeleri birbirine karıştırmadan ayrı tutabilirsin.',
+        points: [
+          'Yeni Sohbet butonu boş bir yuvaya geçer.',
+          'Yuvalara özel isim verebilir veya işin biten yuvayı silebilirsin.'
+        ],
+        tip: 'İpucu: Sol üstteki menü butonuyla paneli açıp kapatabilirsin.'
+      },
+      {
+        badge: '05',
+        tag: 'GİZLİLİK',
+        title: 'Şifreli Sohbet Kilidi',
+        lead: 'İstediğin konuşma yuvasına en fazla 6 karakterli şifre koyarak içeriğini gizleyebilirsin.',
+        points: [
+          'Kilitli yuva listede gizlenmiş görünür ve şifre girilmeden açılmaz.',
+          'İstediğinde mevcut şifreyle kilidi kaldırabilirsin.'
+        ],
+        tip: 'İpucu: Yuva satırındaki kilit simgesine tıklayarak şifre tanımla.'
+      },
+      {
+        badge: '06',
+        tag: 'DÜZENLEME',
+        title: 'Mesajı Düzenle ve Yeniden Gönder',
+        lead: 'Gönderdiğin soruda yazım hatası fark edersen veya daha net sormak istersen mesajı anında düzenleyebilirsin.',
+        points: [
+          'Kendi mesajındaki "Düzenle" butonu düzenleme kutusunu açar.',
+          'Kaydet ve Yeniden Gönder dediğinde sonraki yanıt yeni soruya göre güncellenir.'
+        ],
+        tip: 'İpucu: Düzenlerken Enter ile kaydedebilir, Esc ile vazgeçebilirsin.'
+      },
+      {
+        badge: '07',
+        tag: 'YENİDEN ÜRETİM',
+        title: 'Yanıtı Yeniden Oluşturma',
+        lead: 'Bir yapay zeka yanıtını farklı bir anlatımla veya tekrar görmek istediğinde tek tuşla yenileyebilirsin.',
+        points: [
+          'Asistan balonundaki "Yeniden Oluştur" butonu aynı bağlamda yeni yanıt ister.',
+          'Üretim sürerken gönder butonu durdurma tuşuna dönüşür.'
+        ],
+        tip: 'İpucu: Uzun yanıtları durdurup soruyu daraltarak daha net sonuç alabilirsin.'
+      },
+      {
+        badge: '08',
+        tag: 'DÜŞÜNME MODLARI',
+        title: 'Hızlı, Mantıklı ve Planlı',
+        lead: 'Alt çubuktaki üç mod, yanıtın tarzını ve yapısını ihtiyacına göre ayarlamanı sağlar.',
+        points: [
+          'Hızlı: Kısa, doğrudan ve seri yanıtlar verir.',
+          'Mantıklı: Gerekçeli ve dengeli bir analiz sunar; Planlı ise adım adım yol haritası çıkarır.'
+        ],
+        tip: 'İpucu: Proje başlangıcında Planlı, hızlı sorularda Hızlı modu dene.'
+      },
+      {
+        badge: '09',
+        tag: 'DİL SEÇENEKLERİ',
+        title: 'Dil Kuralı ve "All" İstisnası',
+        lead: 'Türkçe, English, Français, Español veya All seçenekleriyle dil tercihini belirleyebilirsin.',
+        points: [
+          'Tek dil seçili olduğunda yanıtlar seçtiğin dilde tutulur.',
+          '"All" seçeneği bu tek-dil kilidinin istisnasıdır; mesajın diline veya çok dilli talebe uyum sağlar.'
+        ],
+        tip: 'İpucu: Dil değiştiğinde butonlar ve arayüz metinleri de güncellenir.'
+      },
+      {
+        badge: '10',
+        tag: 'GÖRÜNÜM',
+        title: 'PC Mod ve Mobil Mod',
+        lead: 'Ekran genişliğine veya çalışma alışkanlığına göre masaüstü ya da mobil yerleşimi seçebilirsin.',
+        points: [
+          'PC Mod daha geniş okuma ve yazma alanı sunar.',
+          'Mobil Mod dar ekranlara uygun kompakt düzen sağlar.'
+        ],
+        tip: 'İpucu: Klavye açıldığında başlangıç kartları yer açmak için gizlenir.'
+      },
+      {
+        badge: '11',
+        tag: 'KİŞİSELLEŞTİRME',
+        title: '4 Renk Teması',
+        lead: 'Kozmik, Siber Mavi, Süpernova Mor ve Zümrüt temalarıyla arayüz tonunu değiştirebilirsin.',
+        points: [
+          'Tema seçimi arka plan ışıklarını, butonları ve kilit ekranını etkiler.',
+          'Kodlama Modu açıldığında ise yeşil geliştirici teması devreye girer.'
+        ],
+        tip: 'İpucu: Kodlama Modunu kapattığında seçili temana geri dönersin.'
+      },
+      {
+        badge: '12',
+        tag: 'HIZLI BAŞLANGIÇ',
+        title: 'Başlangıç Kartları',
+        lead: 'Boş ekranda ne soracağını düşünmeden Serbest Sohbet, Hızlı Bilgi veya Strateji & Plan kartlarıyla başlayabilirsin.',
+        points: [
+          'Kartlar seçili dile göre kendi başlık ve örnek istemiyle gelir.',
+          'Tıkladığında istemi doğrudan sohbete gönderir.'
+        ],
+        tip: 'İpucu: Kendi fikrini yazmak için alttaki metin kutusuna geçebilirsin.'
+      },
+      {
+        badge: '13',
+        tag: 'HAFIZA & BAĞLAM',
+        title: 'Yuva İçi Bağlam Takibi',
+        lead: 'Aynı yuva içinde ilerledikçe önceki mesajların bağlamı korunur ve kısa notlarla desteklenir.',
+        points: [
+          'Aynı projenin farklı adımlarını tek yuvada sürdürmek tutarlılık sağlar.',
+          'Farklı bir konuya geçerken yeni yuva açmak daha temiz sonuç verir.'
+        ],
+        tip: 'İpucu: Her büyük oyun veya uygulama için ayrı bir yuva ayır.'
+      },
+      {
+        badge: '14',
+        tag: 'GÜVENİLİR YAKLAŞIM',
+        title: 'Netlik ve Sınırlar',
+        lead: 'VYN AI bilgi, planlama ve kod üretimi için güçlü bir yardımcıdır; ancak belirsiz konularda kesinmiş gibi tahmin yürütmez.',
+        points: [
+          'Emin olunmayan veya canlı veri gerektiren noktalarda açıkça belirtir.',
+          'Üretilen kodların gerçek ortamda çalıştırılıp test edilmesi gerekir.'
+        ],
+        tip: 'İpucu: Hata aldığında hata mesajını yapıştırarak birlikte inceleyebilirsin.'
+      },
+      {
+        badge: '15',
+        tag: 'HAZIRSIN',
+        title: 'Şimdi Sıra Sende',
+        lead: 'İster sohbet et, ister Kodlama Modu ile yeni bir oyun veya program kurmaya başla.',
+        points: [
+          'Üstteki oklarla sayfalara geri dönebilir veya Kapat ile sohbete geçebilirsin.',
+          'İlk adımını seç ve VYN AI ile üretmeye başla.'
+        ],
+        tip: 'İpucu: Sunumu kapatmak için Kapat butonunu veya Esc tuşunu kullan.'
+      }
+    ];
+
     let slots = Array.from({ length: MAX_SLOTS }, (_, i) => ({
       id: i,
       title: '',
@@ -1697,6 +2243,8 @@
     let currentTheme = 'cosmic';
     let currentThinkingMode = 'logical';
     let isCodingMode = false;
+    let introSlideIndex = 0;
+    let introLastDir = 'next';
     let activeAbortController = null;
     let isGeneratingReply = false;
     let pendingPinAction = null;
@@ -1706,6 +2254,85 @@
     let btnDrops = [];
     let fullDrops = [];
     let fullMatrixRaf = null;
+
+    function buildIntroDots() {
+      if (!introDots) return;
+      introDots.innerHTML = '';
+      INTRO_SLIDES.forEach((_, idx) => {
+        const dot = document.createElement('button');
+        dot.type = 'button';
+        dot.className = `intro-dot${idx === introSlideIndex ? ' active' : ''}`;
+        dot.setAttribute('aria-label', `Sayfa ${idx + 1}`);
+        dot.onclick = () => {
+          const dir = idx >= introSlideIndex ? 'next' : 'prev';
+          introSlideIndex = idx;
+          renderIntroSlide(dir);
+        };
+        introDots.appendChild(dot);
+      });
+    }
+
+    function renderIntroSlide(direction = 'next') {
+      introLastDir = direction;
+      const slide = INTRO_SLIDES[introSlideIndex] || INTRO_SLIDES[0];
+
+      introSlideCard.classList.remove('anim-next', 'anim-prev');
+      void introSlideCard.offsetWidth;
+      introSlideCard.classList.add(direction === 'prev' ? 'anim-prev' : 'anim-next');
+
+      introSlideIcon.textContent = slide.badge;
+      introSlideTag.textContent = slide.tag;
+      introSlideTitle.textContent = slide.title;
+      introSlideLead.textContent = slide.lead;
+      introSlideTip.textContent = slide.tip;
+
+      introSlidePoints.innerHTML = '';
+      slide.points.forEach((pt) => {
+        const li = document.createElement('li');
+        li.textContent = pt;
+        introSlidePoints.appendChild(li);
+      });
+
+      introPageCounter.textContent = `${introSlideIndex + 1} / ${INTRO_SLIDES.length}`;
+      introPrevBtn.disabled = introSlideIndex === 0;
+      introNextBtn.disabled = introSlideIndex === INTRO_SLIDES.length - 1;
+
+      Array.from(introDots.children).forEach((d, i) => {
+        d.classList.toggle('active', i === introSlideIndex);
+      });
+    }
+
+    function openIntroDeck() {
+      introSlideIndex = 0;
+      buildIntroDots();
+      renderIntroSlide('next');
+      introOverlay.classList.add('open');
+    }
+
+    function closeIntroDeck() {
+      introOverlay.classList.remove('open');
+    }
+
+    function stepIntroSlide(delta) {
+      const nextIdx = introSlideIndex + delta;
+      if (nextIdx < 0 || nextIdx >= INTRO_SLIDES.length) return;
+      introSlideIndex = nextIdx;
+      renderIntroSlide(delta >= 0 ? 'next' : 'prev');
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (!introOverlay || !introOverlay.classList.contains('open')) return;
+      if (e.key === 'ArrowRight') {
+        e.preventDefault();
+        stepIntroSlide(1);
+      } else if (e.key === 'ArrowLeft') {
+        e.preventDefault();
+        stepIntroSlide(-1);
+      } else if (e.key === 'Escape') {
+        e.preventDefault();
+        closeIntroDeck();
+      }
+    });
 
     function initButtonMatrixRain() {
       if (!codingBtnCanvas || !codingModeBtn) return;
@@ -1824,6 +2451,7 @@
       tr: {
         sub: 'Sohbet, İşlem & Bilgi Asistanı',
         codingSub: 'Kodlama Modu Aktif • Oyun & Program Mimarisi',
+        introBtn: "VYN AI'ı Tanı",
         codingBtn: 'Kodlama Modu',
         codingClose: 'Kodlama Modunu Kapa',
         langLabel: 'Language:',
@@ -1881,6 +2509,7 @@
       en: {
         sub: 'Chat, Action & Knowledge Assistant',
         codingSub: 'Coding Mode Active • Game & Software Architect',
+        introBtn: 'Meet VYN AI',
         codingBtn: 'Coding Mode',
         codingClose: 'Exit Coding Mode',
         langLabel: 'Language:',
@@ -1938,6 +2567,7 @@
       fr: {
         sub: 'Assistant de Chat, d’Action & d’Information',
         codingSub: 'Mode Code Actif • Architecte Jeux & Logiciels',
+        introBtn: 'Découvrir VYN AI',
         codingBtn: 'Mode Code',
         codingClose: 'Quitter Mode Code',
         langLabel: 'Langue :',
@@ -1995,6 +2625,7 @@
       es: {
         sub: 'Asistente de Chat, Acción e Información',
         codingSub: 'Modo Código Activo • Arquitecto de Juegos y Programas',
+        introBtn: 'Conoce VYN AI',
         codingBtn: 'Modo Código',
         codingClose: 'Cerrar Modo Código',
         langLabel: 'Idioma:',
@@ -2253,6 +2884,8 @@
     function applyLocalizedUI() {
       const strings = t();
       headerSub.textContent = isCodingMode ? strings.codingSub : strings.sub;
+      introTriggerLabel.textContent = strings.introBtn;
+      introHeroSub.textContent = strings.introBtn;
       codingModeLabel.textContent = strings.codingBtn;
       codingCloseLabel.textContent = strings.codingClose;
       langGroupLabel.textContent = strings.langLabel;
