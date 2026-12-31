@@ -4,7 +4,7 @@ export default async function handler(req, res) {
   }
 
   const body = req.body || {};
-  const { message, history, contents: incomingContents } = body;
+  const { message, history, contents: incomingContents, memorySummary } = body;
   const apiKey = process.env.GEMINI_API_KEY;
 
   if (!apiKey) {
@@ -21,7 +21,7 @@ export default async function handler(req, res) {
 
   if (Array.isArray(incomingContents) && incomingContents.length > 0) {
     contents = incomingContents
-      .slice(-10)
+      .slice(-20)
       .map((item) => {
         if (!item) return null;
         const role = item.role === 'assistant' || item.role === 'model' ? 'model' : 'user';
@@ -38,7 +38,7 @@ export default async function handler(req, res) {
   }
 
   if (contents.length === 0 && Array.isArray(history) && history.length > 0) {
-    const trimmedHistory = history.slice(-10);
+    const trimmedHistory = history.slice(-20);
     contents = trimmedHistory
       .filter((item) => item && typeof item.text === 'string' && item.text.trim() !== '')
       .map((item) => ({
@@ -60,6 +60,8 @@ export default async function handler(req, res) {
     return res.status(400).json({ error: 'Mesaj boş olamaz.' });
   }
 
+  const cleanMemory = typeof memorySummary === 'string' ? memorySummary.trim() : '';
+
   const models = [
     'gemini-3.5-flash-lite',
     'gemini-3.8-flash-lite',
@@ -72,13 +74,16 @@ export default async function handler(req, res) {
   const systemPrompt = [
     'Senin adın VYN AI.',
     `Güncel tarih ve saat (Türkiye): ${nowText}.`,
-    'Yardımsever, açık, samimi ve anlaşılır bir yapay zeka asistanısın.',
+    'Yardımsever, açık, net ve anlaşılır bir yapay zeka asistanısın.',
     'Genel kültür, bilim, tarih, yazılım, gündelik konular ve çok çeşitli alanlarda kapsamlı bilgi ver.',
     'Hiçbir yapay zeka her şeyi kesin bilemez; emin olmadığın, güncel/canlı veri gerektiren veya belirsiz konularda uydurma ya da kesinmiş gibi tahmin yürütme, bilmediğini veya kesin olmadığını açıkça belirt.',
     'Kendi yazdığın mesajlarda yazım yanlışı, harf yutma veya özensiz imla yapma; Türkçeyi düzgün, akıcı ve anlaşılır kullan.',
     'Kullanıcı yazım hatası, eksik harf veya devrik cümle yazsa bile ne demek istediğini dikkatle algıla, asla yazım hatasıyla dalga geçme veya uyarı verme.',
-    'Yanıtlarını asla ortasında veya cümle sonunda yarıda kesme; uzun veya çok adımlı yanıtlarda bile her düşünceyi ve cümleyi eksiksiz bir sonla tamamla.'
-  ].join(' ');
+    'Yanıtlarını asla ortasında veya cümle sonunda yarıda kesme; uzun veya çok adımlı yanıtlarda bile her düşünceyi ve cümleyi eksiksiz bir sonla tamamla.',
+    cleanMemory
+      ? `Bu konuşma yuvasında daha önce paylaşılan önemli bilgiler/notlar: ${cleanMemory}. Bu bilgileri yalnızca aynı yuvadaki bağlamda tutarlı şekilde hatırla ve kullan.`
+      : ''
+  ].filter(Boolean).join(' ');
 
   for (const model of models) {
     const controller = new AbortController();
