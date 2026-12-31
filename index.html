@@ -2813,14 +2813,14 @@
     function buildConversationPayload(messagesUpTo) {
       const langInstruction =
         currentLang === 'en'
-          ? 'Respond in English.'
+          ? 'Respond strictly in English.'
           : currentLang === 'fr'
-            ? 'Réponds en français.'
+            ? 'Réponds strictement en français.'
             : currentLang === 'es'
-              ? 'Responde en español.'
+              ? 'Responde estrictamente en español.'
               : currentLang === 'all'
-                ? 'Respond clearly in English.'
-                : 'Türkçe yanıt ver.';
+                ? 'Language mode is ALL (exception to single-language lock): respond in the language of the user message or provide multilingual output if requested.'
+                : 'Yalnızca Türkçe yanıt ver.';
 
       const modeInstruction =
         currentThinkingMode === 'fast'
