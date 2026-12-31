@@ -4,7 +4,7 @@ export default async function handler(req, res) {
   }
 
   const body = req.body || {};
-  const { message, history, contents: incomingContents, memorySummary } = body;
+  const { message, history, contents: incomingContents, memorySummary, codingMode } = body;
   const apiKey = process.env.GEMINI_API_KEY;
 
   if (!apiKey) {
@@ -61,6 +61,7 @@ export default async function handler(req, res) {
   }
 
   const cleanMemory = typeof memorySummary === 'string' ? memorySummary.trim() : '';
+  const isCodingActive = Boolean(codingMode);
 
   const models = [
     'gemini-3.5-flash-lite',
@@ -71,6 +72,15 @@ export default async function handler(req, res) {
   let quotaExceeded = false;
   let lastError = 'Sunucu şu an yoğun, lütfen tekrar dene.';
 
+  const codingInstruction = isCodingActive
+    ? [
+        'Şu anda KODLAMA MODU aktif.',
+        'Sıfırdan oyun geliştirme, masaüstü/web/mobil program yazma, algoritma tasarımı, mimari kurgulama, dosya yapısı oluşturma ve hata ayıklama konularında derin, sistematik ve uygulanabilir bir yazılım mimarı gibi çalış.',
+        'Kullanıcı bir oyun veya program istediğinde önce kısa ve net bir yapı/mimari sun, ardından çalışır durumda eksiksiz kod blokları yaz ve nasıl çalıştırılıp genişletilebileceğini adım adım açıkla.',
+        'Büyük projelerde tek seferde kopuk parça bırakmak yerine modüler adımlar öner, kritik değişkenleri/fonksiyonları açık tut ve emin olmadığın teknik detaylarda tahmini kesin gerçek gibi sunma.'
+      ].join(' ')
+    : '';
+
   const systemPrompt = [
     'Senin adın VYN AI.',
     `Güncel tarih ve saat (Türkiye): ${nowText}.`,
@@ -80,6 +90,7 @@ export default async function handler(req, res) {
     'Kendi yazdığın mesajlarda yazım yanlışı, harf yutma veya özensiz imla yapma; Türkçeyi düzgün, akıcı ve anlaşılır kullan.',
     'Kullanıcı yazım hatası, eksik harf veya devrik cümle yazsa bile ne demek istediğini dikkatle algıla, asla yazım hatasıyla dalga geçme veya uyarı verme.',
     'Yanıtlarını asla ortasında veya cümle sonunda yarıda kesme; uzun veya çok adımlı yanıtlarda bile her düşünceyi ve cümleyi eksiksiz bir sonla tamamla.',
+    codingInstruction,
     cleanMemory
       ? `Bu konuşma yuvasında daha önce paylaşılan önemli bilgiler/notlar: ${cleanMemory}. Bu bilgileri yalnızca aynı yuvadaki bağlamda tutarlı şekilde hatırla ve kullan.`
       : ''
@@ -87,7 +98,7 @@ export default async function handler(req, res) {
 
   for (const model of models) {
     const controller = new AbortController();
-    const timeout = setTimeout(() => controller.abort(), 25000);
+    const timeout = setTimeout(() => controller.abort(), 30000);
 
     try {
       const response = await fetch(
@@ -103,7 +114,7 @@ export default async function handler(req, res) {
             contents,
             generationConfig: {
               maxOutputTokens: 8192,
-              temperature: 0.75
+              temperature: isCodingActive ? 0.55 : 0.75
             }
           })
         }
