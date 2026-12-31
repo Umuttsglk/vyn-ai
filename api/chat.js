@@ -4,7 +4,7 @@ export default async function handler(req, res) {
   }
 
   const body = req.body || {};
-  const { message, history, contents: incomingContents, memorySummary, codingMode } = body;
+  const { message, history, contents: incomingContents, memorySummary, codingMode, lang } = body;
   const apiKey = process.env.GEMINI_API_KEY;
 
   if (!apiKey) {
@@ -62,6 +62,17 @@ export default async function handler(req, res) {
 
   const cleanMemory = typeof memorySummary === 'string' ? memorySummary.trim() : '';
   const isCodingActive = Boolean(codingMode);
+  const selectedLang = typeof lang === 'string' ? lang.toLowerCase().trim() : 'tr';
+
+  const languageRules = {
+    tr: 'ZORUNLU DİL KURALI: Her durumda ve istisnasız yalnızca TÜRKÇE yaz. Kullanıcı başka dilde yazsa veya kod/terim istese bile açıklamalarını ve tüm metni Türkçe kur; yazım kurallarına, imlaya ve akıcı anlatıma dikkat et.',
+    en: 'STRICT LANGUAGE RULE: Always respond strictly in ENGLISH under all circumstances, with no exceptions. Even if the user writes in another language or asks about technical topics, keep all explanations and prose in clear, grammatically accurate English.',
+    fr: 'RÈGLE DE LANGUE STRICTE : Réponds toujours et uniquement en FRANÇAIS en toutes circonstances, sans exception. Même si l’utilisateur écrit dans une autre langue, garde toutes les explications et le texte en français clair et correct.',
+    es: 'REGLA DE IDIOMA ESTRICTA: Responde siempre y únicamente en ESPAÑOL en cualquier circunstancia, sin excepciones. Aunque el usuario escriba en otro idioma, mantén todas las explicaciones y el texto en español claro y correcto.',
+    all: 'LANGUAGE RULE (ALL MODE): The "all" language option is active as an exception to single-language lock. Respond clearly and accurately in the language that best fits the user message or requested multilingual format.'
+  };
+
+  const activeLanguageRule = languageRules[selectedLang] || languageRules.tr;
 
   const models = [
     'gemini-3.5-flash-lite',
@@ -84,10 +95,11 @@ export default async function handler(req, res) {
   const systemPrompt = [
     'Senin adın VYN AI.',
     `Güncel tarih ve saat (Türkiye): ${nowText}.`,
+    activeLanguageRule,
     'Yardımsever, açık, net ve anlaşılır bir yapay zeka asistanısın.',
     'Genel kültür, bilim, tarih, yazılım, gündelik konular ve çok çeşitli alanlarda kapsamlı bilgi ver.',
     'Hiçbir yapay zeka her şeyi kesin bilemez; emin olmadığın, güncel/canlı veri gerektiren veya belirsiz konularda uydurma ya da kesinmiş gibi tahmin yürütme, bilmediğini veya kesin olmadığını açıkça belirt.',
-    'Kendi yazdığın mesajlarda yazım yanlışı, harf yutma veya özensiz imla yapma; Türkçeyi düzgün, akıcı ve anlaşılır kullan.',
+    'Kendi yazdığın mesajlarda yazım yanlışı, harf yutma veya özensiz imla yapma; seçili dilin yazım kurallarına uygun, düzgün ve akıcı yaz.',
     'Kullanıcı yazım hatası, eksik harf veya devrik cümle yazsa bile ne demek istediğini dikkatle algıla, asla yazım hatasıyla dalga geçme veya uyarı verme.',
     'Yanıtlarını asla ortasında veya cümle sonunda yarıda kesme; uzun veya çok adımlı yanıtlarda bile her düşünceyi ve cümleyi eksiksiz bir sonla tamamla.',
     codingInstruction,
