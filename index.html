@@ -68,6 +68,8 @@
       --bubble-ai-border: rgba(148, 163, 184, 0.16);
       --bubble-ai-text: #f8fafc;
       --bubble-user-text: #ffffff;
+      --vyn-cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Cdefs%3E%3Cfilter id='g' x='-30%25' y='-30%25' width='160%25' height='160%25'%3E%3CfeDropShadow dx='0' dy='2' stdDeviation='1.6' flood-color='%23090516' flood-opacity='0.85'/%3E%3C/filter%3E%3C/defs%3E%3Cpath d='M5 4 L15 28 L25 4 L18.5 4 L15 13.5 L11.5 4 Z' fill='%23d8b4fe' stroke='%234c1d95' stroke-width='1.8' stroke-linejoin='round' filter='url(%23g)'/%3E%3Cpath d='M8.5 6.5 L15 21.8 L21.5 6.5' fill='none' stroke='%23f3e8ff' stroke-width='1.2' stroke-linecap='round' stroke-linejoin='round' opacity='0.85'/%3E%3C/svg%3E") 15 28, auto;
+      --vyn-pointer: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='34' height='34' viewBox='0 0 34 34'%3E%3Cdefs%3E%3Cfilter id='gp' x='-30%25' y='-30%25' width='160%25' height='160%25'%3E%3CfeDropShadow dx='0' dy='2' stdDeviation='1.8' flood-color='%231e1b4b' flood-opacity='0.9'/%3E%3C/filter%3E%3C/defs%3E%3Cpath d='M5.5 4.5 L16 29.5 L26.5 4.5 L19.5 4.5 L16 14 L12.5 4.5 Z' fill='%23e9d5ff' stroke='%235b21b6' stroke-width='1.9' stroke-linejoin='round' filter='url(%23gp)'/%3E%3Ccircle cx='16' cy='4.5' r='2' fill='%23c084fc'/%3E%3C/svg%3E") 16 29, pointer;
     }
 
     body[data-theme="cosmic"] {
@@ -139,6 +141,8 @@
       --bubble-ai-border: rgba(34, 197, 94, 0.32);
       --bubble-ai-text: #dcfce7;
       --bubble-user-text: #f0fdf4;
+      --vyn-cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Cdefs%3E%3Cfilter id='gm' x='-30%25' y='-30%25' width='160%25' height='160%25'%3E%3CfeDropShadow dx='0' dy='2' stdDeviation='1.6' flood-color='%23021a09' flood-opacity='0.9'/%3E%3C/filter%3E%3C/defs%3E%3Cpath d='M5 4 L15 28 L25 4 L18.5 4 L15 13.5 L11.5 4 Z' fill='%2386efac' stroke='%23065f46' stroke-width='1.8' stroke-linejoin='round' filter='url(%23gm)'/%3E%3C/svg%3E") 15 28, auto;
+      --vyn-pointer: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='34' height='34' viewBox='0 0 34 34'%3E%3Cdefs%3E%3Cfilter id='gmp' x='-30%25' y='-30%25' width='160%25' height='160%25'%3E%3CfeDropShadow dx='0' dy='2' stdDeviation='1.8' flood-color='%23021a09' flood-opacity='0.92'/%3E%3C/filter%3E%3C/defs%3E%3Cpath d='M5.5 4.5 L16 29.5 L26.5 4.5 L19.5 4.5 L16 14 L12.5 4.5 Z' fill='%23bbf7d0' stroke='%23047857' stroke-width='1.9' stroke-linejoin='round' filter='url(%23gmp)'/%3E%3C/svg%3E") 16 29, pointer;
     }
 
     * {
@@ -153,6 +157,7 @@
       width: 100%;
       height: 100%;
       overflow: hidden;
+      cursor: var(--vyn-cursor);
       background:
         radial-gradient(circle at 15% 20%, var(--bg-glow-1), transparent 46%),
         radial-gradient(circle at 85% 80%, var(--bg-glow-2), transparent 46%),
@@ -168,6 +173,7 @@
       height: var(--app-height);
       max-height: var(--app-height);
       overflow: hidden;
+      cursor: var(--vyn-cursor);
       background:
         radial-gradient(circle at 15% 20%, var(--bg-glow-1), transparent 46%),
         radial-gradient(circle at 85% 80%, var(--bg-glow-2), transparent 46%),
@@ -177,6 +183,21 @@
       display: flex;
       flex-direction: row;
       transition: background 0.3s ease;
+    }
+    button,
+    [role="button"],
+    .starter-card,
+    .slot-item,
+    .theme-swatch,
+    .lang-btn,
+    .device-btn,
+    .think-btn {
+      cursor: var(--vyn-pointer);
+    }
+    textarea,
+    input[type="text"],
+    input[type="password"] {
+      cursor: text;
     }
 
     ::-webkit-scrollbar {
@@ -236,7 +257,6 @@
       font-weight: 700;
       padding: 6px 13px;
       border-radius: 999px;
-      cursor: pointer;
       display: inline-flex;
       align-items: center;
       gap: 6px;
@@ -272,7 +292,6 @@
       font-weight: 700;
       padding: 6px 12px;
       border-radius: 999px;
-      cursor: pointer;
       align-items: center;
       gap: 5px;
       white-space: nowrap;
@@ -431,7 +450,6 @@
       font-weight: 600;
       padding: 9px 15px;
       border-radius: 12px;
-      cursor: pointer;
       transition: all 0.16s ease;
     }
     .pin-btn-cancel:hover {
@@ -446,7 +464,6 @@
       font-weight: 700;
       padding: 9px 18px;
       border-radius: 12px;
-      cursor: pointer;
       box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
       transition: transform 0.15s ease, box-shadow 0.18s ease;
     }
@@ -494,7 +511,6 @@
       font-weight: 700;
       padding: 9px 12px;
       border-radius: 12px;
-      cursor: pointer;
       display: inline-flex;
       align-items: center;
       justify-content: center;
@@ -570,7 +586,6 @@
       background: transparent;
       color: #e2e8f0;
       text-align: left;
-      cursor: pointer;
       padding: 5px 2px;
       display: flex;
       flex-direction: column;
@@ -627,7 +642,6 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      cursor: pointer;
       flex-shrink: 0;
       transition: all 0.16s ease;
     }
@@ -803,7 +817,6 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      cursor: pointer;
       transition: all 0.16s ease;
     }
     .sidebar-toggle-btn:hover {
@@ -850,7 +863,6 @@
       font-weight: 600;
       padding: 5px 8px;
       border-radius: 999px;
-      cursor: pointer;
       display: inline-flex;
       align-items: center;
       gap: 5px;
@@ -881,7 +893,6 @@
       height: 20px;
       border-radius: 50%;
       border: 2px solid rgba(255, 255, 255, 0.28);
-      cursor: pointer;
       padding: 0;
       transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
     }
@@ -1006,7 +1017,6 @@
       border-radius: 999px;
       font-size: 0.74rem;
       font-weight: 700;
-      cursor: pointer;
       border: 1px solid rgba(255, 255, 255, 0.28);
       transition: all 0.15s ease;
     }
@@ -1054,7 +1064,6 @@
       font-weight: 600;
       padding: 2px 8px;
       border-radius: 6px;
-      cursor: pointer;
     }
     .code-copy-btn:hover {
       border-color: var(--accent-1);
@@ -1157,7 +1166,6 @@
       background: rgba(15, 23, 42, 0.55);
       border: 1px solid rgba(148, 163, 184, 0.22);
       border-radius: 999px;
-      cursor: pointer;
       display: inline-flex;
       align-items: center;
       gap: 4px;
@@ -1203,7 +1211,6 @@
       padding: 10px 12px;
       color: #e2e8f0;
       text-align: left;
-      cursor: pointer;
       display: flex;
       align-items: center;
       gap: 10px;
@@ -1311,7 +1318,6 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      cursor: pointer;
       flex-shrink: 0;
       transition: transform 0.15s ease, opacity 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
       box-shadow: 0 4px 12px rgba(15, 23, 42, 0.35);
@@ -1356,7 +1362,6 @@
       font-weight: 600;
       padding: 6px 10px;
       border-radius: 999px;
-      cursor: pointer;
       white-space: nowrap;
       transition: all 0.16s ease;
     }
@@ -1737,7 +1742,7 @@
           </span>
           <span class="starter-meta">
             <span id="cardTitle0" class="starter-title">Serbest Sohbet</span>
-            <span id="cardDesc0" class="starter-desc">Günün nasıl geçiyor? Bana bir fikir anlat.</span>
+            <span id="cardDesc0" class="starter-desc">Bana bir fikir anlat, birlikte konuşalım.</span>
           </span>
         </button>
 
@@ -2071,7 +2076,7 @@
         noMsgYet: 'Henüz mesaj yok',
         sidebarFoot: 'Tarayıcı hafızasında otomatik saklanır',
         cards: [
-          { title: 'Serbest Sohbet', desc: 'Günün nasıl geçiyor? Bana bir fikir anlat.', prompt: 'Bugün harika bir fikir aklıma geldi, seninle paylaşmak istiyorum. Nereden başlayalım?' },
+          { title: 'Serbest Sohbet', desc: 'Bana bir fikir anlat, birlikte konuşalım.', prompt: 'Bugün aklıma güzel bir fikir geldi, seninle paylaşmak istiyorum. Nereden başlayalım?' },
           { title: 'Hızlı Bilgi', desc: 'Karmaşık bir konuyu sade şekilde açıkla.', prompt: 'Yapay zekanın nasıl çalıştığını karmaşık terimler kullanmadan sade bir dille anlatır mısın?' },
           { title: 'Strateji & Plan', desc: 'Hedefin için net bir strateji ve yol haritası çıkar.', prompt: 'Yeni bir beceri öğrenmek için bana adım adım uygulanabilir bir haftalık plan hazırlar mısın?' }
         ],
@@ -2128,7 +2133,7 @@
         noMsgYet: 'No messages yet',
         sidebarFoot: 'Automatically saved in browser storage',
         cards: [
-          { title: 'Free Chat', desc: 'How is your day going? Share an idea with me.', prompt: 'I just came up with an interesting idea today and would love to bounce it off you. Where should we start?' },
+          { title: 'Free Chat', desc: 'Share an idea with me and let us chat.', prompt: 'I just came up with an interesting idea and would love to talk it through with you. Where should we start?' },
           { title: 'Quick Info', desc: 'Explain a complex topic in plain terms.', prompt: 'Can you explain how artificial intelligence works in simple terms without heavy jargon?' },
           { title: 'Strategy & Plan', desc: 'Create a clear strategy and roadmap for your goal.', prompt: 'Can you create a practical step-by-step one-week plan to learn a new skill?' }
         ],
@@ -2185,7 +2190,7 @@
         noMsgYet: 'Aucun message',
         sidebarFoot: 'Enregistré automatiquement dans le navigateur',
         cards: [
-          { title: 'Chat Libre', desc: 'Comment se passe ta journée ? Partage une idée.', prompt: "J'ai eu une idée intéressante aujourd'hui et j'aimerais en discuter avec toi. Par où commencer ?" },
+          { title: 'Chat Libre', desc: 'Partage une idée et discutons-en.', prompt: "J'ai eu une idée intéressante et j'aimerais en discuter avec toi. Par où commencer ?" },
           { title: 'Info Rapide', desc: 'Explique un sujet complexe simplement.', prompt: 'Peux-tu expliquer simplement comment fonctionne l’intelligence artificielle ?' },
           { title: 'Stratégie & Plan', desc: 'Établis une stratégie claire pour ton objectif.', prompt: 'Peux-tu préparer un plan pratique sur une semaine pour apprendre une nouvelle compétence ?' }
         ],
@@ -2242,7 +2247,7 @@
         noMsgYet: 'Sin mensajes aún',
         sidebarFoot: 'Guardado automáticamente en el navegador',
         cards: [
-          { title: 'Chat Libre', desc: '¿Cómo va tu día? Cuéntame una idea.', prompt: 'Hoy se me ocurrió una idea interesante y quiero compartirla contigo. ¿Por dónde empezamos?' },
+          { title: 'Chat Libre', desc: 'Cuéntame una idea y charlamos.', prompt: 'Hoy se me ocurrió una idea interesante y quiero compartirla contigo. ¿Por dónde empezamos?' },
           { title: 'Info Rápida', desc: 'Explica un tema complejo de forma sencilla.', prompt: '¿Puedes explicar de forma sencilla cómo funciona la inteligencia artificial?' },
           { title: 'Estrategia y Plan', desc: 'Crea una estrategia clara para tu meta.', prompt: '¿Puedes preparar un plan práctico de una semana para aprender una nueva habilidad?' }
         ],
