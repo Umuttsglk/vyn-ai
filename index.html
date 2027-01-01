@@ -1049,25 +1049,57 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 5px 10px;
+      gap: 8px;
+      flex-wrap: wrap;
+      padding: 6px 10px;
       background: rgba(15, 23, 42, 0.92);
       border-bottom: 1px solid rgba(148, 163, 184, 0.16);
       font-size: 0.72rem;
       color: #94a3b8;
       font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
     }
-    .code-copy-btn {
-      border: 1px solid rgba(148, 163, 184, 0.28);
-      background: rgba(30, 41, 59, 0.8);
-      color: #e2e8f0;
+    .code-lang-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.14);
+      border: 1px solid rgba(56, 189, 248, 0.32);
+      color: var(--accent-1);
       font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    body.coding-active .code-lang-badge {
+      background: rgba(34, 197, 94, 0.14);
+      border-color: rgba(74, 222, 128, 0.36);
+      color: #86efac;
+    }
+    .code-block-actions {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      flex-wrap: wrap;
+    }
+    .code-action-btn {
+      border: 1px solid rgba(148, 163, 184, 0.28);
+      background: rgba(30, 41, 59, 0.85);
+      color: #e2e8f0;
+      font-size: 0.69rem;
       font-weight: 600;
       padding: 2px 8px;
       border-radius: 6px;
+      font-family: system-ui, -apple-system, sans-serif;
+      transition: all 0.15s ease;
     }
-    .code-copy-btn:hover {
+    .code-action-btn:hover {
       border-color: var(--accent-1);
       color: #ffffff;
+    }
+    body.coding-active .code-action-btn:hover {
+      border-color: #4ade80;
     }
     .code-block-pre {
       margin: 0;
@@ -1828,6 +1860,34 @@
       ]
     };
 
+    const EXT_MAP = {
+      js: 'js',
+      javascript: 'js',
+      ts: 'ts',
+      typescript: 'ts',
+      html: 'html',
+      htm: 'html',
+      css: 'css',
+      scss: 'scss',
+      json: 'json',
+      py: 'py',
+      python: 'py',
+      sql: 'sql',
+      sh: 'sh',
+      bash: 'sh',
+      c: 'c',
+      cpp: 'cpp',
+      'c++': 'cpp',
+      cs: 'cs',
+      java: 'java',
+      php: 'php',
+      xml: 'xml',
+      svg: 'svg',
+      yaml: 'yaml',
+      yml: 'yml',
+      md: 'md'
+    };
+
     const chat = document.getElementById('chat');
     const inp = document.getElementById('inp');
     const headerSub = document.getElementById('headerSub');
@@ -2056,6 +2116,7 @@
         welcome: 'Selam! Ben VYN AI. Sohbet edebilir, işlem yaptırabilir veya merak ettiğin konuları sorabilirsin.',
         copy: 'Kopyala',
         copied: 'Kopyalandı',
+        downloadCode: 'İndir',
         edit: 'Düzenle',
         saveAndResend: 'Kaydet ve Yeniden Gönder',
         regen: 'Yeniden Oluştur',
@@ -2113,6 +2174,7 @@
         welcome: 'Hi! I am VYN AI. We can chat, run tasks, or explore any topic you are curious about.',
         copy: 'Copy',
         copied: 'Copied',
+        downloadCode: 'Download',
         edit: 'Edit',
         saveAndResend: 'Save & Resend',
         regen: 'Regenerate',
@@ -2170,6 +2232,7 @@
         welcome: 'Salut ! Je suis VYN AI. Nous pouvons discuter, exécuter des tâches ou explorer tout ce qui vous intéresse.',
         copy: 'Copier',
         copied: 'Copié',
+        downloadCode: 'Télécharger',
         edit: 'Modifier',
         saveAndResend: 'Enregistrer et Renvoyer',
         regen: 'Régénérer',
@@ -2227,6 +2290,7 @@
         welcome: '¡Hola! Soy VYN AI. Podemos charlar, hacer tareas o explorar cualquier tema que te interese.',
         copy: 'Copiar',
         copied: 'Copiado',
+        downloadCode: 'Descargar',
         edit: 'Editar',
         saveAndResend: 'Guardar y Reenviar',
         regen: 'Regenerar',
@@ -2834,9 +2898,34 @@
       }
     }
 
+    function resolveDownloadExtension(langTag, forcedExt = null) {
+      if (forcedExt === 'html' || forcedExt === 'txt') return forcedExt;
+      const key = String(langTag || '').trim().toLowerCase();
+      return EXT_MAP[key] || 'code';
+    }
+
+    function downloadCodeFile(content, langTag = 'code', forcedExt = null) {
+      const ext = resolveDownloadExtension(langTag, forcedExt);
+      const safeBase = String(langTag || 'vyn-kod')
+        .toLowerCase()
+        .replace(/[^a-z0-9_-]+/g, '-')
+        .replace(/^-+|-+$/g, '') || 'vyn-kod';
+
+      const blob = new Blob([content], { type: 'application/octet-stream' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `${safeBase}.${ext}`;
+      a.rel = 'noopener';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(() => URL.revokeObjectURL(url), 1200);
+    }
+
     function renderFormattedMessageBody(container, text) {
       const strings = t();
-      const codeFenceRegex = /```([a-zA-Z0-9_-]*)\n([\s\S]*?)```/g;
+      const codeFenceRegex = /```([a-zA-Z0-9_+-]*)\n([\s\S]*?)```/g;
       let lastIndex = 0;
       let match;
 
@@ -2855,12 +2944,16 @@
         const bar = document.createElement('div');
         bar.className = 'code-block-bar';
 
-        const label = document.createElement('span');
-        label.textContent = langTag;
+        const badge = document.createElement('span');
+        badge.className = 'code-lang-badge';
+        badge.textContent = langTag;
+
+        const actionsWrap = document.createElement('div');
+        actionsWrap.className = 'code-block-actions';
 
         const copyCodeBtn = document.createElement('button');
         copyCodeBtn.type = 'button';
-        copyCodeBtn.className = 'code-copy-btn';
+        copyCodeBtn.className = 'code-action-btn';
         copyCodeBtn.textContent = strings.copy;
         copyCodeBtn.onclick = () => {
           const done = () => {
@@ -2874,8 +2967,31 @@
           }
         };
 
-        bar.appendChild(label);
-        bar.appendChild(copyCodeBtn);
+        const dlCodeBtn = document.createElement('button');
+        dlCodeBtn.type = 'button';
+        dlCodeBtn.className = 'code-action-btn';
+        dlCodeBtn.textContent = strings.downloadCode;
+        dlCodeBtn.onclick = () => downloadCodeFile(codeContent, langTag, null);
+
+        const txtBtn = document.createElement('button');
+        txtBtn.type = 'button';
+        txtBtn.className = 'code-action-btn';
+        txtBtn.textContent = '.txt';
+        txtBtn.onclick = () => downloadCodeFile(codeContent, langTag, 'txt');
+
+        const htmlBtn = document.createElement('button');
+        htmlBtn.type = 'button';
+        htmlBtn.className = 'code-action-btn';
+        htmlBtn.textContent = '.html';
+        htmlBtn.onclick = () => downloadCodeFile(codeContent, langTag, 'html');
+
+        actionsWrap.appendChild(copyCodeBtn);
+        actionsWrap.appendChild(dlCodeBtn);
+        actionsWrap.appendChild(txtBtn);
+        actionsWrap.appendChild(htmlBtn);
+
+        bar.appendChild(badge);
+        bar.appendChild(actionsWrap);
 
         const pre = document.createElement('pre');
         pre.className = 'code-block-pre';
