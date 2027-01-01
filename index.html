@@ -941,7 +941,7 @@
       padding: 12px 16px;
       border-radius: 18px;
       max-width: 82%;
-      line-height: 1.52;
+      line-height: 1.56;
       user-select: text;
       -webkit-user-select: text;
       animation: msgEnter 0.2s cubic-bezier(0.22, 1, 0.36, 1);
@@ -949,6 +949,27 @@
     .msg-text {
       white-space: pre-wrap;
       word-break: break-word;
+      margin: 4px 0;
+    }
+    .msg-text:first-child {
+      margin-top: 0;
+    }
+    .msg-text:last-child {
+      margin-bottom: 0;
+    }
+    .msg-heading {
+      font-weight: 700;
+      font-size: 1.02rem;
+      margin: 10px 0 4px;
+      color: var(--accent-1);
+    }
+    .msg-heading:first-child {
+      margin-top: 0;
+    }
+    .msg-divider {
+      height: 1px;
+      background: rgba(148, 163, 184, 0.2);
+      margin: 10px 0;
     }
     .edit-box {
       margin-top: 8px;
@@ -2768,6 +2789,46 @@
       saveAllState();
     }
 
+    function cleanProseLine(line) {
+      return String(line || '')
+        .replace(/^\s*#{1,6}\s*/, '')
+        .replace(/^\s*[-*•]\s+/, '')
+        .replace(/\*\*(.*?)\*\*/g, '$1')
+        .replace(/__(.*?)__/g, '$1')
+        .replace(/`([^`]+)`/g, '$1');
+    }
+
+    function appendCleanProse(container, rawText) {
+      const lines = String(rawText || '').split('\n');
+      for (const rawLine of lines) {
+        const trimmed = rawLine.trim();
+        if (/^[-*_]{3,}$/.test(trimmed)) {
+          const hr = document.createElement('div');
+          hr.className = 'msg-divider';
+          container.appendChild(hr);
+          continue;
+        }
+        const headingMatch = trimmed.match(/^(#{1,4})\s+(.+)$/);
+        if (headingMatch) {
+          const h = document.createElement('div');
+          h.className = 'msg-heading';
+          h.textContent = cleanProseLine(headingMatch[2]);
+          container.appendChild(h);
+          continue;
+        }
+        if (!trimmed) {
+          const spacer = document.createElement('div');
+          spacer.style.height = '6px';
+          container.appendChild(spacer);
+          continue;
+        }
+        const p = document.createElement('div');
+        p.className = 'msg-text';
+        p.textContent = cleanProseLine(rawLine);
+        container.appendChild(p);
+      }
+    }
+
     function renderFormattedMessageBody(container, text) {
       const strings = t();
       const codeFenceRegex = /```([a-zA-Z0-9_-]*)\n([\s\S]*?)```/g;
@@ -2777,10 +2838,7 @@
       while ((match = codeFenceRegex.exec(text)) !== null) {
         const beforeText = text.slice(lastIndex, match.index);
         if (beforeText) {
-          const p = document.createElement('div');
-          p.className = 'msg-text';
-          p.textContent = beforeText;
-          container.appendChild(p);
+          appendCleanProse(container, beforeText);
         }
 
         const langTag = (match[1] || 'code').trim();
@@ -2827,10 +2885,7 @@
 
       const restText = text.slice(lastIndex);
       if (restText || lastIndex === 0) {
-        const p = document.createElement('div');
-        p.className = 'msg-text';
-        p.textContent = restText;
-        container.appendChild(p);
+        appendCleanProse(container, restText);
       }
     }
 
@@ -3199,7 +3254,10 @@
             ? 'Structure your answer clearly with step-by-step points or a plan.'
             : 'Provide a clear, logical, and well-reasoned response.';
 
-      const systemPrompt = `You are VYN AI, a helpful conversational, action, and knowledge assistant. ${langInstruction} ${modeInstruction}`.trim();
+      const styleInstruction =
+        'Write naturally and plainly in everyday prose without unnecessary punctuation or Markdown symbols like ###, **, ---, or bullet dashes; only use emojis occasionally when it fits naturally, not in every sentence.';
+
+      const systemPrompt = `You are VYN AI, a helpful conversational, action, and knowledge assistant. ${langInstruction} ${modeInstruction} ${styleInstruction}`.trim();
 
       const memorySummary = buildSlotMemorySummary(messagesUpTo);
       const recentMessages = messagesUpTo.slice(-20);
